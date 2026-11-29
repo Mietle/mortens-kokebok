@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp203.jpg" alt="Honningmarinade" style="object-position:45% 50%"></div>
@@ -52,12 +52,10 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="meta"><span>Tid <b>under 20 min</b></span><span>Gir <b>til ca. 600 g kjøtt eller fisk</b></span></div>
 <div class="cols"><div class="card"><h2>Ingredienser</h2><ul class="ing"><li>2 ss honning</li><li>2 ss sennep</li><li>2 fedd hvitløk</li><li>1 ss hakket frisk koriander</li><li>1 ss sitronsaft</li><li>4 ss olivenolje</li><li>0,5 ts kvernet pepper</li></ul></div>
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Rør sammen honning og sennep.</li><li class="s">Riv eller finhakk hvitløken og bland den inn sammen med koriander, sitronsaft, olivenolje og pepper. La gjerne marinaden stå en stund og utvikle smak før bruk.</li></ol></div></div>
-<div class="card"><h2>Tips</h2><ul class="tips"><li>En nydelig honningmarinade med sennep, hvitløk og koriander – til all slags kjøtt og fisk.</li><li>Honning svir lett: pensle heller med marinaden mot slutten av steketiden enn å marinere før grilling.</li><li>Usikker på hvilken honning du skal velge? Se <a href="https://mortens-kokebok.netlify.app/">honningguiden i kokeboka</a>.</li></ul></div>
+<div class="card"><h2>Tips</h2><ul class="tips"><li>En nydelig honningmarinade med sennep, hvitløk og koriander – til all slags kjøtt og fisk.</li><li>Honning svir lett: pensle heller med marinaden mot slutten av steketiden enn å marinere før grilling.</li><li>Usikker på hvilken honning du skal velge? Se honningguiden.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp203">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Honningmarinade \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

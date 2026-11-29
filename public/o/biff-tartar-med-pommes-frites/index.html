@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp174.jpg" alt="Biff tartar med pommes frites" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Pommes frites</li><li class="s">Skrell potetene og skjær dem i staver på ca. 1 cm. Skyll dem i kaldt vann og tørk dem godt med et kjøkkenhåndkle.</li><li class="s">Varm oljen til 160 °C og forstek potetene i porsjoner i 5–6 minutter, til de er møre men fortsatt lyse. La dem renne av på kjøkkenpapir.</li><li class="h">Tartar</li><li class="s">Bruk kaldt, helt ferskt kjøtt. Rens det for sener og hinner, og hakk det fint med en skarp kniv – ikke i kvern. Hold kjøttet kaldt til servering.</li><li class="s">Bland kjøttet med olivenolje og pepper, og smak til med flaksalt.</li><li class="s">Form kjøttet til fire rundinger på tallerkenene, lag en liten grop i midten og legg en eggeplomme i hver. Anrett rødløk, sylteagurk, kapers og rødbeter ved siden av.</li><li class="h">Servering</li><li class="s">Varm oljen til 180 °C og stek pommes fritesene ferdig i 2–3 minutter, til de er gylne og sprø. Dryss over salt.</li><li class="s">Server tartaren med pommes frites og grønn salat, og la hver og en blande inn tilbehøret etter egen smak.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En ublandet tartar: tilbehøret serveres ved siden av, så hver og en kan blande inn rødløk, rødbeter, sylteagurk og kapers etter egen smak. Tradisjonen tro med hjemmelaget pommes frites og grønn salat.</li><li>Kjøp kjøttet samme dag hos en slakter du stoler på, og si at det skal spises rått.</li><li>Rått kjøtt og rå eggeplomme anbefales ikke for gravide, små barn, eldre eller personer med nedsatt immunforsvar.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp174">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Biff tartar med pommes frites \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

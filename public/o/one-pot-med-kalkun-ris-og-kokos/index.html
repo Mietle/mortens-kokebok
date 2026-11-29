@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp138.jpg" alt="One pot med kalkun, ris og kokos" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Rens kalkunrestene for bein og skinn, og del kjøttet i strimler.</li><li class="s">Skyll risen godt i kaldt vann. Har du tid, legger du den gjerne i bløt i 1–2 timer først.</li><li class="s">Finhakk løk og hvitløk. Fres løken i olje i en gryte, ha i krydderne og risen, og fres et par minutter til risen er blank og godt dekket av krydder og olje.</li><li class="s">Spe med kokosmelk og kraft, men hold tilbake et par desiliter som du kan spe med etter hvert som gryten tykner. Legg på lokk og kok i 20–30 minutter, avhengig av ristype.</li><li class="s">Skrell gulroten og kutt den og squashen i terninger. Ha grønnsakene og kalkunen i gryten når risen er så vidt mør, sammen med revet ingefær.</li><li class="s">Smak til med salt og pepper – og litt chili om du vil ha den sterkere. Server med frisk koriander og eventuelt godt brød.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Alt i én gryte – superenkel hverdagsmat, og en god måte å bruke rester etter <a href="/o/helstekt-kalkun-med-bringebaersaus/">Helstekt kalkun med bringebærsaus</a> eller <a href="/o/urtestekt-kalkunbryst-med-flotesaus-og-aspargesbonner/">Urtestekt kalkunbryst med fløtesaus og aspargesbønner</a>.</li><li>Har du ikke rester, kan du bruke fersk kalkunfilet i strimler – stek dem raskt før risen, og ha dem tilbake på slutten.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp138">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"One pot med kalkun, ris og kokos \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

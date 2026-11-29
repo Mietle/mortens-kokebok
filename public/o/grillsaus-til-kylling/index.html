@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp206.jpg" alt="Grillsaus til kylling" style="object-position:45% 50%"></div>
@@ -52,12 +52,10 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="meta"><span>Tid <b>under 20 min</b></span><span>Gir <b>ca. 3 dl</b></span></div>
 <div class="cols"><div class="card"><h2>Ingredienser</h2><ul class="ing"><li>2 dl ketchup</li><li>0,5 dl honning</li><li>1 ss nøytral olje</li><li>2 fedd hvitløk, finhakket</li><li>2 ts karri</li><li>1 ss worcestershiresaus</li><li>1 ts paprikapulver</li><li>2 ts sitronsaft</li><li>1 ts tabasco</li><li>salt og kvernet pepper</li></ul></div>
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Visp sammen ketchup, honning, olje, hvitløk, karri, worcestershiresaus og paprikapulver.</li><li class="s">Smak til med sitronsaft, tabasco, salt og pepper.</li><li class="s">Pensle sausen på kyllingstykkene mot slutten av steke- eller grilltiden.</li></ol></div></div>
-<div class="card"><h2>Tips</h2><ul class="tips"><li>Superenkel og kjempegod grillsaus til kylling. Vent med å pensle til kjøttet er nesten ferdig – da brenner den seg ikke, og smaken blir best.</li><li>Usikker på hvilken honning du skal velge? Se <a href="https://mortens-kokebok.netlify.app/">honningguiden i kokeboka</a>.</li></ul></div>
+<div class="card"><h2>Tips</h2><ul class="tips"><li>Superenkel og kjempegod grillsaus til kylling. Vent med å pensle til kjøttet er nesten ferdig – da brenner den seg ikke, og smaken blir best.</li><li>Usikker på hvilken honning du skal velge? Se honningguiden.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp206">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Grillsaus til kylling \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

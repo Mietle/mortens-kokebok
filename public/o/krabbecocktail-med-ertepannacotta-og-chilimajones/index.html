@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp118.jpg" alt="Krabbecocktail med ertepannacotta og chilimajones" style="object-position:62% 40%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Ertepannacotta</li><li class="s">Legg gelatinplatene i kaldt vann i 5 minutter.</li><li class="s">Kok opp kyllingkraft, erter, smør, fløte og sukker, og la det småkoke i 4–5 minutter. Kjør blandingen glatt i en blender og sil den. Smak til med sukker og salt.</li><li class="s">Klem vannet ut av gelatinplatene og rør dem inn i erteblandingen mens den fortsatt er varm.</li><li class="s">Hell blandingen i cocktailglass, ca. ½ dl per porsjon. Sett kaldt til den har stivnet, minst 1 time.</li><li class="h">Chilimajones</li><li class="s">Rør sriracha inn i majonesen til den er så sterk som du ønsker. Smak til med sitronsaft og honning. Oppbevar kaldt frem til servering. Lag gjerne både <a href="/o/hjemmelaget-majones/">Hjemmelaget majones</a> og <a href="/o/hjemmelaget-sriracha/">Hjemmelaget sriracha</a> selv.</li><li class="h">Servering</li><li class="s">Ha et godt lag med renset krabbe over den stivnede ertepannacottaen, og 1 ss chilimajones i hvert glass.</li><li class="s">Fordel finsnittet isbergsalat i glassene, og topp med frisk dill og revet sitronskall. Server resten av chilimajonesen ved siden av.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Ertepannacottaen kan lages dagen før og stå tildekket i kjøleskapet.</li><li>Vil du gå den ekstra mila, lager du både <a href="/o/hjemmelaget-majones/">Hjemmelaget majones</a> og <a href="/o/hjemmelaget-sriracha/">Hjemmelaget sriracha</a> selv.</li><li>Samme ertepannacotta brukes i <a href="/o/ertepannacotta-med-krabbe-og-syltet-kalrot/">Ertepannacotta med krabbe og syltet kålrot</a> – med krabbesalat og syltet kålrot.</li><li>Vil du ha en annen sjømatcocktail? Prøv <a href="/o/skagenrore-cocktail-med-crostini/">Skagenrøre cocktail med crostini</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp118">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Krabbecocktail med ertepannacotta og chilimajones \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

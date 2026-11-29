@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp109.jpg" alt="Brokkolisalat med bacon" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del brokkolien i små buketter. Skrell stilken, skjær vekk den groveste delen og skjær resten i mindre biter. Ha alt i en bolle.</li><li class="s">Skjær rødløken i tynne båter og stilkselleri i tynne skiver. Del druene i to, og bland med brokkolien.</li><li class="s">Kutt bacon i biter og stek det helt sprøtt. La det renne av seg på kjøkkenpapir.</li><li class="s">Visp sammen majones, sukker og rødvinseddik, og smak til med salt og pepper. Spe med litt vann hvis dressingen er for tykk.</li><li class="s">Grovhakk mandlene og rist dem i en tørr stekepanne til de begynner å få farge.</li><li class="s">Bland mandler, bacon og dressing med resten av ingrediensene. La salaten stå kaldt en stund og trekke smak.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Kan lages klar noen timer i forveien eller dagen før – men vent gjerne med bacon og mandler til rett før servering, så holder de seg sprø.</li><li>Et av de mest populære tilbehørene til grillmat, koldtbord og spekemat. Vil du ha en variant uten kjøtt, prøv <a href="/o/brokkolisalat-med-grillet-rodlok/">Brokkolisalat med grillet rødløk</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp109">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Brokkolisalat med bacon \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

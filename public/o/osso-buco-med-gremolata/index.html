@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp24b.jpg" alt="Osso buco med gremolata" style="object-position:48% 64%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">KJØTTET</li><li class="s">Bland mel, salt og pepper. Vend kjøttskivene i blandingen og rist av overflødig mel.</li><li class="s">Brun kjøttet i olivenolje på begge sider. Legg det til side og hell av oljen.</li><li class="h">GRØNNSAKER OG SAUS</li><li class="s">Skjær gulrøtter, selleri og løk i små terninger og finhakk hvitløken. Fres grønnsakene i smør til de får litt farge.</li><li class="s">Ha grønnsakene i en stor gryte og legg kjøttskivene på toppen.</li><li class="s">Kok ut stekepannen med vin (eller eplejuice) og buljong. Tilsett finhakket persille, timian, oregano og laurbærblad.</li><li class="s">Hell alt over i gryten og tilsett tomatene til slutt.</li><li class="s">Kok opp, senk varmen og la gryten trekke like under kokepunktet i 2–3 timer, eller i ovnen på 125 °C. Retten er ferdig når kjøttet er mørt og slipper beinet.</li><li class="h">GREMOLATA OG SERVERING</li><li class="s">Vask sitronene godt og riv skallet fint. Bland med finhakket persille og hvitløk.</li><li class="s">Legg kjøttet på et stort fat, øs over grønnsakene og sausen, og strø gremolataen over til slutt.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Får du ikke tak i kalveskank, kan du bruke skiver av oksebog eller høyrygg.</li><li>Her smaker det godt med risotto eller potetpuré ved siden av. Server gjerne en stor grønn salat sammen med osso bucoen.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp24">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Osso buco med gremolata \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

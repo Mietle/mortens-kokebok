@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp7.jpg" alt="Røkelaks med asparges og sitronhollandaise" style="object-position:53% 56%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Kutt laksen i tynne skiver.</li><li class="s">Sitronhollandaise: smelt smøret i en liten kjele ved svak varme. Ikke rør i smøret eller la det koke. Etter hvert synker melkeproteinene (det hvite) til bunnen av kjelen og du får klaret smør på toppen. Visp sammen eggeplommer, fløte og sitronsaft i en ildfast bolle. Sett bollen over vannbad, rett under kokepunktet, pisk eggeplommene til de tykner. Spe med litt og litt klaret smør, pisk godt hele tiden til du har en luftig tykk saus. Smak til med salt og evt. litt ekstra sitronsaft. Hvis sausen blir veldig tykk kan du piske inn et par skjeer med lunkent vann. Sett sausen lunt frem til servering.</li><li class="s">Smørkokt asparges: skrell aspargesen fra toppen, skjær av ca. 2 cm nederst på stilken. Kok i vann tilsatt salt, sukker og smør, til aspargesen er mør. Test med spissen av en skarp kniv.</li><li class="s">Legg tre asparges per porsjon på en tallerken, ha over sitronhollandaise og tynne skiver røkelaks. Pynt med rogn og et dryss friske urter og gjerne litt flaksalt. Server straks.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Hvis sausen sprekker kan du redde den ved å piske sammen en eggeplomme og bittelitt vann i en ildfast bolle og spe med den skilte sausen under kraftig pisking.</li><li>Grønn asparges er best når den har litt tyggemotstand.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp7">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"R\u00f8kelaks med asparges og sitronhollandaise \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

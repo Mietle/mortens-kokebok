@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp69.jpg" alt="Varmende pinnekjøttsuppe" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">DAGEN FØR</li><li class="s">Legg ertene i bløt over natten.</li><li class="h">SUPPEN</li><li class="s">Hell av bløtleggingsvannet og ha ertene i en stor kjele. Fyll på med vann og pinnekjøttkraft. Bruk maks 40 % kraft, ellers blir suppen for salt.</li><li class="s">Skrell og del rotgrønnsakene i biter og ha dem i kjelen sammen med timian, rosmarin og pepper.</li><li class="s">La suppen småkoke i et par timer, til ertene er møre.</li><li class="s">Plukk pinnekjøttrestene av beina, ha dem i suppen og varm opp.</li><li class="s">Smak til med sennep og server med godt brød.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Den perfekte restematen etter pinnekjøttmiddagen. Sett suppen over før dere går på juletur, så er den klar når dere kommer hjem.</li><li>Kraften fra pinnekjøttet er salt, så smak før du eventuelt tilsetter salt.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp69">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Varmende pinnekj\u00f8ttsuppe \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

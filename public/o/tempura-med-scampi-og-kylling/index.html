@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp2b.jpg" alt="Tempura med scampi og kylling" style="object-position:58% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Rens scampien (pass på at det er skall igjen på halen).</li><li class="s">Rett ut scampi ved å brekke leddene. Dette for å unngå at de krøller seg ved fritering.</li><li class="s">Skjær opp kyllinglårfiletene i passe store biter. Hvis ønskelig så kan disse marineres (min 30 min før fritering) for mer smak.</li><li class="s">Varm opp frityrolje i en gryte (ikke for stor) til 180 °C. Bruk gjerne et termometer for å sjekke temperaturen eller alternativt skaftet på en tresleiv som dyppes ned i oljen. Når det bruser godt rundt skaftet så er oljen klar.</li><li class="s">Dypp scampi i <a href="/o/tempurarore/">Tempurarøre</a> og ha dem i den varme oljen. La dem friteres til de blir gylne.</li><li class="s">Ta ut de friterte scampiene med en hullsleiv og la dem dryppe litt av seg over kjelen (alternativt på en rist), før du legger dem på et tørkepapir. Da forblir de sprø når de kjøler seg litt ned.</li><li class="s">Gjenta samme prosess med lårfiletene av kylling (alternativt samtidig i kjele nr. 2). Her er friteringstiden litt lenger enn ved scampi. Dette for å unngå rått kyllingkjøtt. Ta en test underveis ved å snitte opp en fritert lårfilet for å se om den er gjennomstekt.</li><li class="s">Server med <a href="/o/sot-chilisaus/">Søt chilisaus</a> som dipp og/eller andre dipper som chilimajones, urtedipp eller dijonsennepsdipp.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Husk å tine opp scampi i forkant og at kylling legges i marinade hvis ønskelig.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp2">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Tempura med scampi og kylling \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

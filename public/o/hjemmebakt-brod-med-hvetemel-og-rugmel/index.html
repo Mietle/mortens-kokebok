@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp37.jpg" alt="Hjemmebakt brød med hvetemel og rugmel" style="object-position:38% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Ha alle tørre ingredienser i en bakebolle. Fersk gjær kan smuldres direkte i bollen.</li><li class="s">Hell over vann og oljen og sett kjøkkenmaskinen på den nest laveste hastigheten. Elt deigen i 15 minutter.</li><li class="s">Øk hastigheten på kjøkkenmaskinen litt og elt videre i noen minutter til. Deigen skal føles glatt og fin og begynne å løsne litt fra bollen.</li><li class="s">Dekk bollen med plastfolie og hev deigen til det dobbelte. Ca. 45–60 min.</li><li class="s">Dryss litt mel på bakebordet (tynt lag) og hvelv deigen over. Kna deigen sammen en gang og del den i to emner som rulles ut til hver sin ball. Kjenn at du strammer til deigen litt på toppen mens du ruller ut (rundvirking).</li><li class="s">Dekk deigen og la den heve i 30 minutter.</li><li class="s">Form ballene til hvert sitt brød og rull dem inn i litt mel før de legges på et smurt stekebrett. Dekk brødene med plastfolie og la dem etterheve i 30 min. Brødene er ferdig hevet når du trykker lett på et av dem, og gropen etter fingeren blir værende. Spretter deigen rett ut igjen så må de heves litt til.</li><li class="s">Sett ovnen på 250 °C.</li><li class="s">Snitt brødene med en skarp kniv før du setter dem i ovnen.</li><li class="s">Stekes først på 250 °C i 10 min og skru ned varmen til 200 °C og stek videre i ca. 20 min. Kjernetemperaturen skal være 97 °C når brødene er gjennomstekt. Sjekk gjerne med et steketermometer. La brødene avkjøles på rist.</li></ol></div></div>
 
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp37">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hjemmebakt br\u00f8d med hvetemel og rugmel \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

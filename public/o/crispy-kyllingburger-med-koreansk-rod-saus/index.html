@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp19.jpg" alt="Crispy kyllingburger med koreansk rød saus" style="object-position:59% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Rør sammen alle ingrediensene til sausen.</li><li class="s">Del kyllingfiletene i to på langs. Bruker du kyllinglår kan du eventuelt banke dem litt flatere.</li><li class="s">Visp sammen eggene i en bolle. Ha melet i en annen bolle eller dyp tallerken.</li><li class="s">Krydre med salt og pepper og vend kyllingen først i mel, så i egg og så tilbake i melet. Rist av overflødig mel.</li><li class="s">Varm oljen til cirka 180 °C i en frityrgryte eller bruk en tykkbunnet gryte med høye kanter. Friter kyllingen rett før servering i 3–5 minutter, til kyllingen er gyllen og sprø. Friter kyllingbitene i flere omganger, og la kyllingen dryppe av seg på kjøkkenpapir.</li><li class="s">Bland sammen finstrimlet kål, gulrot, agurk, litt finsnittet jalapeno og grovhakket koriander.</li><li class="s">Smør burgerbrødet med aioli og legg på grønnsaker, kylling og saus.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Lag gjerne din egen aioli + hamburgerbrød. Se oppskrifter i kokeboken. Oppskrift på hamburgerbrød finnes i oppskriften «Entrecôte-burger»</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp19">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Crispy kyllingburger med koreansk r\u00f8d saus \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

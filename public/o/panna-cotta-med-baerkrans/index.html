@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp75.jpg" alt="Panna cotta med bærkrans" style="object-position:48% 48%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">PANNA COTTA</li><li class="s">Legg gelatinplatene i kaldt vann i ca. 10 minutter.</li><li class="s">Kok opp fløte, sukker og vaniljestang under omrøring, så det ikke brenner seg. Ta kjelen av varmen når det koker.</li><li class="s">Press vannet ut av gelatinen og rør den inn i den varme fløten til den er helt oppløst. Ta ut vaniljestangen.</li><li class="s">Hell blandingen i en serveringsbolle eller form, og sett den kaldt til den har stivnet, gjerne over natten.</li><li class="h">BÆRKRANS</li><li class="s">Legg bær og frukt i en krans langs kanten, og stikk inn små urtekvister for grønne innslag.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Sjekk at formen er stor nok: fyll den med 7,5 dl vann. Det skal være 0,5–1 cm igjen øverst, så det blir plass til kransen.</li><li>Lag den gjerne i porsjonsglass, så får hver gjest sin egen lille bærkrans.</li><li>Enkel å lage dagen før, og en flott juledessert.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp75">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Panna cotta med b\u00e6rkrans \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

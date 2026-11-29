@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp62.jpg" alt="Biff med béarnaise og triple fries" style="object-position:55% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">FORBEREDELSER</li><li class="s">Ta biffene ut av kjøleskapet minst 30 minutter før steking, gjerne en time.</li><li class="s">Sett ovnen på 200 °C. Skrell den nederste delen av brokkolinien, vend den med tomatene i olivenolje og litt salt, og bak i ca. 6 minutter.</li><li class="h">TRIPLE FRIES</li><li class="s">Skjær av endene på potetene og del dem i like tykke staver, 1,5–2 cm brede.</li><li class="s">Skyll stavene i kaldt vann i ca. 5 minutter. Kok dem opp i nytt vann og la dem så vidt trekke ved kokepunktet i 15–20 minutter.</li><li class="s">Varm oljen til ca. 120 °C og forkok potetene i ca. 10 minutter. Løft dem forsiktig ut og la dem avkjøles, de er skjøre.</li><li class="s">Varm oljen til 190–200 °C og friter potetene til de er gylne og sprø. La dem renne av på tørkepapir og dryss over flaksalt.</li><li class="h">BÉARNAISE</li><li class="s">Kok opp smøret og sett det til side. Hell det klare smøret forsiktig over i en ny kasserolle og hold det varmt. Bunnfallet skal ikke brukes.</li><li class="s">Finhakk sjalottløken. Kok opp vin, eddik, sjalottløk og halvparten av estragonen, og la det koke inn til halvparten. Sil over i en bolle av glass eller stål.</li><li class="s">Pisk eggeplommene lett og spe dem inn i reduksjonen. Sett bollen over vannbad på ca. 60–65 °C og pisk til blandingen er luftig og tykk.</li><li class="s">Spe med det klarede smøret litt om gangen mens du pisker hele tiden. Ikke la sausen bli for varm, da skiller den seg.</li><li class="s">Smak til med salt og sitron, og rør inn resten av estragonen rett før servering.</li><li class="h">BIFFEN</li><li class="s">Tørk biffene og krydre med salt og pepper. Stek på høy varme i olje, gjerne med litt smør, i ca. 2 minutter til kjøttsaften begynner å piple frem.</li><li class="s">Snu biffene og stek ca. 2 minutter til. Tilsett hvitløk og rosmarin for ekstra smak.</li><li class="s">Med steketermometer: 55 °C rødt, 60 °C medium, 65 °C medium pluss og 70 °C godt stekt. La kjøttet hvile i minst 10 minutter.</li><li class="h">SERVERING</li><li class="s">Server biffen med béarnaise, triple fries og de ovnsbakte grønnsakene.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Vil du spare tid, kan du kjøpe ferdige pommes frites eller bake potetstavene i ovnen.</li><li>Skiller béarnaisen seg, pisk inn en skje kaldt vann eller en ny eggeplomme i en ren bolle og spe sausen inn i den igjen.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp62">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Biff med b\u00e9arnaise og triple fries \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

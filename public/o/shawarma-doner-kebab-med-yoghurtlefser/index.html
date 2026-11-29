@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp149.jpg" alt="Shawarma – döner kebab med yoghurtlefser" style="object-position:55% 60%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Kjøttet</li><li class="s">Forvarm ovnen til 175 °C. Skjær lammesteken i tynne skiver.</li><li class="s">Knus spisskummen- og korianderfrø grovt i en morter. Bland inn paprika, gurkemeie, kajennepepper, nellik, allehånde, kanel, kardemomme, pepper og salt. Tilsett hvitløk, sitronsaft og olje, og mos alt sammen til en glatt kryddersaus.</li><li class="s">Pensle hver kjøttskive med kryddersausen.</li><li class="s">Skrell potetene og skjær av bunnen så de står stødig. Fest to grillspyd i toppen av hver potet, og træ kjøttskivene på spydene til ca. 10 cm høyde.</li><li class="s">Stek i ovnen eller på grillen i ca. 45 minutter, til kjøttet er gjennomstekt og har en kjernetemperatur på 70 °C.</li><li class="h">Dressing</li><li class="s">Mens kjøttet steker: Bland yoghurt, limesaft, tahini og hvitløk. Finhakk dill og mynte og rør det inn. Smak til med salt og pepper.</li><li class="h">Yoghurtlefser</li><li class="s">Bland yoghurt, salt og det meste av melet i en bolle, og elt til en myk, men ikke klebrig deig. Tilsett mer mel om nødvendig.</li><li class="s">Del deigen i jevnstore emner. Kjevle hvert emne ut så tynt som mulig (1–2 mm) på melet benk.</li><li class="s">Stek lefsene på takke eller i en tørr stekepanne. Snu dem når de får brune flekker og stek ferdig på andre siden. Hold dem varme i et rent kjøkkenhåndkle.</li><li class="h">Servering</li><li class="s">Skjær agurk, tomater og løk. Skjær kjøttet av spydene og fyll det i lefsene med dressing, grønnsaker og koriander. Rull lefsen tett sammen og pakk den i litt matpapir.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Uten tradisjonell kebabgrill blir dette en rimelig god kopi – med gode råvarer, riktig krydder og hjemmebakte lefser.</li><li>Krydderblandingen blir en stor porsjon. Spar resten på et glass til neste shawarma, eller bruk den i gryteretter med lam.</li><li>Ferdig shawarma-/dönerkrydder finnes i velassorterte butikker, og du kan bruke ferdige lefser eller store pitabrød om du vil spare tid.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp149">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Shawarma \u2013 d\u00f6ner kebab med yoghurtlefser \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

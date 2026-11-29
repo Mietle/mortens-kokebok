@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp189.jpg" alt="Koreansk BBQ-svineknoke med kimchipannekake" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Dagen før</li><li class="s">Rør sammen soyasaus, østerssaus, fiskesaus, vann, sesamolje, honning og brunt sukker til sukkeret har løst seg litt opp.</li><li class="s">Finhakk hvitløk og sjalottløk, og ha dem i marinaden sammen med ingefær, sesamfrø og chiliflak.</li><li class="s">Skjær bort det meste av svor og fett på knokene. Legg dem i en bolle eller kjele, hell over marinaden og vend godt. Sett kaldt med lokk i minst 8 timer, gjerne lenger.</li><li class="s">Lag <a href="/o/asiatisk-syltede-gronnsaker/">Asiatisk syltede grønnsaker</a>, så de rekker å trekke i minst 2–3 timer.</li><li class="h">Svineknoke</li><li class="s">Forvarm ovnen til 160 °C. Ta knokene ut av marinaden, tørk dem lett og brun dem raskt på alle sider i en varm panne med olje.</li><li class="s">Legg knokene i en liten ildfast form, hell over marinaden og dekk med folie. Stek i 1 time, ta av folien og stek videre i 1–1 ½ time, til kjøttet slipper beinet. Snu knokene noen ganger underveis.</li><li class="s">Løft knokene ut, ha marinaden i en liten kjele og kok den inn til den er tykk og sticky. Riv kjøttet i biter etter fibrene og vend det inn i den innkokte marinaden.</li><li class="h">Kimchipannekaker og majones</li><li class="s">Kutt kimchien i mindre biter og bland med finsnittet vårløk, mel, kimchilake, vann, sukker og litt salt til en røre.</li><li class="s">Stek tykke pannekaker i olje i en varm panne, ca. 2 minutter på hver side.</li><li class="s">Bland majones med finhakket kimchi, kimchilake og honning. Smak til med salt og pepper.</li><li class="h">Servering</li><li class="s">Anrett kimchipannekakene med sticky svineknoke, syltede grønnsaker og kimchimajones. Topp gjerne med <a href="/o/sprostekt-lok/">Sprøstekt løk</a>.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Deilige koreanske smaker – en spicy og digg smårett som tar litt tid, men virkelig imponerer gjester.</li><li>Marinaden og de syltede grønnsakene kan lages dagen før, så blir selve middagsdagen enklere.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp189">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Koreansk BBQ-svineknoke med kimchipannekake \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

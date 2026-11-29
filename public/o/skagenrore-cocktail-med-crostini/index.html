@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp124.jpg" alt="Skagenrøre cocktail med crostini" style="object-position:50% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Skagenrøre</li><li class="s">Pill rekene og legg dem på litt tørkepapir så de blir så tørre som mulig. Sil av vannet på krepsehalene og legg dem også på papir. Du kan bruke pillede reker – 300 g pillede tilsvarer omtrent 800 g med skall.</li><li class="s">Finhakk løken, og ha løk, dill, majones og rømme i en vid bolle. Riv sitronskallet rett i dressingen. Bruk gjerne <a href="/o/hjemmelaget-majones/">Hjemmelaget majones</a>.</li><li class="s">Skjær reddikene i tynne skiver med skarp kniv eller mandolin.</li><li class="s">Vend reker, krepsehaler, reddik og rogn inn i dressingen. Smak til med sitronsaft, salt og pepper.</li><li class="h">Crostini</li><li class="s">Skjær baguetten i tynne skiver. Stek dem sprø og gylne i olivenolje i en varm stekepanne – eller på stekebrett med bakepapir i ovnen på 180 °C i ca. 10 minutter. Legg dem på kjøkkenpapir og avkjøl helt.</li><li class="h">Servering</li><li class="s">Fordel skagenrøren i vide champagne- eller cocktailglass, og topp med ørretrogn og dill. Server med sprø crostini ved siden av.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Litt som en rekecocktail, bare litt mer premium – perfekt til romjul og nyttårsaften.</li><li>Vil du ha en annen sjømatcocktail? Prøv <a href="/o/krabbecocktail-med-ertepannacotta-og-chilimajones/">Krabbecocktail med ertepannacotta og chilimajones</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp124">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Skagenr\u00f8re cocktail med crostini \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

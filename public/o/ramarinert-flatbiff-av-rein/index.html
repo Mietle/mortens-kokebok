@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp123.jpg" alt="Råmarinert flatbiff av rein" style="object-position:42% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Dagen før</li><li class="s">Renskjær flatbiffen og legg den på et dobbelt lag med plastfolie.</li><li class="s">Brett plastfolien over kjøttet og rull forsiktig, mens du strammer til på sidene. Snurr rullen ytterligere og brett inn endene, slik at rullen blir fast og jevn. Gjenta med neste kjøttstykke.</li><li class="s">Legg rullene i fryseren over natten.</li><li class="h">Saus</li><li class="s">Kok opp soyasaus og sukker. Finhakk chili, rødløk og ingefær, og ha dem i kjelen når sukkeret har løst seg opp. La det trekke på svak varme i 5 minutter og avkjøl.</li><li class="s">Smak til med limesaft og finhakket gressløk.</li><li class="h">Servering</li><li class="s">Ta rullene ut av fryseren og la dem ligge i kjøleskapet i ca. 15 minutter før du skjærer dem.</li><li class="s">Skjær rullen i løvtynne skiver med oppskjærmaskin, eller så tynt du kan med en skarp kniv. Legg skivene rett på et fat.</li><li class="s">Hell sausen over kjøttet noen minutter før servering, og pynt gjerne med vårløk eller gressløk.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Det halvfrosne kjøttet er mye enklere å skjære løvtynt.</li><li>Vil du servere rein på en annen måte? Prøv <a href="/o/mini-pannekaker-med-gravet-reinsdyr/">Mini-pannekaker med gravet reinsdyr</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp123">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"R\u00e5marinert flatbiff av rein \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

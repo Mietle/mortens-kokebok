@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp103.jpg" alt="Ovnsbakte grønnsaker med honning" style="object-position:50% 50%"></div>
@@ -52,12 +52,10 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="meta"><span>Tid <b>20–40 min</b></span><span>Gir <b>4</b></span></div>
 <div class="cols"><div class="card"><h2>Ingredienser</h2><ul class="ing"><li>4 stk. gulrøtter</li><li>250 g sjalottløk</li><li>300 g gresskar</li><li>6 båter hvitløk</li><li>2 stk. rødbeter</li><li>2 stk. gulbeter</li><li>2 ss nøytral olje</li><li>1 ss hvitvinseddik</li><li>2 ss honning</li><li>noen kvister frisk timian</li><li>1 ts salt</li><li>0,5 ts kvernet pepper</li></ul></div>
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skrell gulrøtter, sjalottløk, gresskar, rødbeter, gulbeter og hvitløk. Skjær grønnsakene i mellomstore biter.</li><li class="s">Legg grønnsakene i en ildfast form eller langpanne. Drypp over olje, eddik og honning, og krydre med frisk timian, salt og pepper.</li><li class="s">Vend alt godt sammen og sett formen midt i ovnen. Bak på 210 °C i 30–45 minutter, til grønnsakene er møre og har fått fin farge.</li></ol></div></div>
-<div class="card"><h2>Tips</h2><ul class="tips"><li>Lys sommerhonning gir lett syrlighet og sødme, mens en mørkere honning gir mer kompleks smak.</li><li>Passer til det meste – stek, biff, fisk, <a href="/o/helstekt-kalkun-med-bringebaersaus/">Helstekt kalkun med bringebærsaus</a> eller som en egen rett.</li><li>Hvilken honning passer? Se <a href="https://mortens-kokebok.netlify.app/">honningguiden i kokeboka</a></li></ul></div>
+<div class="card"><h2>Tips</h2><ul class="tips"><li>Lys sommerhonning gir lett syrlighet og sødme, mens en mørkere honning gir mer kompleks smak.</li><li>Passer til det meste – stek, biff, fisk, <a href="/o/helstekt-kalkun-med-bringebaersaus/">Helstekt kalkun med bringebærsaus</a> eller som en egen rett.</li><li>Hvilken honning passer? Se honningguiden</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp103">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Ovnsbakte gr\u00f8nnsaker med honning \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

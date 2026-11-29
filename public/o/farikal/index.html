@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp91.jpg" alt="Fårikål" style="object-position:48% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del hodekålen i båter.</li><li class="s">Legg kjøtt og kål lagvis i en gryte, med kjøtt nederst og fettsiden ned. Strø salt og pepperkorn mellom lagene. Vil du ha jevnet fårikål, strø litt mel mellom lagene også.</li><li class="s">Hell på vannet og kok opp. Legg på lokk og senk varmen.</li><li class="s">La fårikålen trekke til kjøttet er mørt og slipper beinet, ca. 2,5 timer.</li><li class="s">Server fårikålen rykende varm med kokte poteter.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Pepperkornene kan legges i en pepperholder, så slipper du å bite i dem.</li><li>Bruker du kjøtt av voksen sau i stedet for lam, trenger det lenger tid. Kok fårekjøttet en time på forhånd.</li><li>Til 10 porsjoner trenger du en kjele på 10 liter, eller to på 5 liter.</li><li>Fårikål blir enda bedre oppvarmet dagen etter.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp91">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"F\u00e5rik\u00e5l \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

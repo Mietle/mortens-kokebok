@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp135.jpg" alt="Elgcarpaccio med kantarell og bringebær" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Fileten (et par timer før)</li><li class="s">Renskjær indrefileten for eventuelle sener, og brun den lett i en stekepanne.</li><li class="s">Hakk urtene og bland dem med salt og pepper på en fjøl. Rull fileten i blandingen, pakk den inn i plastfolie og legg den i fryseren i et par timer.</li><li class="h">Servering</li><li class="s">Skjær den halvfrosne fileten i 2–3 mm tynne skiver og legg dem utover tallerkenene.</li><li class="s">Stek kantarellene i smør og bland inn appelsinmarmeladen.</li><li class="s">Fordel kantareller, bringebær og kjørvel over kjøttet. Dryss over flaksalt og nykvernet pepper, og server med brød.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Skogens konge i carpaccio, sammen med sopp, bær og et lite innslag av appelsin – passer som forrett, mellomrett eller kveldskos.</li><li>Flere viltforretter: <a href="/o/ramarinert-flatbiff-av-rein/">Råmarinert flatbiff av rein</a> og <a href="/o/rokt-elg-med-solbaerromme-pa-spro-lompe/">Røkt elg med solbærrømme på sprø lompe</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp135">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Elgcarpaccio med kantarell og bringeb\u00e6r \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

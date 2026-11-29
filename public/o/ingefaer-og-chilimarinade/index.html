@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp200.jpg" alt="Ingefær- og chilimarinade" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Riv eller finhakk ingefær og hvitløk, og finhakk chilien. Knus sitrongresset med skaftet på en tresleiv og skjær det fint.</li><li class="s">Ha alt i en skål og bland inn limesaft og olje.</li><li class="s">Legg det du skal marinere i en form eller zip-lock-pose, hell over marinaden og vend så alt blir dekket. Kjøtt kan marinere i minst et par timer, gjerne over natten.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Ingefær, chili og hvitløk passer til det meste. Med lime og sitrongress får marinaden et asiatisk preg – spesielt god til kylling, svin, fisk og skalldyr.</li><li>Fisk og skalldyr bør bare marinere i 30–60 minutter – limesaften «koker» dem ellers og gjør dem melne.</li><li>I zip-lock-pose: klem ut mest mulig luft og legg posen på et fat. Ikke bruk pose til koteletter og stykker med bein, som kan stikke hull.</li><li>Tørkede urter kan også brukes – bløtlegg dem i litt sitronsaft før du blander dem inn.</li><li>Se også <a href="/o/appelsinmarinade/">Appelsinmarinade</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp200">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Ingef\u00e6r- og chilimarinade \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

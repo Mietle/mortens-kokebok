@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp67.jpg" alt="Tortellini med pinnekjøtt og parmesan" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">PASTADEIG</li><li class="s">Hell melet i en haug på benken, lag en grop og knekk i eggene. Ha i en klype salt og arbeid eggene inn i melet med en gaffel.</li><li class="s">Kna deigen i ca. 10 minutter til den er jevn og smidig. Pakk den i plast og la den hvile på benken i 30 minutter.</li><li class="h">FYLL</li><li class="s">Plukk pinnekjøttet av beina og finhakk det.</li><li class="s">Bland med ricotta, gressløk, olivenolje og sitronskall. Smak til med salt og pepper.</li><li class="h">TORTELLINI</li><li class="s">Kjevle eller rull ut deigen så tynt at du kan skimte fingrene gjennom den.</li><li class="s">Stikk ut rundinger med en utstikker eller et glass. Legg en halv teskje fyll på hver og form dem til tortellini.</li><li class="s">Kok tortelliniene i godt saltet vann i ca. 4 minutter.</li><li class="h">SERVERING</li><li class="s">Varm opp pinnekjøttkraften og pisk inn smør og eddik. Smak til med salt.</li><li class="s">Fordel tortelliniene i dype tallerkener, hell over kraften og topp med en skvett olivenolje og revet parmesan.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En perfekt måte å bruke rester av pinnekjøtt og kraft etter julemiddagen.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp67">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Tortellini med pinnekj\u00f8tt og parmesan \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

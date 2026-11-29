@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp208.jpg" alt="Hvitløksmarinade" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Knus hvitløksfeddene med den flate siden av en kniv. Grovhakk grønn pepper, oregano og timian, og ha alt i en skål med oljen.</li><li class="s">Legg det du skal marinere i en form eller zip-lock-pose, hell over marinaden og vend så alt blir dekket. Kjøtt kan marinere i minst et par timer, gjerne over natten.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Hvitløk gir masse smak og passer godt til lam – men marinaden er også god til skalldyr og fisk på grillen. Fisk og skalldyr holder det med en time.</li><li>I zip-lock-pose: klem ut mest mulig luft og legg posen på et fat. Ikke bruk pose til koteletter og stykker med bein.</li><li>Tørkede urter kan også brukes – bløtlegg dem i litt sitronsaft før du blander dem inn.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp208">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hvitl\u00f8ksmarinade \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

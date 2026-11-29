@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp182.jpg" alt="Rognebærgelé" style="object-position:45% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Saften</li><li class="s">Legg rensede rognebær og eplebiter i en kjele og fyll på med vann til det knapt dekker. Kok opp, og la det koke til alt er mørt og har saftet seg.</li><li class="s">Sil saften gjennom et rent, fuktig kjøkkenhåndkle og la den renne av i et par timer, helst over natten. Ikke press – da blir saften uklar.</li><li class="s">Mål opp saften. Sukkermengden er beregnet per ½ liter: har du mer, øker du sukkeret tilsvarende (eller koker saften litt inn). Har du litt for lite, kan du spe med vann eller eplejuice.</li><li class="h">Geléen</li><li class="s">Kok opp saften med kanelstang og muskatblomme, og la det koke kraftig i et par minutter.</li><li class="s">Rør inn sukkeret litt om gangen i den kokende saften. Senk varmen og kok videre i 20–30 minutter. Smak eventuelt til med litt sherry, konjakk eller akevitt.</li><li class="s">Gjør en geléprøve: hell litt varm gelé på en kald asjett og la den stå et par minutter. Trekk en skje gjennom – stivner den, er geléen ferdig. Hvis ikke, kok litt til. Dråpene skal også falle tungt fra en skje.</li><li class="s">Fyll den varme geléen på rene, varme og tørre glass, og skru på lokket. Avkjøl over natten og oppbevar kaldt.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Sure, beske rognebær forandrer karakter etter en natt med frost – på treet eller i fryseren – og blir aromatiske og nydelige. Geléen er et nydelig følge til patéer og kjøttretter.</li><li>Bytt ut halvparten av sukkeret med brunt rørsukker for kraftigere smak.</li><li>Stivner ikke geléen, kan du tilsette pektin etter anvisningen på pakken.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp182">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Rogneb\u00e6rgel\u00e9 \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

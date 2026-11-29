@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp210.jpg" alt="Amerikansk BBQ-saus (the real thing)" style="object-position:45% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Finhakk løk, hvitløk og chili. Fres det i olje til løken er blank og myk.</li><li class="s">Tilsett resten av ingrediensene og kok opp. Skru ned varmen og la sausen småkoke i ca. 45 minutter, til den er passe tykk. Rør av og til.</li><li class="s">Kjør sausen jevn med stavmikser eller i foodprosessor. Spe med litt vann om den er for tykk.</li><li class="s">Hell sausen på rene, tørre og varme glass eller flasker, skru på lokk og la den avkjøles helt.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En ekte amerikansk BBQ-saus med masse smak – lag gjerne dobbel porsjon. Bruk den til å pensle kjøttet under grilling, og som saus ved siden av.</li><li>Røkt paprikapulver gir en fin røyksmak.</li><li>Oppbevares i kjøleskapet og holder seg i minst én måned. Prøv også <a href="/o/hot-honey-bbq-saus/">Hot honey BBQ-saus</a>.</li><li>Perfekt til <a href="/o/spareribs-med-kalsalat-og-bbq-saus/">Spareribs med kålsalat og BBQ-saus</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp210">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Amerikansk BBQ-saus (the real thing) \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

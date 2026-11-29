@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp23d.jpg" alt="Kalvefilet med portvinsaus, ovnsbakte poteter og asparges" style="object-position:48% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">POTETER OG GULRØTTER</li><li class="s">Del potetene i to og gulrøttene på langs. Legg dem i en ildfast form, ringle over olivenolje og dryss over maldonsalt og timian.</li><li class="s">Stek midt i ovnen på 225 °C i ca. 30 minutter, til de er møre. Legg cherrytomatene i formen de siste 10–15 minuttene.</li><li class="h">KALVEFILET</li><li class="s">Brun kalvefileten på alle sider i smør sammen med hvitløk og timian. Krydre med salt og pepper.</li><li class="s">Stikk et steketermometer inn i den tykkeste delen og stek fileten midt i ovnen på 150 °C til kjernetemperaturen er 60–62 °C.</li><li class="s">La kjøttet hvile i minst 15 minutter før du skjærer det i skiver.</li><li class="h">PORTVINSAUS</li><li class="s">Fres sjalottløken i smør til den er blank og myk. Tilsett tomatpuré og la det surre i et par minutter.</li><li class="s">Tilsett portvin, kraft, vann, balsamico, soyasaus og laurbærblad. Kok opp og la sausen koke litt inn. Smak til underveis med mer portvin, soyasaus eller balsamico.</li><li class="s">Jevn eventuelt med litt maizena. Ta ut laurbærbladet rett før servering, rør inn det kalde smøret og smak til med pepper. Sausen skal ikke koke etter at smøret er tilsatt.</li><li class="h">ASPARGES OG ANRETNING</li><li class="s">Knekk av den treaktige enden på aspargesen. Kok den i lettsaltet vann, gjerne med en klype sukker, i et par minutter til den er passe mør, og hell av vannet med en gang.</li><li class="s">Anrett kalveskivene med poteter, gulrøtter, tomater, asparges og litt rødløksmarmelade. Drypp over sausen, pynt med timian og server med en gang.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Har du bare én ovn: stek potetene i ca. 15 minutter på 225 °C, senk til 150 °C og stek kjøttet. Mens kjøttet hviler, skrur du opp igjen og steker ferdig potetene og tomatene.</li><li>Rødløksmarmelade gir retten det lille ekstra. Lag gjerne en stor porsjon, den passer også til julemat og som gave.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp23">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Kalvefilet med portvinsaus, ovnsbakte poteter og asparges \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

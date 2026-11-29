@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp130.jpg" alt="Blåskjellsuppe med tomat og safran" style="object-position:45% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skyll skjellene godt i kaldt vann. Fjern ødelagte skjell og skjell som ikke lukker seg når du slår dem lett mot underlaget. Fjern byssustråden («skjegget»). Oppdrettsskjell er da klare til bruk. Sanker du selv, skraper du vekk alger, rur og annet som vokser på skallet med en skarp kniv.</li><li class="s">Ha safranen i en skål og hell over litt kokende vann.</li><li class="s">Skjær vårløken i ringer og finhakk hvitløken. Ta vare på litt vårløk til pynt.</li><li class="s">Smelt smøret i en stor kjele og fres løk og hvitløk myk og blank. Tilsett laurbærblad, timiankvister og chilipulver, og fres videre i et minutt. Ha i blåskjellene, safranvannet og buljongen.</li><li class="s">Legg på lokk og damp blåskjellene i 5–6 minutter, til alle har åpnet seg godt.</li><li class="s">Plukk ut de fleste blåskjellene fra skallet, men ta vare på noen hele til pynt.</li><li class="s">Sett kjelen tilbake på varmen og tilsett tomater og fløte. Kok opp og smak til med sitronsaft, salt og pepper.</li><li class="s">Fordel skjellene i dype tallerkener og hell over kokende varm suppe. Pynt med hele skjell, vårløk og timian, og server med ferskt brød og smør.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Safran og tomat gir både farge og en særegen, fantastisk smak – og suppen er mettende nok til middag.</li><li>Liker du blåskjell? Prøv også <a href="/o/kremet-blaskjell/">Kremet blåskjell</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp130">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Bl\u00e5skjellsuppe med tomat og safran \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

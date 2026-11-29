@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp186.jpg" alt="Timianpoteter med spekeskinke" style="object-position:40% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Kok potetene møre i lettsaltet vann med 6–7 timiankvister. Hell av vannet og la potetene dampe seg tørre. Dette kan gjøres i god tid før servering.</li><li class="s">Legg noen timiankvister på hver potet, rull en skive spekeskinke rundt og fest med en tannpirker.</li><li class="s">Smelt smøret i en stekepanne. Når det bruser godt, legger du i potetene og bruner dem raskt på alle sider – skinken skal bare få en lett gyllen farge.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Norske mandelpoteter servert på litt mer avansert vis – en lekker liten tapasrett.</li><li>Du kan bruke bacon i stedet for spekeskinke, men da trenger potetene litt lengre steketid.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp186">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Timianpoteter med spekeskinke \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

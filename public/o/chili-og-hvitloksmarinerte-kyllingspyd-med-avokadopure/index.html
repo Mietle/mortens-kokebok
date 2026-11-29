@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp185.jpg" alt="Chili- og hvitløksmarinerte kyllingspyd med avokadopuré" style="object-position:40% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del kyllingfiletene i fire strimler på langs og legg dem i en bolle.</li><li class="s">Bland hvitløk, søt chilisaus – gjerne <a href="/o/sot-chilisaus/">Søt chilisaus</a> – soyasaus og olivenolje, og hell marinaden over kyllingen. La den marinere i ca. 2 timer i kjøleskapet.</li><li class="s">Bruker du trespyd, legger du dem i vann i 15 minutter før bruk, så tar de ikke fyr.</li><li class="s">Del avokadoene, fjern stein og skall, og kjør dem glatte i en foodprosessor med olivenolje og limesaft. Smak til med salt og pepper.</li><li class="s">Tre kyllingstrimlene på spyd og grill dem i ca. 3 minutter på hver side, til de er gjennomstekt.</li><li class="s">Server spydene med avokadopuré, og pynt eventuelt med fersk chili i skiver.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En liten koserett, eller én av flere småretter på et tapasbord. Spydene kan også grilles ute.</li><li>Skal du ha med spydene på tur, kan avokadopureen lages på forhånd – drypp litt limesaft over så den ikke blir brun.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp185">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Chili- og hvitl\u00f8ksmarinerte kyllingspyd med avokadopur\u00e9 \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

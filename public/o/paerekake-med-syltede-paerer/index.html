@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp85.jpg" alt="Pærekake med syltede pærer" style="object-position:45% 62%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">SYLTEDE PÆRER (GJERNE DAGEN FØR)</li><li class="s">Kok opp vann, sukker, hvitvin, vaniljestang, sitronsaft og -skall, stjerneanis og kanel til en lake.</li><li class="s">Skrell pærene og legg dem i kaldt vann med litt sitron, så de ikke blir brune.</li><li class="s">Legg pærene i laken og la dem trekke under lokk i 6 minutter.</li><li class="s">Sett kjelen til side og la pærene bli kalde i laken. Legg en tallerken over, så de holder seg under laken.</li><li class="s">Ha pærene over i et norgesglass og hell over laken. De blir best om de får stå over natten.</li><li class="h">KAKEN</li><li class="s">Sett ovnen på 175 °C og smør en springform på 22 cm.</li><li class="s">Rør smør og sukker hvitt, og tilsett ett og ett egg. Sikt inn mel og bakepulver og rør til en jevn røre.</li><li class="s">Hell røren i formen og dryss over revet kransekakemasse.</li><li class="s">Del pærene i to, fjern kjernehuset og trykk halvdelene ned i røren.</li><li class="s">Stek kaken midt i ovnen i ca. 35 minutter.</li><li class="h">SERVERING</li><li class="s">Server kaken lun eller avkjølt, gjerne med is eller pisket krem.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Har du dårlig tid, kan du bruke pærene så snart de er avkjølt, eller bruke hermetiske pærer.</li><li>Kransekakemassen gir en sprø og knasende topp.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp85">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"P\u00e6rekake med syltede p\u00e6rer \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

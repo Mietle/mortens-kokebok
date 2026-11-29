@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp92.jpg" alt="Lasagne" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">KJØTTSAUS</li><li class="s">Skjær baconet i små biter og stek det gyllent i litt olje. Tilsett mer olje og brun kjøttdeigen på sterk varme, gjerne i to omganger.</li><li class="s">Senk varmen og stek løk, gulrot og selleri til grønnsakene er myke og blanke. Bland inn bacon og kjøttdeig.</li><li class="s">Lag en grop i midten av pannen, ha i litt olje og fres tomatpuréen i noen minutter.</li><li class="s">Tilsett tomater, kraft og oregano, og la sausen småkoke i minst 10 minutter til den tykner. Har du tid, la den gjerne småkoke under lokk i ca. 1,5 time for enda mer smak. Rør innimellom og smak til med salt og pepper.</li><li class="h">OSTESAUS</li><li class="s">Smelt smøret og rør inn melet. Spe med melk under omrøring og la sausen koke i ca. 10 minutter. Den skal være ganske tykk.</li><li class="s">Rør inn parmesan til den har smeltet, og smak til med salt, pepper og muskat.</li><li class="h">MONTERING OG STEKING</li><li class="s">Sett ovnen på 200 °C. Legg kjøttsaus, lasagneplater og ostesaus lagvis i en ildfast form, og avslutt med plater og ostesaus.</li><li class="s">Dryss over revet ost og stek i 30–40 minutter. Kjenn med en spiss kniv at pastaen er mør.</li><li class="s">La lasagnen hvile noen minutter før servering, gjerne med baguette og en grønn salat.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Langtidskokt kjøttsaus gir den beste lasagnen. Kjøttsausen kan gjerne lages dagen før.</li><li>Lasagne blir ofte enda bedre oppvarmet dagen etter.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp92">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Lasagne \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

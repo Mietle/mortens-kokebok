@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp71.jpg" alt="Andeconfit med løkkompott og mandelpotetstappe" style="object-position:50% 48%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">ANDECONFIT</li><li class="s">Sett ovnen på 180 °C. Ta lårene ut av boksen og tørk av fettet.</li><li class="s">Legg lårene på en stekeplate og stek midt i ovnen i ca. 20 minutter, til skinnet er sprøtt.</li><li class="h">LØKKOMPOTT</li><li class="s">Skrell løken og del den i båter.</li><li class="s">Smelt sukkeret i en gryte til det er lysebrunt. Tilsett løk, eddik og vann.</li><li class="s">Kok opp og la det småkoke under lokk til løken er mør. Spe med litt vann hvis det holder på å koke tørt, og smak til med salt og pepper.</li><li class="h">MANDELPOTETSTAPPE</li><li class="s">Lag stappen etter oppskriften <a href="/o/mandelpotetstappe/">Mandelpotetstappe</a>, halvert til 4 porsjoner.</li><li class="s">Kort fortalt: kok potetene møre og damp dem tørre. Varm melk, fløte, smør og timian uten at det koker. Mos potetene, ta ut timianen og visp inn melkeblandingen og crème fraîche til en luftig stappe.</li><li class="s">Drypp eventuelt over litt trøffelolje og smak til med salt.</li><li class="h">SERVERING</li><li class="s">Legg stappen på tallerkenen, sett andelåret oppå og fordel løkkompotten rundt.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Perfekt helgemat og nyttårsmiddag. Andefettet fra boksen er gull verdt til å steke poteter i senere.</li><li>Mandelpotetstappen finner du også som egen oppskrift: <a href="/o/mandelpotetstappe/">Mandelpotetstappe</a></li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp71">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Andeconfit med l\u00f8kkompott og mandelpotetstappe \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

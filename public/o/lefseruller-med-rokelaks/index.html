@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp184.jpg" alt="Lefseruller med røkelaks" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Finhakk dill og rødløk.</li><li class="s">Smør Snøfrisk i et jevnt, tynt lag utover lefsene, og legg på røkelaksen.</li><li class="s">Fordel ruccola over, og dryss på dill og rødløk.</li><li class="s">Rull lefsene stramt sammen og skjær dem i biter på 3–4 cm. Legg dem på et serveringsfat.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En klassiker de fleste setter pris på – like god på koldtbordet som til lunsj.</li><li>En super delerett når alle tar med et fat hver til et felles matbord.</li><li>Rull lefsene i plastfolie og la dem stå kaldt en time før du skjærer dem, så blir bitene penere.</li><li>Ekstra godt med hjemmelaget <a href="/o/kaldroykt-villaks/">Kaldrøykt villaks</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp184">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Lefseruller med r\u00f8kelaks \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

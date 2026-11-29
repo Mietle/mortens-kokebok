@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp167.jpg" alt="Tynnbrød med rug" style="object-position:55% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Dag 1 – deigen</li><li class="s">Varm opp 110 g melk med honning og smør i en liten kjele til smøret er smeltet. La blandingen avkjøles til den er fingervarm.</li><li class="s">Rør ut tørrgjæren i 1 ss melk og la det stå i 10 minutter.</li><li class="s">Ha hvetemel og rugmel i en bakebolle sammen med den avkjølte melkeblandingen, og elt i 10 minutter.</li><li class="s">Tilsett yoghurt eller crème fraîche, salt og gjærblandingen, og elt videre i ca. 15 minutter, til deigen er smidig og elastisk. Tilsett litt mel ved behov – deigen skal være lett å jobbe med, men ikke tørr.</li><li class="s">Dekk til deigen, eller ha den i en tett boks med lokk, og la den heve i ca. 2 timer i romtemperatur. Sett den så i kjøleskapet over natten.</li><li class="h">Dag 2 – utbaking</li><li class="s">Ta deigen ut av kjøleskapet og la den ligge i romtemperatur i 2 timer før utbaking.</li><li class="s">Del deigen i emner på 85–90 g. Kjevle dem ut til tynne leiver på ca. 20 cm i diameter, og prikk dem med en gaffel.</li><li class="s">Varm en tørr stekepanne på middels varme og stek leivene ca. 1 minutt på hver side, til de får brune flekker.</li><li class="s">Legg de ferdige tynnbrødene i et rent kjøkkenhåndkle, så de holder seg myke.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Myke tynnbrød med rug og et snev av honning – gode til wraps eller som tilbehør til suppe og gryterett.</li><li>Vil du ha flere, dobler du oppskriften.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp167">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Tynnbr\u00f8d med rug \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

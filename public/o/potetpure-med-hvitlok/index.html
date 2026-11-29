@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp157.jpg" alt="Potetpuré med hvitløk" style="object-position:50% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skrell potetene og hvitløken, og kok dem møre i usaltet vann. Hell av vannet.</li><li class="s">Varm fløten lett mens potetene koker.</li><li class="s">Mos poteter og hvitløk, og rør inn smør og den varme fløten. Smak til med salt og pepper.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Mandelpotet er en av de aller beste sortene til potetmos – hvitløken kokes med for ekstra smak, og ekte fløte og smør gjør den silkemyk.</li><li>Blir moset for tykt, sper du med litt mer fløte, litt om gangen, til du får ønsket konsistens.</li><li>Passer til utrolig mange retter, for eksempel <a href="/o/braisert-okseskank-med-rotgronnsaker/">Braisert okseskank med rotgrønnsaker</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp157">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Potetpur\u00e9 med hvitl\u00f8k \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

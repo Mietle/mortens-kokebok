@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp144.jpg" alt="Bakt potet med langtidskokt høyrygg" style="object-position:50% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Høyrygg</li><li class="s">Skjær kjøttet i terninger på ca. 2 × 2 cm. Skjær løken i båter og finhakk hvitløken.</li><li class="s">Varm smør eller olje i en gryte. Når smøret slutter å bruse, bruner du kjøttet. Surr deretter løk og hvitløk i gryten til løken er blank.</li><li class="s">Ha i tomatpuré, chilipulver og spisskummen og fres raskt. Tilsett hakkede tomater og kraft, så det dekker kjøttet.</li><li class="s">La kjøttet småkoke under lokk på middels lav varme i 1–2 timer, til det er mørt. Fyll på med litt væske underveis om nødvendig. Har du en ildfast gryte med lokk, kan den også stå i ovnen på 150 °C.</li><li class="h">Bakepotet</li><li class="s">Forvarm ovnen til 220 °C. Stikk mange små hull i potetene med en gaffel, pensle med olje og dryss over salt og pepper. Stek midt i ovnen i ca. 1 time, til skallet er gyllent og sprøtt og en spiss kniv glir lett gjennom.</li><li class="h">Ferdigstilling</li><li class="s">Når kjøttet er så vidt mørt, tilsetter du chilibønnene og koker til alt er gjennomvarmt. Riv over sjokoladen og smak til med brunt sukker, salt, pepper og eventuelt mer chili.</li><li class="s">Skjær ett eller to snitt i toppen av potetene og klem på midten så de åpner seg. Løsne potetkjøttet med en gaffel og vend inn litt smør og revet ost. Topp gjerne med et pepperdryss.</li><li class="s">Fyll potetene med høyrygg og topp med en klatt rømme, vårløk i ringer, koriander og tortillachips.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Luksusvarianten av en gatekjøkkenfavoritt: mørt, langtidskokt høyrygg, ekstra rømme og sprø tortillachips. Next level!</li><li>Velg melne eller middels melne poteter av en viss størrelse, for eksempel Kerrs Pink, Beate, Atrix, van Gogh eller Pimpernel. Du trenger ikke de som er pakket i folie. Små poteter går også – beregn da flere per person og kortere tid.</li><li>Start med kjøttet først – potetene kan stekes mens høyryggen småkoker.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp144">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Bakt potet med langtidskokt h\u00f8yrygg \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

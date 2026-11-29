@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp147.jpg" alt="Fransk lammegryte" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skrell sjalottløken og finhakk hvitløken. Skrell gulrøttene og del dem i biter.</li><li class="s">Varm smør i en stekepanne og brun kjøttet på alle sider. Legg det over i en vid gryte.</li><li class="s">Stek sjalottløk og hvitløk raskt i samme panne, og ha det over i gryten.</li><li class="s">Hell i vinen og tilsett hakkede tomater, tomatpuré, gulrøtter, timian og laurbærblad. Spe med nok vann til at kjøttet nesten er dekket, men ikke helt.</li><li class="s">Kok opp, senk varmen og legg på lokk. La gryten småkoke i 1–1 ½ time, til kjøttet er helt mørt og løsner lett fra beinet.</li><li class="s">Skyll bønnene godt og ha dem i gryten. Varm gjennom og smak til med salt, pepper og eventuelt litt sukker.</li><li class="s">Server rykende varm med godt, ferskt brød – for eksempel <a href="/o/eltefritt-grytebrod/">Eltefritt grytebrød</a> – og/eller kokte poteter.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En varmende gryte for kalde dager: lam, en vinskvett og grønnsaker som får kose seg på lav varme. Så enkelt, og så godt!</li><li>Bytt gjerne rødvinen med hvitvin. Retten er også fin for å bruke opp rester av lammestek, og smakfulle pølser passer godt i gryten.</li><li>Bruker du fårikålkjøtt av får i stedet for lam, trenger det lengre koketid – ca. 3 timer.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp147">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Fransk lammegryte \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

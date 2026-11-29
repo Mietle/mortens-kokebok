@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp150.jpg" alt="Oksekasserolle med mørkt øl" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skjær kjøttet i terninger på ca. 4 × 4 cm. Del løken i båter, skjær gulrøttene i skiver og knus hvitløken.</li><li class="s">Varm olje i en tykkbunnet gryte og brun kjøttet i flere omganger. Sett det til side.</li><li class="s">Fres løk, gulrot og hvitløk i samme gryte til grønnsakene får fin farge.</li><li class="s">Ha kjøttet tilbake i gryten og hell i vann og øl. Tilsett buljongterning, eddik, sukker, muskat, stjerneanis, laurbærblad og tørket steinsopp.</li><li class="s">Kok opp, senk varmen og legg på lokk. La gryten trekke i 1–1 ½ time, til kjøttet er mørt.</li><li class="s">Del soppen i skiver og stek den i litt olje til den får fin farge. Ha den i gryten.</li><li class="s">Rør ut maisennaen i kaldt vann og spe gryten. Kok opp og smak til med salt og pepper. Fisk ut stjerneanis og laurbærblad.</li><li class="s">Dryss over hakket persille før servering.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En europeisk crossover-gryte med eksotiske krydder – engelsk mørkt øl gjør den til en skikkelig smaksbombe.</li><li>Server med potetmos, <a href="/o/polenta-med-parmesan/">Polenta med parmesan</a> eller godt brød som <a href="/o/eltefritt-grytebrod/">Eltefritt grytebrød</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp150">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Oksekasserolle med m\u00f8rkt \u00f8l \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

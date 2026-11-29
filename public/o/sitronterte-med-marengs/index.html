@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp83.jpg" alt="Sitronterte med marengs" style="object-position:48% 62%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">TERTEBUNN</li><li class="s">Del vaniljestangen på langs og skrap ut frøene. Riv bare det gule av sitronskallet.</li><li class="s">Kjør vaniljefrø, sitronskall, mel, melis og smør raskt sammen i en foodprosessor. Tilsett egget og kjør til deigen samler seg.</li><li class="s">Kna deigen raskt sammen, pakk den inn og legg den kaldt i minst 20 minutter.</li><li class="s">Kjevle deigen ut mellom to bakepapirark til 2–3 mm. Kle en paiform på 22 cm, skjær bort overflødig deig og prikk bunnen. Sett formen kaldt i 10 minutter.</li><li class="s">Stek bunnen på 180 °C i ca. 12 minutter, til den er gyllen. La den avkjøles.</li><li class="h">SITRONKREM</li><li class="s">Bløtlegg gelatinen i kaldt vann i 5–10 minutter.</li><li class="s">Varm sitronsaft, egg og sukker på svak varme under stadig omrøring, til blandingen tykner. Pass på at den ikke svir seg.</li><li class="s">Klem vannet ut av gelatinen og rør den inn til den er oppløst. Ta kjelen av varmen.</li><li class="s">La kremen avkjøles litt, men ikke så lenge at den stivner. Pisk inn smøret litt om gangen.</li><li class="s">Hell kremen i tertebunnen og sett den kaldt i minst 2–3 timer, til den har stivnet.</li><li class="h">MARENGS</li><li class="s">Pisk eggehvitene med saltet i en ren bolle av glass eller stål, først sakte til et mykt skum, så raskere til stive topper.</li><li class="s">Tilsett sukkeret litt om gangen og pisk til marengsen er blank og sukkeret er oppløst. Ikke pisk for lenge, da blir den kornete.</li><li class="s">Sprøyt marengsen i små topper over terten og brenn den gyllen med en gassbrenner.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Har du ikke gassbrenner, sett terten øverst i ovnen på 250 °C med grill til marengsen er gyllen. Det går fort, så følg godt med.</li><li>Prøv også den norske varianten: <a href="/o/multeterte-med-marengs/">Multeterte med marengs</a>.</li><li>Lag dem gjerne som små porsjonsterter: <a href="/o/sma-sitronterter-med-marengs/">Små sitronterter med marengs</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp83">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Sitronterte med marengs \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

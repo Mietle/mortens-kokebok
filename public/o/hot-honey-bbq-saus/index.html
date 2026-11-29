@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp201.jpg" alt="Hot honey BBQ-saus" style="object-position:45% 45%"></div>
@@ -52,12 +52,10 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="meta"><span>Tid <b>under 20 min</b></span><span>Gir <b>ca. 4 dl</b></span></div>
 <div class="cols"><div class="card"><h2>Ingredienser</h2><ul class="ing"><li>2,5 dl ketchup</li><li>1 dl honning</li><li>2 ss brunt sukker</li><li>0,5 dl eplecidereddik</li><li>1 ss worcestershiresaus</li><li>0,5 ts chilipulver</li><li>0,5 ts løkpulver</li><li>0,5 ts hvitløkspulver</li><li>0,5 ts røkt paprikapulver</li><li>0,25 ts salt</li></ul></div>
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Bland alle ingrediensene i en liten kjele.</li><li class="s">Kok opp, skru ned varmen og la sausen småkoke på lav varme i 5–10 minutter, til den tykner litt. Smak til med mer chilipulver om du vil ha den enda hottere.</li><li class="s">La sausen avkjøles og hell den på en spruteflaske eller et glass. La den helst stå en time før bruk.</li></ol></div></div>
-<div class="card"><h2>Tips</h2><ul class="tips"><li>BBQ-varianten av <a href="/o/hot-honey/">Hot honey</a>: søt honning, spicy chili og syrlig eplecidereddik.</li><li>Usikker på hvilken honning du skal velge? Se <a href="https://mortens-kokebok.netlify.app/">honningguiden i kokeboka</a>.</li><li>Med en hjemmelaget BBQ-saus klar i kjøleskapet er du klar for grillmat på kort varsel. Den holder seg i flere uker kaldt på et rent glass med lokk.</li><li>Vil du ha en klassisk variant uten honning, se <a href="/o/amerikansk-bbq-saus-the-real-thing/">Amerikansk BBQ-saus (the real thing)</a>.</li></ul></div>
+<div class="card"><h2>Tips</h2><ul class="tips"><li>BBQ-varianten av <a href="/o/hot-honey/">Hot honey</a>: søt honning, spicy chili og syrlig eplecidereddik.</li><li>Usikker på hvilken honning du skal velge? Se honningguiden.</li><li>Med en hjemmelaget BBQ-saus klar i kjøleskapet er du klar for grillmat på kort varsel. Den holder seg i flere uker kaldt på et rent glass med lokk.</li><li>Vil du ha en klassisk variant uten honning, se <a href="/o/amerikansk-bbq-saus-the-real-thing/">Amerikansk BBQ-saus (the real thing)</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp201">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hot honey BBQ-saus \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

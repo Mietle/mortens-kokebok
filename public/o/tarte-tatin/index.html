@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp173.jpg" alt="Tarte Tatin" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Ta butterdeigplatene ut av frysen og la dem tine på et bakepapir. Forvarm ovnen til 180 °C.</li><li class="s">Skrell eplene, fjern kjernehus og stilk, og del hvert eple i fire båter. Det gjør ikke noe om de blir litt brune.</li><li class="s">Smelt sukkeret langsomt i en ovnsfast stekepanne (28–30 cm) på middels varme. Press gjerne over litt sitronsaft, men unngå å røre – da kan karamellen krystallisere seg.</li><li class="s">Når karamellen er gyllen til mørk, legger du eplebåtene i med den buede siden ned. Lag en ring ytterst først og fyll inn midten. Får ikke alle plass, legger du i resten når de første har kokt litt.</li><li class="s">La eplene koke i karamellen i 7–8 minutter. Tilsett smøret og la det koke inn i 2–3 minutter til.</li><li class="s">Legg butterdeigplatene litt omlott på en melet benk, så de danner et kvadrat. Dryss over litt mel og kjevle ut til et kvadrat som dekker pannen. Skjær bort hjørnene så du får en rund leiv.</li><li class="s">Legg deigen over eplene så alle er dekket. Pensle med sammenpisket egg og stikk et lite hull i midten.</li><li class="s">Stek midt i ovnen i 30–35 minutter, til butterdeigen har hevet seg og er gyllen og sprø.</li><li class="s">Legg en tallerken opp ned over pannen, hold hånden flatt på tallerkenen og et fast grep om håndtaket, og vend kaken raskt mens den er varm – ellers kan den sette seg fast.</li><li class="s">Server varm med pisket crème fraîche med vaniljesukker.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En fransk dessertklassiker: epler karamellisert i sukker og smør, stekt under sprø butterdeig og vendt etter steking. Imponerende, men overraskende enkel.</li><li>Bruk en litt fast eplesort – i sesong er norske epler å foretrekke.</li><li>Pannen skal i ovnen, så håndtaket må tåle varme.</li><li>Kan lages i forveien og varmes forsiktig i ovnen på fatet.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp173">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Tarte Tatin \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

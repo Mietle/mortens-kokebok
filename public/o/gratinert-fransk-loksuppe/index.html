@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp29b.jpg" alt="Gratinert fransk løksuppe" style="object-position:47% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skjær løken i ca. 4–5 mm tykke skiver.</li><li class="s">Varm en romslig gryte og ha i smør eller olje og løk. Stek løken på middels varme til den er myk og blank. Dryss over sukker og stek videre til løken har fått en fin, gyllenbrun farge. Finhakk hvitløk og tilsett mot slutten av steketiden.</li><li class="s">Hell kraft i kjelen og kok opp. Tilsett timian og laurbærblad som er buntet sammen med mathyssing (Krydderbunt). Senk varmen og la suppen småkoke i minst 15–20 minutter, gjerne lenger. Smak til med salt og kvernet pepper.</li><li class="s">Forvarm ovnen til 220 °C. Skjær baguetter i litt tykke skiver og legg på hvitløkssmør. Legg baguettene på et bakebrett og rist dem til de er sprø (ca. 5–10 min).</li><li class="s">Ta ut krydderbunten og fordel suppen i ildfaste suppeskåler. Dryss over ost og sett formene inn midt i ovnen på 225 °C i 3–5 minutter, til osten er gyllen og boblende. Topp gjerne med litt pepper og finhakka gressløk ved servering, samt legg de ristede hvitløksbaguettene enten i en kurv eller fordelt pr. porsjon ved siden av suppeskålen.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Bruk gjerne en hjemmelaget kraft til denne suppen eller buljongterninger/ fond som blandes ut i vann tilsvarende mengde kraft i oppskriften. Ferdig utblandet kraft kan også benyttes.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp29">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Gratinert fransk l\u00f8ksuppe \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

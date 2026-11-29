@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp14.jpg" alt="Pannestekt torskeloin med kaperssmørsaus" style="object-position:47% 51%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">POTETER OG TORSK</li><li class="s">Skjær poteter i mindre biter og ha dem i en ildfast form. Ha i olivenolje, timian, salt og pepper. Bland godt og sett formen i stekeovnen på 180 °C. Stek i 25 minutter og ha tomater i formen når det gjenstår 10 minutter av stekingen.</li><li class="s">Tørk torskefilet med kjøkkenpapir, skjær fileten i porsjonsstykker og krydre med salt, malt nellik og pepper.</li><li class="s">Ha smør i en middels varm stekepanne. Ha fiskestykkene i panna når smøret har fått en nøttebrun farge. Stek til den har fått en fin gyllen farge på begge sider.</li><li class="s">Skjær sukkererter i to på langs. Ha smør i en stekepanne på middels varme og fres et knust kardemommefrø, ta det ut og tilsett sukkererter. Stek i ca. 2 minutter.</li><li class="h">KAPERSSMØRSAUS</li><li class="s">Finhakk sjalottløk og hvitløk, og surr i olivenolje til løken er blank.</li><li class="s">Tilsett hvitvin og kok til det halve. Hell i kremfløte og kok til det halve igjen.</li><li class="s">Sil sausen over i en ny kasserolle, varm opp sausen til kokepunktet og rør inn smør, litt om gangen.</li><li class="s">Smak til med sitronsaft, salt og pepper. Ha kapers i sausen rett før servering.</li></ol></div></div>
 
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp14">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Pannestekt torskeloin med kaperssm\u00f8rsaus \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp156.jpg" alt="Braisert okseskank med rotgrønnsaker" style="object-position:60% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Forvarm ovnen til 160 °C.</li><li class="s">Brun okseskanken godt i olje og smør i en ildfast gryte. Øs stekefettet over området rundt beinet, så også toppen blir jevnt brunet. Ta gryten av varmen og krydre med salt og pepper.</li><li class="s">Skrell løken og del den i to. Skrell sellerirota og del den i åtte båter. Skrell gulrøttene og skjær dem i store biter. Legg grønnsakene rundt skanken.</li><li class="s">Tilsett tomater, skrellede hvitløksfedd, tomatpuré, kanelstang, laurbærblad og timian. Hell over rødvin og kraft.</li><li class="s">Legg på lokk – eller dekk med aluminiumsfolie om gryten ikke er høy nok – og sett gryten i ovnen.</li><li class="s">La skanken stå i 3–4 timer, til kjøttet er mørt og slipper beinet. Server med <a href="/o/potetpure-med-hvitlok/">Potetpuré med hvitløk</a>, <a href="/o/kanaripoteter-saltkokte-poteter/">Kanaripoteter – saltkokte poteter</a> eller <a href="/o/polenta-med-parmesan/">Polenta med parmesan</a>.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Rustikk, raus og full av smak: Etter timer i ovnen smelter margen ned i gryten og løfter både saus og rotgrønnsaker. Imponerende når beinpipa settes på bordet.</li><li>Vil du variere stappen, kan du også prøve <a href="/o/mandelpotetstappe/">Mandelpotetstappe</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp156">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Braisert okseskank med rotgr\u00f8nnsaker \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

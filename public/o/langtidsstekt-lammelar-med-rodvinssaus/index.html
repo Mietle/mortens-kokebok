@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp57.jpg" alt="Langtidsstekt lammelår med rødvinssaus" style="object-position:48% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">LAMMELÅRET</li><li class="s">Forvarm ovnen til 80 °C over- og undervarme.</li><li class="s">Ta rosmarinbladene av de harde stilkene og mos dem i en morter med olje, salt, pepper og fire fedd hvitløk.</li><li class="s">Lag små snitt i lammelåret og gni mosen godt inn, også ned i snittene.</li><li class="h">GRØNNSAKER OG STEKING</li><li class="s">Del gulrøtter og selleri i store biter, og del de hele hvitløkene i to på tvers. Legg alt i en langpanne eller ildfast form.</li><li class="s">Legg lammelåret oppå grønnsakene og hell balsamico og vann i formen.</li><li class="s">Stek i ovnen i ca. 8 timer, til kjøttet flaker seg med en gaffel. Med steketermometer: 63–65 °C gir medium, 65–70 °C medium pluss og over 70 °C gjennomstekt.</li><li class="s">La lammelåret hvile i 15–20 minutter før du skjærer det. Da blir kjøttet saftigere og lettere å skjære pent.</li><li class="h">RØDVINSSAUS</li><li class="s">Sil kraften fra formen og kok den opp med rødvinen. Spe med litt vann om nødvendig.</li><li class="s">La sausen småkoke uten lokk i 10–20 minutter, til den har kokt inn omtrent en tredjedel. Smak underveis.</li><li class="s">Jevn eventuelt med litt maizena. Ta kjelen av varmen og rør inn smøret. Smak til med salt og pepper.</li><li class="h">SERVERING</li><li class="s">Kok potetene og server dem hele, eller lag potetmos. Server lammelåret med de ovnsbakte grønnsakene, rødvinssausen og potetene.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Vil du ha enda mer smak, kan du bytte ut oljen og saltet i rosmarinmosen med 50 g ansjosfilet i olje.</li><li>Perfekt til selskap: sett låret i ovnen om morgenen, så er middagen nesten ferdig når gjestene kommer.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp57">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Langtidsstekt lammel\u00e5r med r\u00f8dvinssaus \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

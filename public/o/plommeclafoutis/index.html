@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp171.jpg" alt="Plommeclafoutis" style="object-position:45% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Forvarm ovnen til 190 °C.</li><li class="s">Del plommene i to og fjern steinene. Press over sitronsaft, så de ikke blir brune.</li><li class="s">Visp sammen egg, fløte, sukker, hvetemel og malte mandler til en glatt, klumpfri røre.</li><li class="s">Smør bunnen og sidene i en form på ca. 20 × 30 cm, og legg i plommene med snittflaten ned. Hell røren forsiktig over.</li><li class="s">Stek midt i ovnen i 25–30 minutter, til clafoutisen har hevet seg og er gyllen på toppen.</li><li class="s">Dryss over melis og server lun med lettvispet krem.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Clafoutis er en slags ovnspannekake med frukt, tradisjonelt laget med mørke kirsebær. Her brukes modne norske plommer.</li><li>Bytt gjerne plommene med modne kirsebær eller norske moreller.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp171">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Plommeclafoutis \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

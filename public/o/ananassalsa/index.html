@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp116.jpg" alt="Ananassalsa" style="object-position:50% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skjær av topp og bunn på ananasen med en skarp kniv. Still den på høykant og skjær av skallet, og fjern eventuelle pigger. Del ananasen i to og skjær ut den harde kjernen.</li><li class="s">Skjær ananasen i små biter. Skjær vårløken i ringer, finhakk chili og rødløk, og grovhakk koriander.</li><li class="s">Bland alt i en bolle med olivenolje, sesamolje, limesaft og -skall. Smak til med salt til slutt.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Vil du bruke ananasen som skål: del den i to på midten, skjær langs kanten på innsiden og noen snitt innover, og vipp ut bitene med en skje.</li><li>Ananaskjernen gir frisk smak i en karaffel med vann.</li><li>Holder seg i kjøleskapet i noen dager. Perfekt til grillet svin og til <a href="/o/varruller-med-kylling/">Vårruller med kylling</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp116">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Ananassalsa \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp142.jpg" alt="Coq au vin med hvitvin" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del høna i passe store serveringsstykker: Skjær av lårene og del dem i to ved leddet. Skjær ut brystene og del dem i to. Du bestemmer selv om du vil ha med bein eller ikke – resten av skroget kan du koke kraft på.</li><li class="s">Grovhakk løken, kutt baconet i grove biter (ca. 2 × 2 cm) og finhakk hvitløken.</li><li class="s">Varm halvparten av smøret og oljen i en vid stekepanne og brun kjøttstykkene på begge sider. Legg dem over i en gryte.</li><li class="s">Fres løk og bacon i pannen til løken er blank og myk og baconet har endret farge. Tilsett hvitløk og fres videre i ett minutt. Ha alt i gryten sammen med kjøttet.</li><li class="s">Hell litt av hvitvinen i pannen, kok ut stekeskorpen og hell det i gryten.</li><li class="s">Del soppen i biter. Varm pannen på nytt med resten av smøret og oljen, og fres soppen i 4–5 minutter. Ha soppen i gryten sammen med resten av hvitvinen.</li><li class="s">Tilsett litt vann om nødvendig, til kjøttet akkurat er dekket. Kok opp, legg på lokk og la gryten småkoke i 1–2 timer, til kjøttet er mørt.</li><li class="s">Tilsett fløten og kok videre i 10 minutter. Smak til med salt og pepper.</li><li class="s">Vil du ha tykkere saus, rører du ut maisennaen i litt kaldt vann og rører den inn i gryten. La det koke opp.</li><li class="s">Dryss over hakket persille og server med ferskt brød – for eksempel <a href="/o/eltefritt-grytebrod/">Eltefritt grytebrød</a> – poteter eller ris.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Klassikeren coq au vin – men med tørr hvitvin i stedet for rødvin. Jo lenger den får stå og kose seg på ovnen, desto bedre blir den.</li><li>Bruk samme type hvitvin i gryten som du serverer til maten, gjerne en tørr chardonnay fra Burgund.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp142">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Coq au vin med hvitvin \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

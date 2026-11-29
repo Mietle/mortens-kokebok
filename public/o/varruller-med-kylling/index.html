@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp115.jpg" alt="Vårruller med kylling" style="object-position:35% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Fyll</li><li class="s">Finhakk løken, strimle kålen fint og riv gulroten.</li><li class="s">Fres løken blank i litt olje i en gryte. Tilsett kålen og stek til den er myk, ca. 3 minutter. Bland inn gulrot, soyasaus, fiskesaus og søt chilisaus (<a href="/o/sot-chilisaus/">Søt chilisaus</a>).</li><li class="s">Stek kyllingkjøttdeigen i litt olje i en varm stekepanne, i flere omganger. Del den i små biter med stekespaden.</li><li class="s">Bland inn grønnsakene og avkjøl fyllet.</li><li class="h">Ruller</li><li class="s">Legg et flak på benken med en spiss vendt mot deg. Bruker du filodeig, kutt den i kvadrater på ca. 25 x 25 cm.</li><li class="s">Legg 1–2 ss fyll et stykke inn på flaket. Rull halvveis, brett inn de to hjørnene mot midten og rull tett sammen. Lim den siste spissen med vann. Gjenta med resten.</li><li class="s">Legg vårrullene med skjøten ned på et stekebrett med bakepapir og pensle godt med olje.</li><li class="s">Stek midt i ovnen på 225 °C i ca. 10 minutter, til de er gylne og litt sprø.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Ovnsbakt i stedet for fritert – litt sunnere, men like sprø.</li><li>Lag en stor porsjon og frys – perfekt for et vårrull-verksted med venner og familie.</li><li>Server med ris, salat og <a href="/o/sot-chilisaus/">Søt chilisaus</a> eller <a href="/o/ananassalsa/">Ananassalsa</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp115">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"V\u00e5rruller med kylling \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp22.jpg" alt="Bœuf bourguignon" style="object-position:54% 47%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skjær kjøttet i terninger på ca. 4 × 4 cm og bacon i små terninger eller biter.</li><li class="s">Varm opp en tykkbunnet kjele (Jerngryte) og ha i smør. Fres baconet sprøtt og legg til side for deretter å brune kjøttet i omganger.</li><li class="s">Legg tilbake bacon sammen med kjøttet i gryten og strø over mel, litt salt og pepper og bland dette godt sammen.</li><li class="s">Ha i hvitløk, tomatpuré og helpepperkorn. Hell over rødvin og kraft til kjøttet er dekket.</li><li class="s">Lag en urtebunt av laurbærblad og bladpersille ved å knytte dette sammen med mathyssing. Legg denne i kjelen og knyt urtebunten fast i håndtaket på kjelen.</li><li class="s">Kok opp og sørg for å skumme av underveis med en hullsleiv e.l. Senk varmen og la alt trekke i minimum 2 timer til kjøttet er mørt.</li><li class="s">Skrell gulrøtter og skjær disse i tykke biter samt rens sjalottløk (brukes hele). Ha grønnsakene i kjelen når det er ca. 30 min igjen av koketiden.</li><li class="s">Kutt soppen i båter og fres disse i en stekepanne med smør til soppen blir gyllen og fin. Ha så dette over i gryta og smak til med salt og pepper.</li><li class="s">Topp med friske urter og server gjerne med potetmos, ovnsbakte poteter eller bare godt brød/baguetter.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Hvis man ønsker en tykkere gryte så kan man blande ut maisennamel med kaldt vann og helle dette litt og litt i kjelen mens man rører godt.</li><li>Prøv den med kremet <a href="/o/polenta-med-parmesan/">Polenta med parmesan</a> i stedet for poteter.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp22">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"B\u0153uf bourguignon \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

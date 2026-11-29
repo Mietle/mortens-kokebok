@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp134.jpg" alt="Røkt elg med solbærrømme på sprø lompe" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Sprø lompesnipper</li><li class="s">Del hver lompe i 6–8 snipper med en skarp kniv. Pensle dem med sammenvispet egg og dryss over hakkede hasselnøtter.</li><li class="s">Stek snippene på 200 °C i 12–15 minutter, til de er sprø og harde. La dem avkjøle.</li><li class="h">Solbærrømme</li><li class="s">Rør seterrømmen sammen med solbærsyltetøyet.</li><li class="h">Servering</li><li class="s">Legg tynne skiver røkt elgkjøtt og litt solbærrømme på hver lompesnipp. Pynt gjerne med friske solbær.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En lekker liten aperitiff, forrett eller kveldskos. Potetlompe er norsk tradisjonsbakst som får et moderne preg når jeg pensler den med egg og steker den sprø.</li><li>Bruk gjerne røkt hjortekjøtt hvis du har det.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp134">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"R\u00f8kt elg med solb\u00e6rr\u00f8mme p\u00e5 spr\u00f8 lompe \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

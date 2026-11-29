@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp196.jpg" alt="Remulade" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Sørg for at ingrediensene er romtempererte.</li><li class="s">Visp eggeplommene med sennep og sitronsaft i et par minutter. Spe forsiktig med olje i en tynn stråle under kraftig visping, til du har en tykk majones.</li><li class="s">Vend inn kapers, persille, sylteagurk og sjalottløk. Bland godt og smak til med salt og pepper.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Remulade er en smaksatt majones med kapers, sylteagurk og løk – litt syrligere enn majones, og ekstra god til <a href="/o/roastbiff/">Roastbiff</a>. Den hjemmelagde er som oftest mye bedre enn den kjøpte.</li><li>Skiller majonesen seg, begynner du på nytt med en ny eggeplomme og visper inn den mislykkede sausen litt etter litt. Samme teknikk som <a href="/o/hjemmelaget-majones/">Hjemmelaget majones</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp196">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Remulade \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

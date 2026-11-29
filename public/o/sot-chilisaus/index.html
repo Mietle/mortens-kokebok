@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp5.jpg" alt="Søt chilisaus" style="object-position:46% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Bland alle ingrediensene i en kjele og kok opp. La småkoke til sukkeret er helt løst opp.</li><li class="s">Rør maisenna ut i litt vann og bland inn i sausen i en tynn stråle under stadig røring. Kok opp og la småkoke et par minutter.</li><li class="s">Avkjøl helt og hell på flaske. Oppbevar kaldt i opptil én måned.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Styrken på sausen avhenger av hvilken type chili man velger.</li><li>Om sausen blir for tykk så kan dette justeres med litt vann og blir den for tynn så justeres dette med litt ekstra maisenna.</li><li>Perfekt dipp til <a href="/o/varruller-med-kylling/">Vårruller med kylling</a> og <a href="/o/tempura-med-scampi-og-kylling/">Tempura med scampi og kylling</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp5">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"S\u00f8t chilisaus \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

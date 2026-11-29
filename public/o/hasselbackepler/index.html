@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp99.jpg" alt="Hasselbackepler" style="object-position:55% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Sett ovnen på 230 °C.</li><li class="s">Skrell eplene, fjern kjernehuset og del dem i to. Legg dem med snittsiden ned.</li><li class="s">Skjær tynne skiver nesten helt gjennom, så eplene henger sammen i bunnen. Legg to spisepinner langs eplet som stopper, så er det enkelt.</li><li class="s">Legg eplene i en ildfast form og hell smeltet smør jevnt over.</li><li class="s">Dryss over sukker og kanel, og stek midt i ovnen i ca. 12 minutter, til eplene er myke og gylne.</li><li class="s">Server lune med en kule vaniljeis.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Som hasselbackpoteter, bare søtt. En rask og enkel dessert.</li><li>Nydelig også med <a href="/o/konjakkrem/">Konjakkrem</a> eller <a href="/o/hjemmelaget-vaniljesaus/">Hjemmelaget vaniljesaus</a> i stedet for is.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp99">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hasselbackepler \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

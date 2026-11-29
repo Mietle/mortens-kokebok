@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp88.jpg" alt="Hjemmelaget surkål" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Snitt kålen fint. Del eplene i båter, fjern kjernehuset og skjær dem i mindre biter.</li><li class="s">Legg kål og epler lagvis i en kjele, med salt og karve mellom lagene.</li><li class="s">Hell over eplejuicen, kok opp og la kålen trekke under lokk i ca. 45 minutter. Rør godt innimellom.</li><li class="s">Smak til med eddik, sukker eller honning og pepper.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Rør gjerne inn litt fett fra juleribba før servering, det gir ekstra god smak.</li><li>Uunnværlig til <a href="/o/langtidsstekt-ribbe-med-brun-saus-og-karamelliserte-epler/">Langtidsstekt ribbe med brun saus og karamelliserte epler</a>, og like god til kjøttkaker, koteletter og svinestek.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp88">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hjemmelaget surk\u00e5l \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

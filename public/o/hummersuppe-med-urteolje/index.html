@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp133.jpg" alt="Hummersuppe med urteolje" style="object-position:48% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Hummer</li><li class="s">Har du levende hummer, må den avlives først: Plasser den bakerste spissen av en stor, tung kniv i krysset på toppen av hodet, og kløyv hodet med en kraftig, bestemt bevegelse minst 3 cm innover.</li><li class="s">Kok opp rikelig vann med salt og 2/3 av dillen. Kok hummerne under lokk – ca. 12 minutter for en hummer på 500 g. Ta dem opp og avkjøl. Bruker du ferdig kokt hummer, hopper du over dette steget, men tar dillen med i kraften senere.</li><li class="s">Ta ut kjøttet: Trekk kroppen og klørne fra hodet. Gi klørne et fast kakk med kniven på høykant så de sprekker og kan deles. Fjern den sorte tarmstrengen fra halen, og legg kjøttet til side – helt, delt i to eller i mindre biter.</li><li class="s">Legg hummerskallet på et stekebrett og tørk det i ovnen på 140 °C varmluft i ca. 20 minutter, til det er tørt og hardt. Da er det lett å knuse og gir enda mer smak.</li><li class="h">Suppe</li><li class="s">Skrell gulrøtter og løk, og skjær dem i tynne skiver sammen med stilkselleri.</li><li class="s">Legg de tørkede skallene i en vid gryte og knus dem lett med en fjøl. Tilsett olje, løk, gulrøtter, selleri, hvitløk, pepper og tomatpuré (og dillen, hvis du brukte ferdig kokt hummer). La det surre i 1 minutt under omrøring.</li><li class="s">Hell over vin og buljong, og la det småkoke på svak varme i ca. 30 minutter.</li><li class="s">Sil kraften og tilsett fløten. Kok inn til suppen er litt tykkere og har konsentrert smak. Smak til med salt, kajennepepper og sitronsaft.</li><li class="h">Urteolje (valgfritt)</li><li class="s">Varm oljen til ca. 80 °C, tilsett rensede urter uten grove stilker og kjør jevnt i blender. Varm opp igjen til 80–90 °C og miks videre et par minutter. Sil, og la grumset synke til bunnen før du heller den klare, grønne oljen på flaske.</li><li class="h">Servering</li><li class="s">Fordel hummerkjøttet i skåler og hell over den varme suppen. Pynt med dill og noen dråper urteolje, og server med ferskt brød eller ristet baguette.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Mye av smaken i hummeren sitter i skallet – derfor tørkes og knuses det før kraften kokes.</li><li>Bruk gjerne en nøtteknekker på klørne, men kniven gir mindre søl og færre skallbiter.</li><li>Urteoljen holder seg en stund i kjøleskapet og er fin pynt på mange supper.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp133">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hummersuppe med urteolje \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

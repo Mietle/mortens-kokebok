@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp180.jpg" alt="Kjøttkaker med kålstuing" style="object-position:35% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Kjøttkaker</li><li class="s">Sett over potetene og kok dem møre.</li><li class="s">Ha alle ingrediensene til farsen i en foodprosessor og kjør i 10–20 sekunder, til farsen er jevn. For hånd: rør saltet godt inn i kjøttdeigen, rør inn krydder og potetmel, og spe med kald melk eller vann litt om gangen.</li><li class="s">Form farsen til runde kaker med en skje og hånden dyppet i kaldt vann.</li><li class="s">Stek kakene i smør i en middels varm panne i ca. 2 minutter på hver side, til de får fin farge.</li><li class="h">Brun saus</li><li class="s">Smelt smøret i en kjele, tilsett melet og brun det på svak varme til blandingen er nøttebrun. Spe med varm kraft litt om gangen, og rør godt mellom hver gang.</li><li class="s">La sausen småkoke i ca. 10 minutter og smak til med salt og pepper. Legg kjøttkakene i sausen og la dem trekke i ca. 10 minutter, til de er gjennomkokt.</li><li class="h">Kålstuing</li><li class="s">Del kålen i terninger og kok den i lettsaltet vann i ca. 15 minutter. Ta vare på kokevannet.</li><li class="s">Smelt smøret i en kjele og rør inn melet. Spe med kokevann og melk til du får en litt tykk saus, og la den koke i ca. 5 minutter. Smak til med muskat, salt og pepper, og vend inn kålen.</li><li class="s">Server kjøttkakene med brun saus, poteter, kålstuing og <a href="/o/rorte-tyttebaer/">Rørte tyttebær</a>.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>God tradisjonsmat! Kjøttdeig og væske skal være kjøleskapskalde når du lager farsen – det gir best binding og konsistens.</li><li>For ekstra fyldig saus kan du tilsette litt fløte.</li><li>Kjøttkakene kan også lages av kyllingkjøttdeig, på akkurat samme måte.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp180">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Kj\u00f8ttkaker med k\u00e5lstuing \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp191.jpg" alt="Syltet rødløk" style="object-position:55% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del løken i to og skjær den i tynne skiver.</li><li class="s">Kok opp vann, sukker og eddik i en kjele. Når sukkeret har løst seg, legger du i pepperkornene.</li><li class="s">Legg rødløken i den varme laken.</li><li class="s">Ha alt over på et rent glass og la det avkjøles. Løken blir best om den får stå og utvikle smak en stund.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Nydelig til kjøtt og fisk, på smørbrød, i salater og til sommerens pølser.</li><li>Skal du oppbevare løken lenge, fyller du den på rene glass med lake over og skrur på lokket. Den holder seg minst to uker i kjøleskapet.</li><li>Smaksett laken med for eksempel chili, sitronskall og dill, hvitløk og laurbærblad, korianderfrø og ingefær, stjerneanis eller nellik, eller limeskall og rosépepper.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp191">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Syltet r\u00f8dl\u00f8k \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

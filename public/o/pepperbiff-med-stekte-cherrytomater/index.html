@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp177.jpg" alt="Pepperbiff med stekte cherrytomater" style="object-position:55% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Peppersaus</li><li class="s">Knus rosépepper og grønn pepper i en morter, eller legg dem i en pose og bank lett på posen.</li><li class="s">Smelt smøret i en liten kjele og fres sjalottløken gyllen. Ha i de knuste pepperkornene og fres et par minutter til.</li><li class="s">Hell i kraft og fløte, kok opp og la sausen koke til den tykner litt. Jevn eventuelt med litt maisenna rørt ut i kaldt vann.</li><li class="s">Smak til med salt, og eventuelt mer pepper. Vil du ha mørkere farge, tilsetter du noen dråper sukkerkulør. Spe med litt kraft eller fløte om sausen blir for tykk.</li><li class="h">Biff og tomater</li><li class="s">Krydre biffene med salt og pepper. Stek dem i smør i en varm panne til det pipler kjøttsaft ut på oversiden, 2–3 minutter. Snu og stek til rosa kjøttsaft pipler fram – da er de medium.</li><li class="s">Legg biffene til hvile. Fres cherrytomatene raskt i den varme pannen i 1–2 minutter, ha i timian og smak til med litt salt og pepper.</li><li class="s">Server biffene med stekte tomater og peppersaus, og dryss gjerne over friske urter.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Pepperbiffen var særlig populær på 80-tallet, men smaker like godt i dag med den kremete, hotte sausen.</li><li>Biffene kan også grilles: pensle med olje, krydre og grill på middels sterk varme i 2–3 minutter på hver side.</li><li>Godt med <a href="/o/ovnsstekte-potetbater/">Ovnsstekte potetbåter</a> eller <a href="/o/hasselbackpoteter/">Hasselbackpoteter</a> ved siden av.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp177">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Pepperbiff med stekte cherrytomater \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

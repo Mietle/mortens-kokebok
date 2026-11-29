@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp169.jpg" alt="Biff med tabbouleh" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Tabbouleh</li><li class="s">Kok bulguren i ca. 10 minutter, eller etter anvisningen på pakken. Skyll den i kaldt vann i en sil og press ut så mye vann som mulig med en sleiv.</li><li class="s">Skyll persille og mynte og plukk bladene av stilkene. Finhakk urtene, løken og chilien, og skjær tomaten i små terninger.</li><li class="s">Bland bulgur, urter, løk, chili og tomat med sitronsaft og olivenolje. Smak til med salt og pepper.</li><li class="h">Biff</li><li class="s">Ta biffene ut av kjøleskapet en stund før steking. Krydre dem med salt og pepper.</li><li class="s">Stek biffene i smør på sterk varme til det begynner å piple kjøttsaft på oversiden, 2–3 minutter. Snu og stek videre til rosa kjøttsaft pipler fram, ca. 2 minutter – da er de medium. La dem hvile et par minutter.</li><li class="h">Servering</li><li class="s">Del avokadoen i to, fjern steinen og skjær den i åtte båter uten skall. Ha den greske yoghurten i en skål.</li><li class="s">Server biffene med tabbouleh, avokado og gresk yoghurt.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Tabbouleh er en tradisjonell arabisk rett med bulgur, tomat, mynte, persille og løk – frisk og god ved siden av biff.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp169">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Biff med tabbouleh \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

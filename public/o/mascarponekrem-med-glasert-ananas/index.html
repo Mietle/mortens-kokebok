@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp79.jpg" alt="Mascarponekrem med glasert ananas" style="object-position:52% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">MASCARPONEKREM</li><li class="s">Pisk mascarpone, fløte, melis og vanilje til en tykk og luftig krem. Riv over limeskall og vend det inn.</li><li class="h">GLASERT ANANAS</li><li class="s">Skrell ananasen og skjær fruktkjøttet i terninger.</li><li class="s">Stek ananasbitene i smør til de får farge. Tilsett brunt sukker og vann, juice eller rom, og la det koke til laken tykner og ananasen er myk.</li><li class="h">TOPPING</li><li class="s">Rist kokosmassen i en tørr panne under omrøring til den er gyllen.</li><li class="h">SERVERING</li><li class="s">Fordel kremen i skåler og topp med glasert ananas, ristet kokos, mynte og gjerne litt ekstra limeskall.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Ananasen kan også grilles: legg store biter på grillen og dryss over brunt sukker, så karamelliseres det.</li><li>Rask og eksotisk dessert, perfekt til sene sommerkvelder.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp79">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Mascarponekrem med glasert ananas \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

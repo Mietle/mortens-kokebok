@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp139.jpg" alt="Bidos – samisk reinsdyrgryte" style="object-position:45% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del kjøttet i biter på ca. 3 × 3 cm.</li><li class="s">Brun kjøttet i smør i en gryte i flere omganger, så det får en fin stekeskorpe. Ha alt kjøttet tilbake i gryten når du er ferdig.</li><li class="s">Hell på kraft eller vann.</li><li class="s">Lag meljevning: Ha vann og mel i et glass med lokk, og rist til en jevn blanding. Hell den over kjøttet – gjerne gjennom en liten sikt – og kok opp under omrøring.</li><li class="s">La gryten småkoke til kjøttet er så vidt mørt.</li><li class="s">Skrell poteter, gulrøtter og løk, og kutt dem i jevne, middels store biter. Ha dem i gryten og kok videre på middels varme i ca. 10 minutter, til poteter og kjøtt er helt møre.</li><li class="s">Smak til med salt og pepper. Vil du ha mørkere saus, tilsetter du noen dråper sukkerkulør. Server rykende varm med grovt brød – gjerne <a href="/o/gahkku-samisk-brod/">Gáhkku – samisk brød</a> – smør og <a href="/o/rorte-tyttebaer/">Rørte tyttebær</a>.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Bidos er tradisjonell samisk festmat. Det finnes mange varianter, med og uten jevning – denne er blottet for jåleri og full av smak.</li><li>Varier gjerne med purre og andre grønnsaker. Da er det ikke lenger en helt autentisk bidos, men det smaker utrolig godt.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp139">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Bidos \u2013 samisk reinsdyrgryte \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

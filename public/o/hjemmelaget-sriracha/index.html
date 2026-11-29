@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp119.jpg" alt="Hjemmelaget sriracha" style="object-position:35% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Fermentering (3 døgn)</li><li class="s">Kutt chili og hvitløk i grove biter, og ha dem i et rent og sterilt glass med tett lokk.</li><li class="s">Bland vann og salt, og hell saltlaken over i glasset. Legg en bit bakepapir over chilien slik at alt ligger under væsken.</li><li class="s">Sett på lokket og la glasset stå på kjøkkenbenken og fermentere i 3 døgn.</li><li class="h">Koking og blending</li><li class="s">Ha den fermenterte blandingen i en kjele sammen med brunt sukker, sukker og eddik. Kok opp og la det putre i ca. 15 minutter.</li><li class="s">Kjør blandingen til en glatt saus i blender eller foodprosessor. Ha den over på et rent, sterilt glass eller en flaske, og oppbevar den i kjøleskapet.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Fordelen med å lage chilisaus selv er at du bestemmer hvor sterk og søt den skal være.</li><li>Sil sausen hvis du ikke vil ha rester av skall og frø – men det er ikke nødvendig.</li><li>Brukes i chilimajonesen til <a href="/o/krabbecocktail-med-ertepannacotta-og-chilimajones/">Krabbecocktail med ertepannacotta og chilimajones</a>, i sauser og dressinger – eller som den er.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp119">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hjemmelaget sriracha \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

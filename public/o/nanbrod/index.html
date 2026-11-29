@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp113.jpg" alt="Nanbrød" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Varm melken til den er lunken og smuldre gjæren i. Rør inn sukkeret og la blandingen stå i 5 minutter, til den begynner å skumme litt.</li><li class="s">Rør mel, bakepulver og salt raskt sammen i en bakebolle.</li><li class="s">Tilsett gjærblandingen, yoghurt og olje, og elt til en smidig deig i ca. 10 minutter. Deigen skal være litt klissete – juster med litt mer mel eller yoghurt om den blir for bløt eller hard.</li><li class="s">Dekk til bollen og la deigen heve til dobbel størrelse, ca. 1 time.</li><li class="s">Del deigen i seks emner og trill dem til runde boller. Sett dem på et stekebrett med bakepapir, dekk til og etterhev i 20 minutter.</li><li class="s">Sett ovnen på 250 °C mens deigen etterhever.</li><li class="s">Kjevle bollene ut til ca. 5 mm tykke, dråpeformede eller ovale brød, eller trykk dem flate med hendene. Prikk hull med en gaffel, så de ikke blåser seg opp.</li><li class="s">Pensle med romtemperert smør og dryss eventuelt over nigellafrø, sesamfrø, revet hvitløk eller koriander.</li><li class="s">Stek til brødene er gyllenbrune – ca. 2 minutter på pizzastein, eller noen minutter lenger på stekebrett.</li><li class="s">Avkjøl på rist, gjerne pakket inn i et klede, så holder de seg lune til servering.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Bruker du pizzastein, må den settes inn i kald ovn så den ikke sprekker. Stek ett og ett brød.</li><li>Nanbrødene kan fryses. Tin dem på benken og varm dem et par minutter i ovnen før servering.</li><li>Perfekt til <a href="/o/butter-chicken-indisk-smorkylling/">Butter chicken – indisk smørkylling</a>.</li><li>Server gjerne med <a href="/o/raita/">Raita</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp113">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Nanbr\u00f8d \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

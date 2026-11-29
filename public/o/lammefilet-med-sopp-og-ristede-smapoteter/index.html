@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp27.jpg" alt="Lammefilet med sopp og ristede småpoteter" style="object-position:57% 53%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">KJØTTET</li><li class="s">Ha salt og pepper på filetene og brun dem raskt på sterk varme sammen med rosmarin.</li><li class="s">Sett i et steketermometer og etterstek filetene i ovnen på 125 °C til kjøttet har 65 °C kjernetemperatur.</li><li class="s">Kok ut stekepannen med halvparten av vannet til sausen, og hell kraften over i en kjele.</li><li class="h">POTETENE</li><li class="s">Kok potetene møre.</li><li class="s">Stek potetene raskt i en stekepanne til de er gylne. Strø over salt.</li><li class="h">SOPPEN</li><li class="s">Stek soppen i smør med salt, pepper og rosmarin. Kok ut stekepannen med resten av vannet, og slå det over i sausekjelen.</li><li class="h">SAUSEN</li><li class="s">Rør maisennaen ut i litt kaldt vann, og hell den i kjelen under omrøring. Kok opp på nytt og smak til med salt og pepper.</li></ol></div></div>
 
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp27">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Lammefilet med sopp og ristede sm\u00e5poteter \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

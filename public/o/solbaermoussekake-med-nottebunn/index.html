@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp81.jpg" alt="Solbærmoussekake med nøttebunn" style="object-position:52% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">NØTTEBUNN</li><li class="s">Sett ovnen på 180 °C. Kjør nøtter og halvparten av melisen fint i en foodprosessor.</li><li class="s">Pisk eggehvitene til stiv marengs med resten av melisen, og vend inn nøtteblandingen med en slikkepott.</li><li class="s">Fyll røren i en springform (20 cm) og stek midt i ovnen i ca. 20 minutter. La bunnen avkjøles.</li><li class="h">SOLBÆRMOUSSE</li><li class="s">Kok opp solbær, sukker og likør eller sirup, la det koke et par minutter og sett det til avkjøling.</li><li class="s">Bløtlegg gelatinen i kaldt vann i 5 minutter, klem ut vannet og løs den opp i det kokende vannet.</li><li class="s">Kjør den avkjølte solbærblandingen til puré og sil fra skallet. Rør inn den oppløste gelatinen.</li><li class="s">Pisk fløten til myke topper og bland den inn sammen med yoghurten.</li><li class="s">Pisk eggehvitene stive og vend dem forsiktig inn til slutt.</li><li class="h">MONTERING</li><li class="s">Sett en kakering på et flatt fat og smør innsiden med litt nøytral olje. Legg nøttebunnen i ringen.</li><li class="s">Fordel moussen over bunnen og glatt med en bred kniv. La kaken stivne i kjøleskapet over natten, eller i fryseren.</li><li class="s">Ta av ringen og pynt med solbær og bjørnebær.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Frisk og fargerik kake som serveres kald, perfekt en varm sommerdag.</li><li>Moussen inneholder rå eggehvite. Bruk ferske egg.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp81">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Solb\u00e6rmoussekake med n\u00f8ttebunn \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

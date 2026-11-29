@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp141.jpg" alt="Marokkansk lammegryte – Tagine b&#x27;Barkouq" style="object-position:50% 50%"></div>
@@ -52,12 +52,10 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="meta"><span>Tid <b>ca. 1 t 30 min</b></span><span>Gir <b>4–6</b></span></div>
 <div class="cols"><div class="card"><h2>Ingredienser</h2><ul class="ing"><li>1 kg benfritt lammekjøtt fra bog eller lår</li><li>2 stk. løk</li><li>2 fedd hvitløk</li><li>5 ss olivenolje</li><li>1 ts malt ingefær</li><li>1 ts gurkemeie</li><li>1 hel kanelstang</li><li>1 klype safran</li><li>salt og pepper</li><li>1 bunt frisk koriander</li><li>8 dl vann</li></ul><h3>Svisker</h3><ul class=\"ing\"><li>300 g svisker eller tørket aprikos</li><li>1 ss honning</li><li>0,5 ts malt kanel</li></ul><h3>Til servering</h3><ul class=\"ing\"><li>2 ss sesamfrø</li><li>100 g skållede og ristede mandler</li><li>0,5 bunt frisk koriander</li><li>godt brød</li></ul></div>
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skjær lammekjøttet i terninger på ca. 3 × 3 cm. Finhakk løk og hvitløk.</li><li class="s">Varm halvparten av oljen i en stor gryte og brun kjøttet sammen med løk, hvitløk, ingefær, gurkemeie, kanelstang og safran. Krydre med salt og pepper. Gjør det gjerne i flere omganger.</li><li class="s">Løft kjøttet ut, ha i resten av oljen og stek videre i ca. 5 minutter. Ha kjøttet tilbake i gryten.</li><li class="s">Knyt korianderen sammen til en bunt med hyssing og legg den i gryten sammen med vannet.</li><li class="s">Legg på lokk og la gryten småkoke i ca. 1 time, til kjøttet er mørt. Ta ut korianderbunten og kanelstangen før servering.</li><li class="s">Mens gryten koker: Ha sviskene i en liten kjele med 0,5 dl kraft fra gryten, honning og kanel. La det småkoke til sviskene er myke.</li><li class="s">Anrett lammegryten på et fat og legg sviskene over. Dryss over sesamfrø, mandler og grovhakket koriander. Server med godt brød, gjerne <a href="/o/eltefritt-grytebrod/">Eltefritt grytebrød</a>.</li></ol></div></div>
-<div class="card"><h2>Tips</h2><ul class="tips"><li>En skikkelig festrett med søte svisker og varme krydder. Server gjerne med småretter som <a href="/o/rodbetsalat/">Rødbetsalat</a>, godt brød og gode oliven.</li><li>Usikker på hvilken honning du skal velge? Jeg heier på norske produsenter – velg norsk honning når du har mulighet. En mørk røsslyng- eller klokkelynghonning passer ekstra godt til lam: <a href="https://mortens-kokebok.netlify.app/">honningguiden i kokeboka</a></li></ul></div>
+<div class="card"><h2>Tips</h2><ul class="tips"><li>En skikkelig festrett med søte svisker og varme krydder. Server gjerne med småretter som <a href="/o/rodbetsalat/">Rødbetsalat</a>, godt brød og gode oliven.</li><li>Usikker på hvilken honning du skal velge? Jeg heier på norske produsenter – velg norsk honning når du har mulighet. En mørk røsslyng- eller klokkelynghonning passer ekstra godt til lam: honningguiden</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp141">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Marokkansk lammegryte \u2013 Tagine b'Barkouq \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

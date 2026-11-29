@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp74.jpg" alt="Rabarbrapai med pistasjbunn" style="object-position:50% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">PAIBUNN</li><li class="s">Kjør mel, pistasjnøtter og sukker i en foodprosessor til nøttene er finmalte.</li><li class="s">Tilsett salt og smør, og kjør til smøret er smuldret opp. Tilsett egget og kjør bare til deigen samler seg.</li><li class="s">Pakk deigen i plastfolie og la den hvile i kjøleskapet i 30 minutter.</li><li class="s">Smør en paiform. Kjevle ut deigen og legg den i formen, eller press biter av deigen ut i formen til den er jevnt dekket.</li><li class="s">Prikk bunnen med en gaffel. Legg bakepapir oppå og fyll med tørkede erter eller bakebønner, så bunnen holder formen.</li><li class="s">Forstek bunnen på 190 °C i ca. 10 minutter. Ta av papir og erter og stek videre i ca. 5 minutter.</li><li class="h">RABARBRAFYLL</li><li class="s">Vend rabarbrabitene med 2 ss av sukkeret og la dem stå i 10 minutter.</li><li class="s">Visp sammen egg, eggeplommer, fløte, melk, resten av sukkeret, vaniljesukker, potetmel og sitronskall.</li><li class="s">Hell eggeblandingen i paiformen og fordel rabarbrabitene i den.</li><li class="s">Stek paien på 190 °C i ca. 30 minutter, til fyllet har satt seg.</li><li class="h">SERVERING</li><li class="s">La paien avkjøles litt, og server den med vaniljeis.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Dårlig tid? Bruk en ferdig paibunn og dryss hakkede pistasjnøtter over paien før servering.</li><li>Søt og frisk dessert til sene sommerkvelder, når rabarbraen er i sesong.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp74">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Rabarbrapai med pistasjbunn \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

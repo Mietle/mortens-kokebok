@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp73.jpg" alt="Crispy duck med hoisinsaus og pannekaker" style="object-position:68% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">PANNEKAKER</li><li class="s">Kna mel, salt, sukker og smør godt sammen. Tilsett vannet litt om gangen og kna videre i 2–4 minutter.</li><li class="s">Del deigen i 20 emner og legg dem på et melet brett. Dekk med plastfolie og la dem hvile i 30 minutter.</li><li class="s">Kjevle emnene ut til tynne, runde pannekaker, ca. 12–15 cm.</li><li class="s">Stek dem i en tørr panne på middels varme, 30–40 sekunder på hver side, til det kommer gylne prikker. Hold dem varme under et kjøkkenhåndkle.</li><li class="h">CRISPY DUCK</li><li class="s">Varm andelårene etter anvisningen på pakken.</li><li class="s">Riv kjøttet i strimler med to gafler, som pulled pork.</li><li class="s">Varm litt av andefettet i en stekepanne og stek kjøttet til det blir sprøtt.</li><li class="h">SERVERING</li><li class="s">Del grønnsakene i tynne staver og sett dem frem i hver sin lille skål, sammen med hoisinsausen.</li><li class="s">La alle lage sine egne: legg and og grønnsaker på en pannekake, topp med hoisinsaus og rull sammen.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Pannekakene kan lages på forhånd. Pakk dem godt inn og varm dem forsiktig før servering.</li><li>Sett alt midt på bordet, så blir det en sosial og morsom middag.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp73">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Crispy duck med hoisinsaus og pannekaker \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

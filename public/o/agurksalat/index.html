@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp194.jpg" alt="Agurksalat" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Skjær agurken i tynne skiver med mandolin eller ostehøvel, og legg skivene i en bolle. Du kan skrelle av det ytterste laget først, men det er ikke nødvendig.</li><li class="s">Rist vann, eddik, sukker, salt og pepper raskt sammen i et lite glass med lokk, eller bland i en liten bolle. Hell laken over agurken.</li><li class="s">La salaten stå i minst 10–15 minutter, gjerne lenger, før servering. Til fisk kan du drysse over litt finhakket dill.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En enkel og frisk agurksalat er et must til fisk og skalldyr – for eksempel <a href="/o/kokt-kveite-med-sandefjordsmor-og-agurksalat/">Kokt kveite med sandefjordsmør og agurksalat</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp194">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Agurksalat \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

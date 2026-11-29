@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp199.jpg" alt="Asiatisk potetsalat" style="object-position:50% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Kok potetene og la dem avkjøles. Skjær dem i skiver og legg dem i en bolle.</li><li class="s">Finsnitt vårløken, skjær reddikene i tynne skiver og paprikaen i strimler. Finhakk chili og mynte. Ha alt i bollen og bland lett med potetene.</li><li class="s">Visp sammen olivenolje, sesamolje, riseddik og soyasaus. Riv det grønne skallet av limen og tilsett skall og saft. Smak til med pepper, og eventuelt litt sukker.</li><li class="s">Hell dressingen over salaten og vend lett sammen. Pynt gjerne med sorte sesamfrø.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En frisk asiatisk vri på <a href="/o/potetsalat/">Potetsalat</a> – med lime, sesam, chili og mynte i stedet for rømme og majones.</li><li>Har du rester av kokte poteter fra gårsdagens middag, passer de perfekt her.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp199">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Asiatisk potetsalat \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

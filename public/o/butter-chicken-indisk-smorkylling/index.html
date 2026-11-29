@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp112.jpg" alt="Butter chicken – indisk smørkylling" style="object-position:45% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Kylling</li><li class="s">Fjern skinnet på kyllingen og tørk den godt. Skjær dype snitt i kjøttet over hele kyllingen.</li><li class="s">Finhakk hvitløken og bland med ingefær og sitronsaft. Gni kyllingen godt inn med blandingen og dryss over litt salt. Sett kaldt i 20 minutter.</li><li class="s">Bland chilipulver, garam masala, olje og yoghurt. Tørk kyllingen lett med kjøkkenpapir og gni den godt inn med yoghurtblandingen. Sett kaldt i minst 4–6 timer, helst over natten.</li><li class="s">Stek kyllingen midt i ovnen på 200 °C, eller grill den, til den er gyllenbrun og gjennomstekt, ca. 50 minutter–1 time.</li><li class="s">Avkjøl litt og plukk kjøttet av beina i store biter.</li><li class="h">Smør- og tomatcurry</li><li class="s">Bløtlegg cashewnøttene i lunkent vann i minst 30 minutter. Hell av vannet og mos nøttene glatte med stavmikser eller i hurtigmikser.</li><li class="s">Del tomatene i biter. Fres tomater, hvitløk, ingefær, chilipulver, kardemomme og bukkehornkløver i olje i en sauterpanne på middels varme til tomatene er helt myke.</li><li class="s">Tilsett cashewpuréen og mos sausen helt fin. Sil den gjerne gjennom en grov sikt for å få ut rester av skall.</li><li class="s">Ha sausen tilbake i kjelen og la den småkoke noen minutter. Smak til med honning, grønn chili, salt og pepper, og visp inn fløte og romtemperert smør.</li><li class="s">Legg kyllingbitene i sausen og la alt bli gjennomvarmt. Pynt med koriander og server rykende varm med basmatiris og/eller nanbrød.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Oppskriften kommer fra kjøkkensjefen på restaurant Listen to Baljit i Oslo. På indisk heter retten murgh makhani.</li><li>Marinér kyllingen kvelden før – da blir den både mørere og mer smakfull.</li><li>Server med hjemmebakte <a href="/o/nanbrod/">Nanbrød</a>.</li><li>Raita gir en svalende kontrast: <a href="/o/raita/">Raita</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp112">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Butter chicken \u2013 indisk sm\u00f8rkylling \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

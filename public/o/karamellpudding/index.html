@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp98.jpg" alt="Karamellpudding" style="object-position:45% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">KARAMELL</li><li class="s">Smelt sukkeret i en kjele på svak varme. Øk varmen når alt har smeltet, og la det få en jevn, gyllenbrun farge. Følg med så det ikke brenner seg.</li><li class="s">Hell karamellen i en avlang form og vend formen så den dekker hele bunnen. Bruk grytekluter, karamellen er ca. 170 °C.</li><li class="h">PUDDING</li><li class="s">Sett ovnen på 120 °C. Splitt vaniljestangen og skrap ut frøene.</li><li class="s">Kok opp melk, fløte, sukker, vaniljefrø og vaniljestang. La blandingen avkjøles litt.</li><li class="s">Visp eggene sammen i en bolle og spe med melkeblandingen. Sil blandingen over i formen.</li><li class="s">Sett formen i en langpanne og hell kokende vann i pannen, til ca. en tredjedel opp på formen.</li><li class="s">Stek nederst i ovnen i ca. 2 timer. Puddingen er ferdig når den er fast, men gir litt etter når du trykker med baksiden av en fuktet skje.</li><li class="s">La puddingen avkjøles i formen, gjerne til neste dag.</li><li class="h">SERVERING</li><li class="s">Løsne kantene med en kniv og vend puddingen over på et fat. Server med karamellsaus og pisket krem, gjerne <a href="/o/konjakkrem/">Konjakkrem</a>.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Kok ut karamellkjelen med litt vann, gjerne med sleiven oppi, så løsner restene av seg selv.</li><li>I porsjonsformer tar den ca. 1 time. Bruk skjetesten for å være sikker.</li><li>En klassisk juledessert, men like god resten av året.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp98">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Karamellpudding \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

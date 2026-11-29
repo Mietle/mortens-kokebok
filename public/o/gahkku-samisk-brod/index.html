@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp140.jpg" alt="Gáhkku – samisk brød" style="object-position:45% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Deig</li><li class="s">Smelt smøret. Bland inn sirup og malt anis eller fennikel, og rør godt så sirupen løser seg opp.</li><li class="s">Hell i melken og varm opp til blandingen er fingervarm. Smuldre gjæren og rør den ut i melken.</li><li class="s">Ha melkeblandingen i en bakebolle og bland inn salt og det meste av melet. Kna deigen godt for hånd – tilsett mer mel hvis den er for klissete. Den skal være smidig og ikke for hard.</li><li class="s">Dekk til deigen og la den heve på et lunt sted til dobbel størrelse, ca. 1 time.</li><li class="h">Forming</li><li class="s">Elt deigen sammen igjen, trill den til en pølse og del den i 20 biter. Trill bitene til boller, legg dem under bakekledet og la dem hvile i minst 5 minutter.</li><li class="s">Klem bollene flate og kjevle dem ut så tynt som mulig, med litt mel om nødvendig.</li><li class="h">Steking</li><li class="s">Stek brødene på takke eller i en tørr stekepanne. Snu dem når de begynner å få brune flekker, og stek ferdig på den andre siden. Hold dem varme og myke i et rent kjøkkenhåndkle.</li><li class="s">Alternativt: Stek brødene midt i ovnen på 200 °C i 10–12 minutter, til de har hevet seg litt og er gylne.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Halvgrove tynnbrød med smak av sirup og anis. Gáhkku serveres tradisjonelt til fest, som følge til <a href="/o/bidos-samisk-reinsdyrgryte/">Bidos – samisk reinsdyrgryte</a> – samenes nasjonalrett.</li></ul></div>
 <figure><img src="/img/opp140b.jpg" alt="" loading="lazy"><figcaption>Stekt i ovnen hever brødene seg litt og blir gylne.</figcaption></figure>
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp140">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"G\u00e1hkku \u2013 samisk br\u00f8d \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp17.jpg" alt="Kremet blåskjell" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Varm opp en romslig kjele med et lokk som sitter tett. Ha i alle grønnsakene og vinen.</li><li class="s">Når vinen fosskoker, har du i fløten og lar det koke i 5 minutter.</li><li class="s">Legg i blåskjellene og damp disse i 3–5 minutter, til alle skjellene har åpnet seg. Rist litt på kjelen underveis.</li><li class="s">Dryss over urtene og vend rundt med en sleiv. Kast skjell som fortsatt er lukket.</li><li class="s">Legg blåskjellene i boller eller i store dype tallerkener. Hell over suppen med grønnsakene.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Vil du ha blåskjell som suppe? Prøv <a href="/o/blaskjellsuppe-med-tomat-og-safran/">Blåskjellsuppe med tomat og safran</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp17">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Kremet bl\u00e5skjell \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp161.jpg" alt="Skrei med karri- og kokossaus" style="object-position:50% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Forberedelser</li><li class="s">Klipp av finnene og fjern eventuelle blodrester. Dryss fisken med salt og la den ligge i romtemperatur i minst 10 minutter, eller opptil en time. Skyll av saltet og tørk fiskestykkene godt.</li><li class="h">Saus</li><li class="s">Lag sausen mens fisken saltes: Skjær løken i tynne båter og paprikaen i strimler. Finhakk hvitløken og riv ingefæren.</li><li class="s">Varm olje i en sauterpanne eller stekepanne med høye kanter, og fres løk og paprika myke og blanke. Tilsett hvitløk, ingefær, spisskummen, kajennepepper og karri, og fres til det begynner å dufte.</li><li class="s">Tilsett kokosmelk og kraft, kok opp og la sausen småkoke i ca. 10 minutter. Smak til med salt og pepper.</li><li class="h">Skrei</li><li class="s">Kok opp vann og salt, og tilsett eventuelt eddik, laurbærblad og pepper.</li><li class="s">Legg skreiskivene forsiktig i vannet og senk varmen – det skal ikke koke. Trekk i 6–8 minutter, avhengig av tykkelsen, til fisken flaker seg og ryggbeinet løsner. Ikke la dem ligge for lenge, da blir de for salte.</li><li class="s">Løft skivene ut med en hullsleiv og la dem renne av på litt tørkepapir mens de ligger på sleiva.</li><li class="h">Servering</li><li class="s">Rør erter, vårløk og gulrotstrimler inn i sausen rett før servering og sørg for at den er ordentlig varm. Fordel sausen i dype tallerkener, legg en skreiskive på toppen og dryss over grovhakket koriander og chiliflak. Server rykende varmt med ris eller byggris.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Fersk skrei i sesong er noe av det beste du kan legge på tallerkenen – og halestykker med karri og kokos er a match made in heaven!</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp161">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Skrei med karri- og kokossaus \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

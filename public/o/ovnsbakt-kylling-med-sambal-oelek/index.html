@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp18.jpg" alt="Ovnsbakt kylling med sambal oelek" style="object-position:57% 48%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Sett stekeovnen på 225 °C med varmluft.</li><li class="s">Kok risen etter anvisning på pakken.</li><li class="s">Rens og del rødløken i to før den skjæres i tynne skiver. Finhakk hvitløk og skjær purreløken i tynne ringer. Del opp paprikaen i terninger på ca. 0,5 × 0,5 cm. Ha dette i en stekepanne sammen med olje og stek dette på medium varme til løken blir myk.</li><li class="s">Tilsett fløte, sambal oelek, mangochutney + litt salt og pepper. Kok opp og la det putre i 2–4 min. Hell deretter dette over i en ildfast form.</li><li class="s">Del kyllingfiletene i to og dryss over litt salt og pepper. Stek filetene i en stekepanne på sterk varme sammen med litt olje. Påse at kyllingen ikke er rå i kjernen.</li><li class="s">Legg kyllingen over i den ildfaste formen og fordel osten rundt kyllingen.</li><li class="s">Sett formen i stekeovnen og stek i ca. 8–9 min.</li><li class="s">Del sukkerertene i to før du smelter smør i en stekepanne og har i både sukkererter og cherrytomater. Smak til med litt salt og pepper. Stekes på medium varme i ca. 4–5 minutter.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Varier styrken ved å enten bruke mer eller mindre Sambal Oelek. Hvitløk og Mangochutney kan justeres etter smak. Viktig å smake på retten underveis for å finne din smaksbalanse.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp18">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Ovnsbakt kylling med sambal oelek \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

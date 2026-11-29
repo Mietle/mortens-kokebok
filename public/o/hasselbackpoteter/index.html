@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp178.jpg" alt="Hasselbackpoteter" style="object-position:50% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Forvarm ovnen til 225 °C.</li><li class="s">Skjær potetene i tynne skiver, men ikke helt gjennom – de skal henge sammen i bunnen. Legg gjerne en tynn tresleiv inntil poteten, så stopper den kniven.</li><li class="s">Sett potetene i en smurt ildfast form. Smelt smøret, pensle potetene og strø over salt, pepper og paprikapulver.</li><li class="s">Stek midt i ovnen i ca. 40 minutter, til potetene er gylne og møre. Steketiden varierer litt med størrelsen.</li><li class="s">Vil du ha ekstra smak, strør du revet ost over når det er ca. 15 minutter igjen, gjerne toppet med knuste hasselnøtter.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En smakfull og delikat måte å servere poteter på – de godgjør seg i ovnen mens du lager resten av middagen. Supert tilbehør til alle typer stekt kjøtt, for eksempel <a href="/o/pepperbiff-med-stekte-cherrytomater/">Pepperbiff med stekte cherrytomater</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp178">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Hasselbackpoteter \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

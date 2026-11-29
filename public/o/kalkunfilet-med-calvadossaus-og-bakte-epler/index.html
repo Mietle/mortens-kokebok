@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp107.jpg" alt="Kalkunfilet med calvadossaus og bakte epler" style="object-position:55% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Kalkunfilet</li><li class="s">Krydre kalkunfileten med salt og pepper. Brun den i en stekepanne med smør og salvie.</li><li class="s">Legg fileten i en smurt, ildfast form. Sett inn et steketermometer, med spissen i den tykkeste delen av fileten.</li><li class="s">Ta ut kjernehuset på eplene og legg dem i formen sammen med kalkunen.</li><li class="s">Stek i ovnen på 125 °C i ca. 1 time, til termometeret viser 65 °C. La fileten hvile i ca. 15 minutter før du skjærer den opp.</li><li class="h">Calvadossaus</li><li class="s">Smelt smør og sukker i en kjele. Tilsett buljongterning, eplejuice og rosiner, og la sausen koke et par minutter.</li><li class="s">Jevn sausen med maisenna rørt ut i litt kaldt vann. Smak til med fløte og calvados.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Har du ikke calvados, kan du like gjerne bruke konjakk.</li><li>Server med brokkolibuketter, de bakte eplene, calvadossausen og kokte poteter – eller <a href="/o/kanaripoteter-saltkokte-poteter/">Kanaripoteter – saltkokte poteter</a>.</li><li>Lav ovnstemperatur og hvile gir en saftig filet.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp107">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Kalkunfilet med calvadossaus og bakte epler \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

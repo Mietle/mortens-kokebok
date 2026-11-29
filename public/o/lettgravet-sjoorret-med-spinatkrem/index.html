@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp11.jpg" alt="Lettgravet sjøørret med spinatkrem" style="object-position:48% 57%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Fjern skinn og eventuelle bein av ørretfileten.</li><li class="s">Bland sammen salt, sukker og pepper. Dryss halvparten av blandingen i bunnen av en tallerken, og legg ørretfileten oppå. Dryss resten av blandingen over. Drypp over noen dråper brennevin og dekk til.</li><li class="s">La ørretfileten stå i romtemperatur i ca. 30 minutter, og sett den deretter kaldt i ca. 1 time.</li><li class="s">Fjern de groveste stilkene av spinaten og finhakk vårløk.</li><li class="s">Smelt litt av smøret i en sauteringspanne eller vid stekepanne. Tilsett spinat og vårløk og fres så spinaten akkurat faller sammen.</li><li class="s">Hell i fløte og kok opp. Senk varmen og la det koke et par minutter til fløten begynner å tykne. Bruk stavmikser eller blender til å kjøre kremen glatt. Smak til med litt muskatnøtt, salt og pepper. Hold kremen varm.</li><li class="s">Skyll av ørretfileten og del den i porsjonsstykker, gjerne i trekanter.</li><li class="s">Varm en stekepanne med resten av smøret og legg i ørretstykkene. La dem ligge i pannen uten å snu dem i et par minutter, til du ser at de har endret farge i bunnen, men fortsatt er rå på oversiden. De skal ikke varmebehandles helt igjennom.</li><li class="s">Fordel spinatkremen på asjetter og legg ørretstykkene oppå. Kvern over litt pepper, drypp på noen dråper god olivenolje og pynt med en frisk urt, for eksempel dill.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Bruk gjerne krydder eller urter når ørreten graves, for eksempel dill, sennepsfrø, einerbær eller koriander. Du kan også bruke laks, fjellørret, sjørøye eller annen fisk istedenfor ørret. Om den blir liggende lenger enn det som blir angitt i oppskriften, gjør ikke det så mye - smaken vil bare bli mer tydelig.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp11">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Lettgravet sj\u00f8\u00f8rret med spinatkrem \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

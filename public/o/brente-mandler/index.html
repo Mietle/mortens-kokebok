@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp53b.jpg" alt="Brente mandler" style="object-position:60% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Vil du ha mandlene ekstra sprø, så stek dem på 200 °C i 10–15 minutter før du setter i gang med karamelliseringen.</li><li class="s">Ha mandler, sukker, vann og vaniljesukker i en tykkbunnet, vid gryte. Kok opp på middels varme. Rør hele tiden, til sukkeret krystalliseres og legger seg som et sukkerlag rundt mandlene.</li><li class="s">Fortsett med røringen til sukkeret smelter igjen og mandlene har blitt blanke. Ha i smør og rør til alt er blandet.</li><li class="s">Pensle et bakepapir med olje, og hell mandlene over på bakepapiret. Dra dem litt fra hverandre med et par gafler og avkjøl.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Husk at det kan bli veldig varmt i gryten. Bruk grytekluter og beskytt hendene så du ikke brenner deg. Ha et lokk liggende som passer til gryten i tilfelle brann.</li><li>Strø gjerne litt Maldonsalt over for å få et hint av salt. Dette gjøres når mandlene ligger på bakepapiret til avkjøling.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp53">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Brente mandler \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

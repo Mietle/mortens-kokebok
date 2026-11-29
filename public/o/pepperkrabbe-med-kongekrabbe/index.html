@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp126.jpg" alt="Pepperkrabbe med kongekrabbe" style="object-position:52% 48%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Saus</li><li class="s">Kok opp sukker og eddik.</li><li class="s">Kutt chili, ingefær og hvitløk i biter, ha dem i eddiklaken og la det trekke i 4–5 minutter. Ta kjelen av varmen og avkjøl.</li><li class="s">Kjør til en glatt saus med stavmikser eller i hurtigmikser. Bland inn soyasausen. Finhakk halvparten av korianderen og rør den inn.</li><li class="s">Rist den hele pepperen i en tørr stekepanne til den begynner å dufte. Knus den grovt i en morter og bland den inn i sausen.</li><li class="h">Krabbe</li><li class="s">Skjær krabbebeina i grove biter, ca. 4–5 cm lange, med en skarp kniv.</li><li class="s">Varm en vid stekepanne eller wok med smør og olje. Fres krabbebitene på høy varme i ca. ett minutt, til de begynner å skifte farge. Tilsett sausen og kok kraftig til den tykner og fester seg på skallene.</li><li class="s">Legg krabben på et fat og dryss over revet sitronskall, vårløk i ringer og resten av korianderen. Server rykende varm med godt brød.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Pepperkrabbe – «black pepper crab» – er en klassiker fra Singapore, der den lages med mudkrabbe. Her får den en norsk vri med kongekrabbe.</li><li>Lag en ekstra stor porsjon og legg fram en haug servietter – dette er grisete og godt! Og ja, det skal være så mye pepper.</li><li>Får du ikke tak i rå kongekrabbe, kan du bruke ferdig kokt. Kok da sausen inn til den tykner før krabben tilsettes, og varm krabben bare kort så den ikke blir tørr.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp126">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Pepperkrabbe med kongekrabbe \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

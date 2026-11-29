@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp6.jpg" alt="Soyamarinert laks med mangosalat" style="object-position:51% 57%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Sett ovnen på 180 °C.</li><li class="s">Finhakk hvitløken og riv ingefæren.</li><li class="s">Bland olivenolje, akasiehonning, soyasaus, revet ingefær og hvitløk i en middels stor bolle. (plass til fiskefiletene)</li><li class="s">Skjær laksefileten i porsjonsstykker (hvis hel laksefilet) og legg dette i marinaden i ca. 10 minutter.</li><li class="s">Kok risen i 6 dl vann i 12–15 minutter. Følg kokeanvisningen på risemballasjen hvis annen ris benyttes.</li><li class="s">Skrell og kutt mangoen i terninger, samt kutt agurken i terninger. Bland dette sammen med finrevet skall fra en 0,5 lime og 1 ts limesaft.</li><li class="s">Ta laksen opp fra marinaden og ta vare på resten av marinaden. Stek laksen i solsikkeolje på høy varme i ca. 1 minutt på begge sider.</li><li class="s">Ha laksen over i en ildfast form og strø over ønsket mengde med sesamfrø, før den stekes ferdig i ovnen i ca. 6 minutter.</li><li class="s">Hell resten av marinaden i stekepannen og tilsett 1 dl vann og saften fra en 0,5 lime. Kok ned til ca. halvparten.</li><li class="s">Når laksen er ferdigstekt i ovnen så glaserer du den med den reduserte sausen (fra pkt. over).</li><li class="s">Server laksen med nykokt ris, mangosalat og fersk koriander.</li></ol></div></div>
 
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp6">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Soyamarinert laks med mangosalat \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp197.jpg" alt="Sylteagurk" style="object-position:45% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Dag 1</li><li class="s">Skyll agurkene godt i rennende vann, så all sand og jord forsvinner. Stikk noen hull i skallet med en spiss kniv og legg dem i en bolle. Del gjerne de største i fire på langs.</li><li class="s">Rør ut saltet i 1 liter vann (10 % saltlake) og hell over agurkene. Legg en asjett med et lodd på toppen, så de holder seg under vann. Sett kaldt i et døgn.</li><li class="h">Dag 2</li><li class="s">Hell av saltlaken og tørk agurkene.</li><li class="s">Kok opp eddik, sukker og krydder, og la laken avkjøles helt. Legg agurkene i en stor bolle eller i rene, tørre glass og hell over den kalde laken. La stå i et døgn.</li><li class="h">Dag 3</li><li class="s">Hell av laken, gi den et nytt oppkok og la den avkjøles helt.</li><li class="s">Legg agurkene på glass, fyll opp med den kalde laken, skru på lokk og sett kaldt. De kan spises etter et døgn, men blir best etter minst to uker.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>September er sesong for ferske, små sylteagurker. Det tar litt tid, men er veldig enkelt – og resultatet er knallgodt!</li><li>Laken skal alltid være kald når den helles over agurkene, ellers blir de myke.</li><li>Lek deg med krydder, for eksempel stjerneanis, kardemommekapsler eller fennikelfrø.</li><li>Oppbevares mørkt og kaldt, og holder seg minst seks måneder. God til <a href="/o/roastbiff/">Roastbiff</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp197">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Sylteagurk \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

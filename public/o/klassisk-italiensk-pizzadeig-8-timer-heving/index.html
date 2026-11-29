@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp78.jpg" alt="Klassisk italiensk pizzadeig (8 timer heving)" style="object-position:48% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">DEIGEN</li><li class="s">Hell vannet i bakebollen og rør inn saltet til det er helt oppløst.</li><li class="s">Tilsett mel og gjær. Fersk gjær kan smuldres rett i melet, siden deigen eltes lenge.</li><li class="s">Elt deigen i kjøkkenmaskin i ca. 15 minutter, til den er smidig, glatt og slipper bollen. Start på lav hastighet og øk underveis. For hånd: elt til deigen er jevn, myk og elastisk.</li><li class="h">HEVING</li><li class="s">Legg deigen i en oljet bolle, dekk med plastfolie og la den heve på benken i ca. 2 timer.</li><li class="s">Del deigen i emner på ca. 230 g og form dem til baller.</li><li class="s">Legg ballene i oljede bokser eller en form med god plass, pensle toppen med litt olivenolje og dekk til. La dem heve videre i 6 timer i romtemperatur.</li><li class="h">FORMING</li><li class="s">Legg emnene med riktig side opp på en flate drysset med semola. Strekk ut deigen med fingrene fra midten og utover, men la kanten være urørt.</li><li class="s">Topp pizzaen med ønsket fyll og stek den så varmt som mulig på pizzastein eller -stål.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>65 % hydrasjon og romtemperatur på ca. 21 °C gir best resultat. Hydrasjon er mengden vann i forhold til mel: 100 g mel og 65 g vann gir 65 %.</li><li>Lite gjær og lang heving gir den typiske napolitanske smaken og en sprø, luftig kant.</li><li>Semola blir ikke trukket inn i deigen slik vanlig hvetemel gjør, så utbakingen blir enklere.</li><li>Bruk deigen også til <a href="/o/dessertpizza-med-lemon-curd-og-mascarponekrem/">Dessertpizza med lemon curd og mascarponekrem</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp78">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Klassisk italiensk pizzadeig (8 timer heving) \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

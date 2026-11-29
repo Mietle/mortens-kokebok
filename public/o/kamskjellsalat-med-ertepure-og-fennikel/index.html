@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp131.jpg" alt="Kamskjellsalat med ertepuré og fennikel" style="object-position:50% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Ertepuré</li><li class="s">Finhakk hvitløken og skjær vårløken i fine skiver. Fres dem i smør i en kjele til løken er blank.</li><li class="s">Tilsett ertene og fres i et par minutter til de er gjennomvarme. Hell på kraften og kok opp.</li><li class="s">Trekk kjelen til side og kjør til en grov puré med stavmikser. Smak til med salt og pepper, og hold puréen varm.</li><li class="h">Salat</li><li class="s">Skjær fennikelen i tynne skiver, gjerne med ostehøvel eller mandolin, og legg dem i iskaldt vann så de blir sprø.</li><li class="s">Kutt sjalottløk, gressløk og dill fint. Rens granateplet.</li><li class="s">Tørk fennikelen godt og bland den med sjalottløk, urter, karse og sitronsaft. Vend inn granateplekjernene til sist.</li><li class="h">Kamskjell og servering</li><li class="s">Pensle kamskjellene med olje og stek dem på høy varme til de får fin farge på begge sider. Tilsett smør på slutten og stek videre i ca. 1 minutt. Dryss over litt havsalt.</li><li class="s">Fordel ertepuré og salat på fire tallerkener, legg på de varme kamskjellene og server.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Norske kamskjell er en unik råvare – smørstekt i en frisk, lett salat med erter og fennikel er de ikke til å motstå.</li><li>Kamskjell er aller best ferske og i skallet – da er to per person nok. Frosne kamskjell er et godt alternativ; de er som regel litt mindre, men også veldig gode.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp131">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Kamskjellsalat med ertepur\u00e9 og fennikel \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

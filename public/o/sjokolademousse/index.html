@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp97.jpg" alt="Sjokolademousse" style="object-position:45% 45%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Brekk sjokoladen i biter i en bolle av glass eller stål, og smelt den forsiktig over vannbad på lav varme. Bollen skal ikke berøre vannet.</li><li class="s">Rør sjokoladen glatt og la den avkjøles til ca. 40 °C.</li><li class="s">Skill eggene. Visp eggeplommene raskt sammen og rør dem inn i sjokoladen til en glatt og blank masse.</li><li class="s">Pisk fløten til myk krem.</li><li class="s">Pisk eggehvitene i en helt ren bolle, først på lav hastighet. Øk farten og tilsett melisen litt om gangen. Pisk til marengsen er så stiv at du kan snu bollen opp ned.</li><li class="s">Vend kremen inn i sjokoladen, og deretter eggehvitene, med lett hånd. Ikke rør mer enn nødvendig.</li><li class="s">Fordel moussen i porsjonsformer eller en stor bolle, og sett kaldt i minst 2 timer.</li><li class="s">Pynt med bær, appelsinfileter og timian rett før servering.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Sjokoladen kan også smeltes i mikroen på lav effekt, 30 sekunder om gangen. Rør mellom hver gang.</li><li>Moussen kan lages 1–2 dager før servering.</li><li>Inneholder rå egg, så bruk ferske egg.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp97">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Sjokolademousse \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

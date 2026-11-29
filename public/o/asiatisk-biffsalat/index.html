@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp58b.jpg" alt="Asiatisk biffsalat" style="object-position:38% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">SPRØ GRØNNSAKER OG SYLTET LØK</li><li class="s">Skjær gule beter og reddiker tynt på mandolin, og del sukkerertene i to. Legg dem i kaldt vann i 5–10 minutter, så blir de ekstra sprø.</li><li class="s">Skjær rødløken i tynne båter og legg den i saften av én lime i ca. et kvarter.</li><li class="h">BIFFEN</li><li class="s">Tørk biffene og krydre med salt og pepper. Stek dem i olje og smør, ca. 2 minutter på hver side for rosa kjerne.</li><li class="s">Med steketermometer: 55 °C rødt, 60 °C medium, 65 °C medium pluss og 70 °C godt stekt.</li><li class="s">La kjøttet hvile i minst 15 minutter, gjerne på en rist.</li><li class="h">DRESSING</li><li class="s">Bland soyasaus, hoisinsaus og sesamolje. Tilsett finhakket chili og hvitløk, riv over ingefær og smak til med limesaft.</li><li class="h">SALAT OG SERVERING</li><li class="s">Strimle hjertesalat og rødkål og legg på et fat. Del den andre limen i to, press litt saft over salaten og skjær resten i båter.</li><li class="s">Fordel de sprø grønnsakene og den syltede løken over, og legg på tynne skiver av biffen.</li><li class="s">Strø over grovhakkede peanøtter og koriander. Server med dressingen og limebåter ved siden av.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>En litt lettere biffrett, perfekt til gjester eller en sommerlig helgemiddag.</li><li>Kaldt vann gjør grønnsakene ekstra sprø, og limesaften tar den skarpeste smaken av rødløken.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp58">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Asiatisk biffsalat \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

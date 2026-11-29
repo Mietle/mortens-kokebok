@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp4.jpg" alt="Dumplingark" style="object-position:48% 46%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Ha melet i en bolle, tilsett vannet litt etter litt og bland godt med spisepinner eller en skje/gaffel. Kna til du får samlet deigen til en rund form. Dekk bollen med et kjøkkenhåndkle og la den hvile i 10–15 minutter.</li><li class="s">Kna deigen en gang til i ca. 1–2 minutter for å få en ekstra jevn og fin deig. Dekk bollen igjen og la den hvile i ytterligere 30–40 minutter. Denne doble knaingen gjør også deigen mer fleksibel å jobbe med.</li><li class="s">Velt ut deigen og kna den lett før du deler den opp i 4 emner. Legg tilbake 3 av emnene i bollen og dekk til med kjøkkenhåndkle. Strø litt mel på benken og over deigen og kjevle den ut så tynn som ønskelig. Benytt en stålring på ca. 9 cm i diameter og stans ut ringer av deigen. Man kan også dele opp deigen i 40 emner og kjevle disse ut til samme størrelse (9 cm i diameter).</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Det er viktig å ikke bruke for varmt eller kaldt vann, da blir deigen enten for myk eller hard.</li><li>Man kan også kjøpe ferdige ark i asiatiske butikker. Disse er som oftest frosne og i forskjellige varianter iht. hva de skal benyttes til.</li><li>Brukes til <a href="/o/gyoza-med-lam-og-sterk-chilisaus/">Gyoza med lam og sterk chilisaus</a>.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp4">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Dumplingark \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

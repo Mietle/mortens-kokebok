@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp25b.jpg" alt="Klassisk lammefrikassé" style="object-position:49% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">KJØTTET</li><li class="s">Del kjøttet i passende stykker, legg det i en kjele og dekk med kaldt vann. Bare så vidt dekke, ikke mer.</li><li class="s">Tilsett salt og kok opp rolig. Skum av urenhetene som legger seg på toppen.</li><li class="s">Tilsett løk delt i fire, laurbærblad, pepperkorn og timian. La kjøttet småkoke i 1,5–2 timer til det er helt mørt, gjerne lenger hvis du har tid.</li><li class="s">Pass på at det bare så vidt syder. Fosskoker det, blir kjøttet hardt og tørt.</li><li class="s">Løft kjøttet over på et fat og dekk det med folie, så det ikke tørker ut.</li><li class="h">GRØNNSAKER</li><li class="s">Sett over potetene.</li><li class="s">Sil kraften og kok rotgrønnsakene i den. Legg i dem som trenger lengst tid først.</li><li class="s">Løft grønnsakene forsiktig opp og legg dem sammen med kjøttet. Kok eventuelt inn kraften, eller spe med litt vann hvis det er for lite.</li><li class="h">SAUSEN</li><li class="s">Smelt smøret i en kasserolle og rør inn melet.</li><li class="s">Spe med kokekraften litt om gangen under god omrøring. Tilsett fløten og kok opp.</li><li class="s">Smak til med salt, pepper og sitronsaft, og rør inn hakket dill.</li><li class="h">SERVERING</li><li class="s">Vend kjøtt og grønnsaker inn i sausen, eller hell sausen over. Server med poteter og pynt med frisk dill.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Tradisjonell norsk søndagsmiddag. Retten blir bare bedre av å trekke litt lenger.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp25">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Klassisk lammefrikass\u00e9 \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

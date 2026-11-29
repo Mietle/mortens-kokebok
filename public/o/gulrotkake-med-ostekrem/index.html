@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp87.jpg" alt="Gulrotkake med ostekrem" style="object-position:45% 50%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">KAKEN</li><li class="s">Sett ovnen på 180 °C og kle en liten langpanne (ca. 25 × 30 cm) med bakepapir.</li><li class="s">Pisk egg, sukker og olje lett sammen i en stor bolle, så det blir litt luftig.</li><li class="s">Riv gulrøttene fint og rør dem inn.</li><li class="s">Sikt inn mel, bakepulver og kanel, og bland røren godt.</li><li class="s">Hell røren i pannen og stek nederst i ovnen i ca. 45 minutter. Kaken er ferdig når en trepinne stukket i midten kommer ut tørr.</li><li class="s">Legg en rist over formen, snu kaken over på risten og trekk av bakepapiret. La kaken avkjøles helt.</li><li class="h">OSTEKREM</li><li class="s">La smøret bli romtemperert, så det er like mykt som kremosten.</li><li class="s">Pisk kremost, smør og melis til en glatt og smørbar krem.</li><li class="h">PYNT</li><li class="s">Skjær tynne gulrotstrimler med en potetskreller og legg dem i isvann, så holder de seg fine.</li><li class="s">Bre ostekremen over den avkjølte kaken og pynt med gulrotstrimlene.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Vil du ha mer smak av kremost, bytt ut noe eller alt smøret med mer kremost eller mascarpone.</li><li>Gulrotkake i langpanne er perfekt til skoleavslutninger, dugnader og andre festlige lag.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp87">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Gulrotkake med ostekrem \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

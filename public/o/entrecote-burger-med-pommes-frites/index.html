@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp21.jpg" alt="Entrecôte-burger med pommes frites" style="object-position:55% 52%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="s">Del opp entrecôten i grove terninger, strø salt over og sett kjølig i minst 2 timer. Mal kjøttbitene grovt i kjøttkvern.</li><li class="s">Bland inn pepper. Legg kjøttdeigen i plastfilm og form en pølse. Legg kjølig til bruk.</li><li class="s">Når tilbehøret er klart, skjæres kjøttdeigen i skiver som legges direkte på grillen. Burgere av entrecôte bør ha en rosa kjerne når de er ferdigstekte.</li><li class="h">HAMBURGERBRØD</li><li class="s">Bland sammen alle ingrediensene til hamburgerbrødene i bakebollen. Elt til deigen er glatt og smidig. Dekk bakebollen med klede og la deigen heve til dobbel størrelse.</li><li class="s">Kna deigen sammen og form en pølse. Del opp i ca. 12 mindre emner, og rull boller som trykkes lett flate før de plasseres på stekebrettet. Etterhev brødene ca. 30 minutter.</li><li class="s">Pensle brødene med sammenvispet egg, og strø over sesamfrø. Stekes nederst i ovnen på 225 °C i ca. 12–15 minutter. Avkjøl på rist.</li><li class="h">POMMES FRITES</li><li class="s">Del opp potetene i staver eller båter. Kok disse nesten møre i saltet vann. Legges over på kjøkkenpapir for avrenning.</li><li class="s">Varm frityrolje i gryten til ca. 160 °C, før potetene legges i. Stek til potetene har en myk kjerne og en gyllen sprø overflate. Legg dem over på kjøkkenpapir for fettavrenning.</li><li class="s">For ekstra sprø skorpe gi potetbitene en ekstra runde i frityrgryten like før servering.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Benytt gjerne hjemmelaget ketchup og hamburgerdressing. Se oppskrifter i kokeboken.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp21">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Entrec\u00f4te-burger med pommes frites \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};

@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 @media print{body{background:#fff;color:#111}.top .btn,.cta,footer{display:none}.card{border-color:#ddd;background:none}.hero{box-shadow:none}a{color:#111}}
 </style></head>
 <body>
-<header class="top"><a class="brand" href="/"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></a>
+<header class="top"><div class="brand"><img src="/icons/icon-192.png" alt=""><span><b>Mortens Kokebok</b><small>Oppskrift</small></span></div>
 <button class="btn" type="button" id="share">Del</button></header>
 <main>
 <div class="hero"><img src="/img/opp111.jpg" alt="Kyllingramen" style="object-position:52% 55%"></div>
@@ -54,10 +54,8 @@ footer{text-align:center;color:var(--faint);font-size:13px;padding:8px 16px 32px
 <div class="card"><h2>Slik gjør du</h2><ol class="steps"><li class="h">Kraft</li><li class="s">Ha kyllingkraft, hvitløk, chili, stjerneanis, sitrongress, ingefær og miso i en stor kjele. Kok opp, skru ned varmen og la kraften trekke mens du forbereder resten.</li><li class="h">Topping</li><li class="s">Kok eggene i 6–8 minutter fra vannet koker, for et «smilende» egg. Avkjøl i rennende kaldt vann, skrell og del i to.</li><li class="s">Kok nudlene så vidt møre etter anvisningen på pakken, ca. 4 minutter. Hell av vannet.</li><li class="s">Krydre kyllingfiletene med salt og pepper. Brun dem i smør i en varm stekepanne i 2 minutter på hver side.</li><li class="s">Etterstek på lav varme under lokk i ca. 4 minutter. Pensle med chilipaste, skru av varmen og la filetene hvile et par minutter før du skjærer dem i skiver.</li><li class="s">Skjær gulrøttene i tynne strimler og finsnitt vårløken.</li><li class="h">Servering</li><li class="s">Fordel nudlene i skåler. Legg på kyllingskiver, to eggehalvdeler, gulrot og vårløk. Hell den varme kraften over og dryss over koriander.</li></ol></div></div>
 <div class="card"><h2>Tips</h2><ul class="tips"><li>Et «smilende» egg har plommen fast i kanten, men fortsatt bløt i midten.</li><li>Ramen lages vanligvis med hvetenudler – bruk gjerne ramen-nudler hvis du får tak i dem.</li><li>Et juliennejern gjør gulrotstrimlene raske og fine.</li></ul></div>
 
-<div class="cta"><p>Liker du denne? Det finnes mange flere oppskrifter – med vinforslag til hver rett – i Mortens Kokebok.</p>
-<a class="btn primary" href="/#opp111">Åpne i Mortens Kokebok</a></div>
 </main>
-<footer>Fra mitt kjøkken til ditt · <a href="/">mortens-kokebok.netlify.app</a></footer>
+<footer>Fra mitt kjøkken til ditt · Mortens Kokebok</footer>
 <script>
 document.getElementById("share").onclick=async()=>{const d={title:document.title,text:"Kyllingramen \u2013 oppskrift fra Mortens Kokebok",url:location.href};
 try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);const b=document.getElementById("share");b.textContent="Lenke kopiert ✓";setTimeout(()=>b.textContent="Del",2000)}}catch(e){}};
