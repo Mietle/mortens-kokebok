@@ -1951,6 +1951,7 @@ function refreshRecipe() {
         <button class="btn" type="button" data-addlist="${r.id}">${icon("cart", 17)}${inList ? "Oppdater i handlelisten" : "Legg i handlelisten"}</button>
         <button class="btn" type="button" data-weektoggle="1">${icon("cal", 17)}Legg i ukemeny</button>
         ${isCourse(r) ? `<button class="btn" type="button" data-mktoggle="1">${ill("cloche")}Legg i menykortet</button>` : ""}
+        ${shareSlug(r) ? `<button class="btn" type="button" data-rshare="${r.id}">${ill("send")}Del oppskrift</button>` : ""}
         <button class="btn" type="button" data-chefctx="${r.id}">${icon("chef", 17)}Spør Morten om denne</button>
         ${WEBOWNER && !r.mine ? `<button class="btn" type="button" data-wkset="${r.id}">${ill("star")}${WEEKLY && WEEKLY.rid === r.id ? "Ukens oppskrift" : "Gjør til ukens oppskrift"}</button>` : ""}
         ${CAP.canEdit || r.mine ? `<button class="btn" type="button" data-edit="${r.id}">${icon("edit", 17)}Rediger</button>` : ""}
@@ -2257,6 +2258,22 @@ async function copyText(text) {
 
 /* ============================== ukemeny ============================== */
 const wkFind = { i: -1, q: "", ch: "alle" };
+// ---------- del en oppskrift: egen side på Netlify (/o/<slug>/) som virker uten appen ----------
+const SHARE_BASE = "https://mortens-kokebok.netlify.app";
+let SHARE_SLUGS = null;
+const slugify = (t) => String(t).toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/œ/g, "oe").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70).replace(/-+$/g, "") || "oppskrift";
+function shareSlug(r) {
+  if (!r || r.mine || !BASE || !BASE.sections) return null;
+  if (!SHARE_SLUGS || SHARE_SLUGS.__b !== BASE) { SHARE_SLUGS = { __b: BASE }; const used = new Set(); BASE.sections.forEach((s) => s.recipes.forEach((x) => { let sl = slugify(x.title); if (used.has(sl)) sl = sl + "-" + x.id; used.add(sl); SHARE_SLUGS[x.id] = sl; })); }
+  return SHARE_SLUGS[r.id] || null;
+}
+async function shareRecipe(id) {
+  const r = BY[id], sl = shareSlug(r); if (!sl) return;
+  const url = `${SHARE_BASE}/o/${sl}/`;
+  try { if (navigator.share) { await navigator.share({ title: r.title, text: `${r.title} – oppskrift fra Mortens Kokebok`, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Lenken er kopiert – lim den inn i SMS, Messenger eller Facebook"); }
+  catch (e) { prompt("Kopier lenken:", url); }
+}
 // dagvelger på oppskriftskortet: dager som allerede har en annen rett vises som opptatt
 function weekChips(r) {
   return DAYS.map((d, i) => { const w = L().week[i], mine = w.includes(r.id), other = w.filter((id) => id !== r.id && BY[id]);
@@ -3992,6 +4009,7 @@ document.addEventListener("click", (ev) => {
   if (d.voice) { toggleVoice("cook"); return; }
   if (d.chefmic) { voice.base = ($("#chefq")?.value || "") ? $("#chefq").value + " " : ""; toggleVoice("chef"); return; }
   if (d.addlist) { addToList(d.addlist); return; }
+  if (d.rshare) { shareRecipe(d.rshare); return; }
   if (d.weektoggle) { const w = $("#weekpick"); w.classList.toggle("open"); $("#mkput")?.classList.remove("open"); if (w.classList.contains("open")) setTimeout(() => w.scrollIntoView({ block: "center", behavior: "smooth" }), 30); return; }
   if (d.mktoggle) { const m = $("#mkput"); m.classList.toggle("open"); $("#weekpick")?.classList.remove("open"); if (m.classList.contains("open")) setTimeout(() => m.scrollIntoView({ block: "center", behavior: "smooth" }), 30); return; }
   if (d.coverbuy) { const [rid, code] = d.coverbuy.split("|"); openRecipe(rid); let n = 0; const find = () => { const c = document.querySelector(`#buySug [data-code="${code}"]`); if (c) { c.classList.add("hl"); c.scrollIntoView({ block: "center", behavior: "smooth" }); } else if (n++ < 30) setTimeout(find, 150); }; setTimeout(find, 300); return; }
