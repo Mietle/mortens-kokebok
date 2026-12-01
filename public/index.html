@@ -1889,6 +1889,7 @@ function renderStats() {
 /* ---------- nyheter: vises én gang for dem som brukte appen fra før ---------- */
 const NEWS = [
   ...(WEBAPP ? [["house", "Nyhet: Del appen med husstanden", "Hele familien kan ha akkurat det samme på alle mobiler og PC-er – handleliste, ukemeny, egne oppskrifter og vinkjeller. Trykk «Slik setter du det opp» under."]] : []),
+  ...(WEBAPP ? [["bottle", "Nyhet: Hvor ligger vinen?", "Åpne en vin i vinkjelleren og trykk «Legg til plass» – vinskap, hylle og plass. Filtrer kjelleren på sted, og søk f.eks. «hylle 3»."]] : []),
   ["chefhat", "Jeg er alltid nederst på skjermen", "Trykk på meg når som helst – også midt i en oppskrift."],
   ["fridge", "Hva har du i kjøleskapet?", "Trykk «Hva har jeg?» over oppskriftene, så finner jeg retter du kan lage."],
   ["wineglass", "Vin du kan kjøpe", "Hver oppskrift foreslår tre viner fra Vinmonopolet: rimelig, mellomklasse og til fest."],
