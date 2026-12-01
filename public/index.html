@@ -1350,7 +1350,7 @@ function toast(msg) {
 
 /* ============================== data ============================== */
 let BOOK = null, R = [], BY = {};
-let BASE = null, CUSTOM = {}, WINES = [], WINES_AT = "";
+let BASE = null, CUSTOM = {}, WINES = [], WINES_AT = "", WPLACES = [];
 // «Mine oppskrifter»: hver persons egne oppskrifter. Alltid lagret på enheten, og i tillegg i personens private
 // område i db når de har lov til å skrive der (bidragsytere og oppover).
 const LSM = "mortens-kokebok-mine";
@@ -1688,6 +1688,7 @@ function renderWine() {
       <div><div class="k">I kjelleren</div><b>${w.qty} ${w.qty === 1 ? "flaske" : "flasker"}</b></div>
       ${w.comment ? `<p class="wd-comment">«${esc(w.comment)}»<small>– ${CAP.isOwner ? "notatet ditt" : "Morten"}</small></p>` : ""}
     </div>
+    ${(w.locs || []).length ? `<div class="wd-note locbox"><div class="k lock"><span>Hvor ligger den?</span></div>${w.locs.map((l, i) => { const pk = placeByName(l.s), first = w.locs.findIndex((x) => x.s === l.s) === i; return `<div class="locline"><div class="locrow"><span class="pin">${ill("bottle", 20)}</span><span class="t"><b>${esc(l.s)}</b><small>${esc(locLabel(l))}${l.note ? " · " + esc(l.note) : ""}</small></span><span class="n">${l.n} fl.</span></div>${hasMap(pk) && first ? `<button class="btn small locshow" type="button" data-vmap="${esc(pk.id)}" data-vmapw="${esc(w.id)}">Vis i ${pk.kind === "reol" ? "reolen" : pk.kind === "kasse" ? "kassen" : "skapet"}</button>` : ""}</div>`; }).join("")}<p class="muted" style="font-size:12px;margin:6px 0 0">Plassering endres i vinkjeller-appen.</p></div>` : ""}
     ${notes.map(([k, v]) => `<div class="wd-note"><div class="k">${k}</div><p>${esc(v)}</p></div>`).join("")}
     ${(w.scales || []).length ? `<div class="wd-scales">${w.scales.map((x) => `<div class="sc"><span>${esc(x.k)}</span><i><b style="width:${Math.min(100, x.v / 12 * 100)}%"></b></i><em>${x.v}/12</em></div>`).join("")}</div>` : ""}
     ${(w.pairing || []).length ? `<div class="wd-note"><div class="k">Passer til</div><div class="row" style="gap:6px">${w.pairing.map((p) => `<span class="chip" style="height:30px;cursor:default">${esc(p)}</span>`).join("")}</div></div>` : ""}
@@ -3328,10 +3329,10 @@ function renderCelBody() {
   if (cv.tab === "kjeller") {
     const types = [...new Set(list.map((w) => w.type).filter(Boolean))];
     const q = cv.q.toLowerCase();
-    const places = owner ? [] : locPlaces(), pl = places.some((p) => p.s === cv.place) || cv.place === "__ingen" ? cv.place : "";
+    const places = locPlaces(), pl = places.some((p) => p.s === cv.place) || cv.place === "__ingen" ? cv.place : "";
     const inPlace = (w) => !pl || (pl === "__ingen" ? (w.qty || 0) > 0 && locFree(w) > 0 : (w.locs || []).some((l) => l.s === pl && l.n > 0));
     const freeN = places.length ? list.reduce((a, w) => a + locFree(w), 0) : 0;
-    const placeChips = places.length ? `<div class="chips noscroll locfilter"><button class="chip" type="button" data-cplace="" aria-pressed="${!pl}">Alle steder</button>${places.map((p) => `<button class="chip" type="button" data-cplace="${esc(p.s)}" aria-pressed="${pl === p.s}">${esc(p.s)}<b>${p.bottles}</b></button>`).join("")}${freeN ? `<button class="chip" type="button" data-cplace="__ingen" aria-pressed="${pl === "__ingen"}">Uten plass<b>${freeN}</b></button>` : ""}<button class="chip" type="button" data-ladmin="1" aria-label="Administrer lagringssteder" title="Administrer lagringssteder">${icon("edit", 14)}</button></div>` : "";
+    const placeChips = places.length ? `<div class="chips noscroll locfilter"><button class="chip" type="button" data-cplace="" aria-pressed="${!pl}">Alle steder</button>${places.map((p) => `<button class="chip" type="button" data-cplace="${esc(p.s)}" aria-pressed="${pl === p.s}">${esc(p.s)}<b>${p.bottles}</b></button>`).join("")}${freeN ? `<button class="chip" type="button" data-cplace="__ingen" aria-pressed="${pl === "__ingen"}">Uten plass<b>${freeN}</b></button>` : ""}${owner ? "" : `<button class="chip" type="button" data-ladmin="1" aria-label="Administrer lagringssteder" title="Administrer lagringssteder">${icon("edit", 14)}</button>`}</div>` : "";
     const shown = list.filter((w) => passF(w) && inPlace(w) && (!cv.type || w.type === cv.type) && (!q || q.split(/\s+/).filter(Boolean).every((word) => [w.name, w.country, w.district, w.sub, w.grapes, w.note, w.comment, locHay(w)].join(" ").toLowerCase().includes(word))))
       .sort((a, b) => ((b.qty || 0) > 0) - ((a.qty || 0) > 0) || (b.rating || 0) - (a.rating || 0));
     el.innerHTML = list.length ? `<div class="cel-tools"><label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="celQ" type="search" placeholder="${places.length ? "Søk i kjelleren … f.eks. «hylle 3»" : "Søk i kjelleren …"}" value="${esc(cv.q)}" autocomplete="off"></label>${placeChips}
@@ -3423,7 +3424,10 @@ const PLACE_KINDS = {
   kasse: { label: "Kasse / kartong", desc: "6 eller 12 flasker", rows: 2, cols: 3, rowWord: "Rad", btn: "Lag kassen" },
   fritt: { label: "Bare et sted", desc: "Uten kart – f.eks. «boden»", rows: 0, cols: 0, rowWord: "Hylle", btn: "Lag stedet" },
 };
-const placeDocs = () => Object.values(CEL.places || {});
+// Kilde: egne viner, eller Mortens kjeller (fra vinkjeller-appen, bare lesing)
+const LOCRO = () => isOwnerCellar();
+const LOCW = () => LOCRO() ? Object.fromEntries(WINES.map((w) => [w.id, { ...w, _m: true }])) : CEL.wines;
+const placeDocs = () => LOCRO() ? WPLACES : Object.values(CEL.places || {});
 const placeByName = (s) => placeDocs().find((p) => p.name === s) || null;
 const hasMap = (p) => !!p && p.kind !== "fritt" && p.rows > 0 && p.cols > 0;
 const SHELF_TYPES = { sta: "Stående", ligg: "Liggende", vis: "Visning" };
@@ -3450,13 +3454,13 @@ const wineCol = (w) => WCOL[w.type] || BCOL[w.type] || "#c2465f";
 function locPlaces() {
   const m = new Map();
   placeDocs().forEach((p) => m.set(p.name, { s: p.name, bottles: 0, wines: new Set(), doc: p }));
-  Object.values(CEL.wines).forEach((w) => (w.locs || []).forEach((l) => { if (!l.s) return; const k = l.s.trim(); const x = m.get(k) || { s: k, bottles: 0, wines: new Set(), doc: null }; x.bottles += +l.n || 0; x.wines.add(w.id); m.set(k, x); }));
+  Object.values(LOCW()).forEach((w) => (w.locs || []).forEach((l) => { if (!l.s) return; const k = l.s.trim(); const x = m.get(k) || { s: k, bottles: 0, wines: new Set(), doc: null }; x.bottles += +l.n || 0; x.wines.add(w.id); m.set(k, x); }));
   return [...m.values()].sort((a, b) => b.bottles - a.bottles || a.s.localeCompare(b.s, "nb"));
 }
 // hvilke plasser i kartet som er i bruk
 function placeOcc(place) {
   const occ = new Map(); let loose = 0; const dep = placeDepth(place);
-  Object.values(CEL.wines).forEach((w) => (w.locs || []).forEach((l, li) => {
+  Object.values(LOCW()).forEach((w) => (w.locs || []).forEach((l, li) => {
     if (l.s !== place.name || !(l.n > 0)) return;
     const r = shelfNo(l.h), back = !!l.bak;
     if (!(r >= 1 && r <= place.rows) || (back && dep < 2)) { loose += l.n; return; }
@@ -3523,10 +3527,10 @@ function locMapCard(place) {
   if (MAPUI.move && MAPUI.place === place.id) pop = `<div class="mappop move"><span>Trykk på en ledig plass for å flytte flasken.</span><button class="btn small" type="button" data-mapcancel="1">Avbryt</button></div>`;
   else if (sel) { const { r, c, back } = slotParse(MAPUI.sel); const w = sel.w;
     pop = `<div class="mappop"><span class="pb">${bottleOf(w, 70)}</span><div class="pt"><b>${esc(w.name)}</b><small>${esc([w.type, w.vintage].filter(Boolean).join(" · "))} · ${esc((place.kind === "kasse" ? "plass " + c : word.toLowerCase() + " " + r + ", plass " + c) + (back ? " bak" : ""))}</small>
-      <div class="pa"><button class="btn small primary" type="button" data-mapdrink="${MAPUI.sel}">Drakk en</button><button class="btn small" type="button" data-mapmove="${MAPUI.sel}">Flytt</button><button class="btn small" type="button" data-vin="${esc(w.id)}">Åpne vinen</button></div></div><button class="xbtn" type="button" data-mapcancel="1" aria-label="Lukk">${icon("x", 14)}</button></div>`; }
+      <div class="pa">${LOCRO() ? `<button class="btn small primary" type="button" data-wine="${esc(w.id)}">Åpne vinen</button>` : `<button class="btn small primary" type="button" data-mapdrink="${MAPUI.sel}">Drakk en</button><button class="btn small" type="button" data-mapmove="${MAPUI.sel}">Flytt</button><button class="btn small" type="button" data-vin="${esc(w.id)}">Åpne vinen</button>`}</div></div><button class="xbtn" type="button" data-mapcancel="1" aria-label="Lukk">${icon("x", 14)}</button></div>`; }
   return `<div class="mapcard" id="mapCard" data-place="${esc(place.id)}"><div class="mapc-h"><span><b>${used}</b> av ${tot} plasser i bruk</span><span><b>${tot - used}</b> ledige</span></div>
     ${locMapHtml(place, { occ: o, hi: MAPUI.place === place.id ? MAPUI.hi : new Set() })}
-    ${o.loose ? `<p class="muted mapnote">${o.loose} fl. ligger her uten plass i kartet – åpne vinen og velg plass.</p>` : ""}
+    ${o.loose ? `<p class="muted mapnote">${o.loose} fl. ligger her uten plass i kartet${LOCRO() ? "" : " – åpne vinen og velg plass"}.</p>` : ""}
     ${mapLegend(place, o.occ)}${pop}</div>`;
 }
 function mapSlotClick(place, k) {
@@ -3537,7 +3541,7 @@ function mapSlotClick(place, k) {
     locTakeSlot(wl, li, c); locPutSlots(wl, place, [k]); celSave("wines", wl);
     MAPUI.move = null; MAPUI.sel = k; MAPUI.hi = new Set([k]); renderCelBody(); toast("Flasken er flyttet"); return;
   }
-  if (!f) { MAPUI.sel = ""; MAPUI.hi = new Set(); renderCelBody(); toast("Ledig plass – åpne en vin og trykk «Legg til plass» for å legge flasker her"); return; }
+  if (!f) { MAPUI.sel = ""; MAPUI.hi = new Set(); renderCelBody(); toast(LOCRO() ? "Ledig plass" : "Ledig plass – åpne en vin og trykk «Legg til plass» for å legge flasker her"); return; }
   MAPUI.place = place.id; MAPUI.sel = k; MAPUI.hi = new Set([...o.occ.entries()].filter(([, x]) => x.w.id === f.w.id).map(([kk]) => kk)); renderCelBody();
 }
 async function mapDrink(place, k) {
@@ -3707,8 +3711,8 @@ function locAdmin() {
   draw();
 }
 // «Vis i skapet» fra vinkortet
-function locShowMap(placeId) {
-  const w = CEL.wines[myv.id], pl = placeDocs().find((p) => p.id === placeId); if (!w || !pl) return;
+function locShowMap(placeId, wid) {
+  const w = LOCW()[wid || myv.id], pl = placeDocs().find((p) => p.id === placeId); if (!w || !pl) return;
   const o = placeOcc(pl), hi = new Set([...o.occ.entries()].filter(([, f]) => f.w.id === w.id).map(([k]) => k));
   locSheet(`<p class="kicker">${esc(pl.name)}</p><h3>${esc(w.name)}</h3>
     <p class="hhlead">${hi.size} ${hi.size === 1 ? "flaske lyser" : "flasker lyser"} opp i kartet.</p>
@@ -4766,7 +4770,7 @@ document.addEventListener("click", (ev) => {
   if (d.vrate) { const w = CEL.wines[myv.id]; if (w) { w.rating = w.rating === +d.vrate ? 0 : +d.vrate; celSave("wines", w); renderMyWine(); if (view.page === "cellar") renderCellar(); } return; }
   if (d.vqty) { vinQty(+d.vqty); return; }
   if (d.vloc != null) { locEdit(d.vloc); return; }
-  if (d.vmap) { locShowMap(d.vmap); return; }
+  if (d.vmap) { locShowMap(d.vmap, d.vmapw); return; }
   if (d.slot && t.closest("#mapCard")) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); if (pl) mapSlotClick(pl, d.slot); return; }
   if (d.mapdrink) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); if (pl) mapDrink(pl, d.mapdrink); return; }
   if (d.mapmove) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); const f = pl && placeOcc(pl).occ.get(d.mapmove); if (f) { MAPUI.move = { w: f.w.id, li: f.li, c: slotParse(d.mapmove).c }; MAPUI.place = pl.id; renderCelBody(); } return; }
@@ -5017,7 +5021,7 @@ window.addEventListener("pointermove", (e) => { FACE.gx = ((e.clientX / innerWid
 
 /* ============================== oppstart ============================== */
 Promise.all([fetch("recipes.json").then((r) => r.json()), fetch("wines.json").then((r) => r.json()).catch(() => ({ wines: [] }))]).then(([b, w]) => {
-  BASE = pickBase(b); WINES = w.wines || []; WINES_AT = w.at || "";
+  BASE = pickBase(b); WINES = w.wines || []; WINES_AT = w.at || ""; WPLACES = w.places || [];
   rebuild(); renderCover(); renderAll(); route();
   if (WEBAPP) { webSync(); if (WEBOWNER) { const bn = document.getElementById("btnNew"); if (bn) bn.insertAdjacentHTML("afterend", `<button class="btn" id="btnInbox" type="button">${icon("list", 18)}Innboks <span class="badge" id="inboxBadge" data-n="0">0</span></button>`); const bi = document.getElementById("btnInbox"); if (bi) bi.onclick = () => { openDrawer("inbox"); loadInbox(); };
     bi.insertAdjacentHTML("afterend", `<button class="btn" id="btnStats" type="button">${icon("list", 18)}Statistikk</button>`); document.getElementById("btnStats").onclick = () => { openDrawer("stats"); loadStats(); }; } }
