@@ -898,10 +898,12 @@ a.btn { color: inherit; text-decoration: none; }
 .cab { position: relative; border-radius: 22px; padding: 12px 10px 10px; background: linear-gradient(180deg, #3a2a22, #22170f); box-shadow: inset 0 0 0 2px #5b4334, inset 0 0 0 7px #1a110c, 0 24px 60px rgba(0, 0, 0, .55), 0 0 60px rgba(234, 165, 96, .08); }
 .cab::after { content: ""; position: absolute; inset: 7px; border-radius: 16px; background: linear-gradient(115deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .05)); pointer-events: none; }
 .cab .in { border-radius: 12px; padding: 6px 6px 2px 16px; background: radial-gradient(120% 80% at 50% 0%, rgba(255, 200, 140, .18), rgba(0, 0, 0, 0) 60%), #120b08; }
-.cab .shelf { display: grid; align-items: end; gap: 3px; padding: 4px 2px 0; position: relative; }
-.cab .shelf::after { content: ""; display: block; grid-column: 1 / -1; height: 5px; border-radius: 2px; background: linear-gradient(180deg, #7a5a43, #4a3427); box-shadow: 0 3px 6px rgba(0, 0, 0, .6); margin-top: 1px; }
+.cab .shelf { display: grid; gap: 2px; padding: 4px 2px 0; position: relative; }
+.cab .sub { display: grid; align-items: end; gap: 3px; }
+.cab .sub.back { margin-bottom: -4px; padding: 0 4px; } .cab .sub.back .sl { height: clamp(24px, calc(175px / var(--cols)), 38px); opacity: .82; filter: brightness(.85); } .cab .sub.back .sl .e { border-style: dotted; }
+.cab .shelf::after { content: ""; display: block; height: 5px; border-radius: 2px; background: linear-gradient(180deg, #7a5a43, #4a3427); box-shadow: 0 3px 6px rgba(0, 0, 0, .6); margin-top: 1px; }
 .cab .lab { position: absolute; left: -13px; top: 50%; transform: translateY(-50%); font-size: 9.5px; color: var(--muted); font-weight: 700; }
-.cab .sl { position: relative; height: clamp(30px, calc(210px / var(--cols)), 46px); display: grid; place-items: end center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; transition: transform .2s; min-width: 0; }
+.cab .sl { position: relative; height: clamp(26px, calc(210px / var(--cols)), 46px); display: grid; place-items: end center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px; transition: transform .2s; min-width: 0; }
 .cab .sl:hover { transform: translateY(-2px); }
 .cab .sl .mb { height: 92%; width: auto; max-width: 100%; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)); }
 .cab .sl .e { width: 62%; height: 70%; border: 1.5px dashed rgba(255, 224, 196, .17); border-radius: 50% 50% 6px 6px / 30% 30% 6px 6px; }
@@ -913,9 +915,12 @@ a.btn { color: inherit; text-decoration: none; }
 .cab.reol .in, .cab.kasse .in { background: #120b08; }
 .cab.reol .shelf::after, .cab.kasse .shelf::after { display: none; }
 .cab.reol .shelf, .cab.kasse .shelf { padding: 2px; }
-.cab.reol .sl, .cab.kasse .sl { height: auto; aspect-ratio: 1; place-items: center; border-radius: 50%; background: radial-gradient(circle, #1b120d 55%, #3a2a20 58%, #120b08 64%); }
-.cab.reol .sl .mc, .cab.kasse .sl .mc { width: 84%; height: 84%; }
-.cab.reol .sl .e, .cab.kasse .sl .e { width: 70%; height: 70%; border-radius: 50%; }
+.cab .t-ligg .sl { height: auto; aspect-ratio: 1; max-height: 46px; place-items: center; border-radius: 50%; background: radial-gradient(circle, #1b120d 55%, #3a2a20 58%, #120b08 64%); }
+.cab .t-ligg .sub.back .sl { height: auto; max-height: 30px; }
+.cab .t-ligg .sl .mc { width: 84%; height: 84%; }
+.cab .t-ligg .sl .e { width: 70%; height: 70%; border-radius: 50%; }
+.cab .t-vis .sl .mb { transform: rotate(-24deg) translateY(4%); transform-origin: 50% 90%; }
+.cab .t-vis .sub.front { padding-bottom: 2px; }
 .cab.kasse { background: linear-gradient(180deg, #8a6440, #5e4128); box-shadow: inset 0 0 0 2px #a47a50, inset 0 0 0 7px #4a321f, 0 24px 60px rgba(0, 0, 0, .55); }
 .cab.kasse .lab, .cab.reol .lab { left: -12px; }
 .mapcard { display: grid; gap: 10px; margin: 0 0 16px; padding: 14px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255, 236, 218, .07), rgba(255, 236, 218, .02)); position: relative; max-width: 520px; }
@@ -932,6 +937,14 @@ a.btn { color: inherit; text-decoration: none; }
 .ltpl { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 12px 10px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 240, 225, .04); color: inherit; font: inherit; cursor: pointer; }
 .ltpl[aria-pressed="true"] { border-color: rgba(234, 165, 96, .6); background: rgba(234, 165, 96, .1); box-shadow: 0 0 30px rgba(234, 165, 96, .15); }
 .ltpl b { font-size: 13.5px; } .ltpl small { color: var(--muted); font-size: 11.5px; line-height: 1.3; } .ltpl .ico { height: 58px; display: grid; place-items: center; }
+.loctoggle { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 240, 225, .04); color: inherit; font: inherit; cursor: pointer; }
+.loctoggle i { flex: none; width: 38px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, .12); position: relative; transition: background .2s; } .loctoggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #f5ece2; transition: transform .2s; }
+.loctoggle[aria-pressed="true"] i { background: var(--ember); } .loctoggle[aria-pressed="true"] i::after { transform: translateX(16px); }
+.loctoggle b { display: block; font-size: 14px; } .loctoggle small { display: block; color: var(--muted); font-size: 12px; }
+.locshelves { display: grid; gap: 8px; max-height: 300px; overflow-y: auto; scrollbar-width: none; padding: 2px; } .locshelves::-webkit-scrollbar { display: none; }
+.lsh { display: grid; grid-template-columns: 1fr auto; gap: 6px 8px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 240, 225, .03); } .lsh > b { font-size: 12.5px; } .lsh .chips { grid-column: 1 / -1; flex-wrap: nowrap; gap: 4px; } .lsh .chip { height: 28px; padding: 0 9px; font-size: 12px; }
+.locstep.sm { gap: 6px; } .locstep.sm button { width: 28px; height: 28px; font-size: 16px; } .locstep.sm b { font-size: 15px; min-width: 18px; }
+.locprev { pointer-events: none; max-width: 320px; justify-self: center; width: 100%; }
 .locline { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); } .locline:last-of-type { border-bottom: 0; } .locline .locrow { border-bottom: 0; flex: 1; min-width: 0; } .locshow { flex: none; }
 .locbox .lock { display: flex; justify-content: space-between; align-items: center; } .locbox .lock button { color: var(--ember); font: 600 12.5px var(--sans); letter-spacing: 0; text-transform: none; }
 .locrow { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 9px 2px; border-bottom: 1px solid var(--line); color: inherit; font: inherit; }
@@ -1928,7 +1941,7 @@ function renderStats() {
 // «Nytt i appen» viser bare det som er nytt i siste oppdatering (NEWS_ID). Bytt ut listen ved neste oppdatering.
 const NEWS = WEBAPP ? [
   ["house", "Del appen med husstanden", "Hele familien kan ha akkurat det samme på alle mobiler og PC-er – handleliste, ukemeny, egne oppskrifter og vinkjeller. Trykk «Slik setter du det opp» under."],
-  ["bottle", "Hvor ligger vinen?", "Lag et kart over vinskapet, reolen eller kassen under «Lagringssteder» i vinkjelleren. Trykk på ledige plasser for å legge inn flasker – og se hvor hver flaske står."],
+  ["bottle", "Hvor ligger vinen?", "Lag et kart over vinskapet, reolen eller kassen under «Lagringssteder» i vinkjelleren. Tilpass hver hylle (antall flasker, stående, liggende eller visning) og dobbel dybde. Trykk på ledige plasser for å legge inn flasker – og se hvor hver flaske står."],
 ] : [
   ["chefhat", "Jeg er alltid nederst på skjermen", "Trykk på meg når som helst – også midt i en oppskrift."],
   ["fridge", "Hva har du i kjøleskapet?", "Trykk «Hva har jeg?» over oppskriftene, så finner jeg retter du kan lage."],
@@ -3413,12 +3426,20 @@ const PLACE_KINDS = {
 const placeDocs = () => Object.values(CEL.places || {});
 const placeByName = (s) => placeDocs().find((p) => p.name === s) || null;
 const hasMap = (p) => !!p && p.kind !== "fritt" && p.rows > 0 && p.cols > 0;
+const SHELF_TYPES = { sta: "Stående", ligg: "Liggende", vis: "Visning" };
+const shelfDef = (pl, r) => (pl.shelves && pl.shelves[r - 1]) || {};
+const shelfCols = (pl, r) => Math.max(1, +shelfDef(pl, r).cols || pl.cols);
+const shelfType = (pl, r) => pl.kind === "kasse" ? "ligg" : shelfDef(pl, r).type || (pl.kind === "reol" ? "ligg" : "sta");
+const placeDepth = (pl) => (pl.kind !== "kasse" && pl.depth === 2 ? 2 : 1);
+const placeCap = (pl) => { let n = 0; for (let r = 1; r <= pl.rows; r++) n += shelfCols(pl, r); return n * placeDepth(pl); };
+const slotKey = (r, c, back) => r + "-" + c + (back ? "b" : "");
+const slotParse = (k) => { const [r, rest] = String(k).split("-"); return { r: +r, c: parseInt(rest, 10), back: /b$/.test(rest) }; };
 const locN = (w) => (w.locs || []).reduce((a, l) => a + (+l.n || 0), 0);
 const locFree = (w) => Math.max(0, (w.qty || 0) - locN(w));
 const locPart = (v, word) => { v = String(v || "").trim(); return !v ? "" : /^\d/.test(v) ? word + " " + v : v; };
 function locLabel(l) {
   const pk = placeByName(l.s), word = pk && PLACE_KINDS[pk.kind] ? PLACE_KINDS[pk.kind].rowWord : "Hylle";
-  return [pk && pk.kind === "kasse" ? "" : locPart(l.h, word), locPart(l.p, "plass")].filter(Boolean).join(" · ") || "Ingen hylle oppgitt";
+  return [pk && pk.kind === "kasse" ? "" : locPart(l.h, word), locPart(l.p, "plass"), l.bak ? "bak" : ""].filter(Boolean).join(" · ") || "Ingen hylle oppgitt";
 }
 const locHay = (w) => (w.locs || []).map((l) => [l.s, locPart(l.h, "hylle"), locPart(l.h, "rad"), locPart(l.p, "plass"), l.h, l.p, l.note].join(" ")).join(" ");
 function parseSlots(p) { const out = []; String(p || "").replace(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g, (m, a, b, c) => { if (c) out.push(+c); else { a = +a; b = +b; if (b >= a && b - a < 60) for (let i = a; i <= b; i++) out.push(i); } return m; }); return [...new Set(out)]; }
@@ -3434,11 +3455,13 @@ function locPlaces() {
 }
 // hvilke plasser i kartet som er i bruk
 function placeOcc(place) {
-  const occ = new Map(); let loose = 0;
+  const occ = new Map(); let loose = 0; const dep = placeDepth(place);
   Object.values(CEL.wines).forEach((w) => (w.locs || []).forEach((l, li) => {
     if (l.s !== place.name || !(l.n > 0)) return;
-    const r = shelfNo(l.h); if (!(r >= 1 && r <= place.rows)) { loose += l.n; return; }
-    let placed = 0; locSlots(l).forEach((c) => { const k = r + "-" + c; if (c >= 1 && c <= place.cols && !occ.has(k)) { occ.set(k, { w, li }); placed++; } });
+    const r = shelfNo(l.h), back = !!l.bak;
+    if (!(r >= 1 && r <= place.rows) || (back && dep < 2)) { loose += l.n; return; }
+    const cols = shelfCols(place, r); let placed = 0;
+    locSlots(l).forEach((c) => { const k = slotKey(r, c, back); if (c >= 1 && c <= cols && !occ.has(k)) { occ.set(k, { w, li }); placed++; } });
     loose += l.n - placed;
   }));
   return { occ, loose };
@@ -3457,11 +3480,11 @@ function locTakeSlot(w, li, c) {
 // legg flasker på plasser i kartet (slår sammen med samme vin på samme hylle)
 function locPutSlots(w, place, keys) {
   w.locs = w.locs || []; const by = {};
-  keys.forEach((k) => { const [r, c] = k.split("-").map(Number); (by[r] = by[r] || []).push(c); });
-  Object.entries(by).forEach(([r, cs]) => {
-    const ex = w.locs.find((l) => l.s === place.name && shelfNo(l.h) === +r);
+  keys.forEach((k) => { const s = slotParse(k); const g = s.r + (s.back ? "b" : ""); (by[g] = by[g] || { r: s.r, back: s.back, cs: [] }).cs.push(s.c); });
+  Object.values(by).forEach(({ r, back, cs }) => {
+    const ex = w.locs.find((l) => l.s === place.name && shelfNo(l.h) === r && !!l.bak === back);
     if (ex) { const sl = locSlots(ex), extra = ex.n - sl.length; ex.p = fmtSlots([...sl, ...cs]); ex.n = parseSlots(ex.p).length + extra; }
-    else w.locs.push({ s: place.name, h: String(r), p: fmtSlots(cs), n: cs.length });
+    else w.locs.push({ s: place.name, h: String(r), p: fmtSlots(cs), n: cs.length, ...(back ? { bak: true } : {}) });
   });
 }
 // ---------- tegning av kartet ----------
@@ -3469,20 +3492,23 @@ const BOT_PATH = "M7.6 1h4.8v12c0 2.6 5.6 4.2 5.6 9.5V43a2 2 0 0 1-2 2H4a2 2 0 0
 const miniBottle = (col, cls = "") => `<svg viewBox="0 0 20 46" class="mb ${cls}" aria-hidden="true"><path d="${BOT_PATH}" fill="${col}"/><path d="M12.4 13c0 2.6 5.6 4.2 5.6 9.5V43a2 2 0 0 1-2 2h-3.6V13z" fill="#000" opacity=".32"/><rect x="7.6" y="1" width="4.8" height="5" fill="#2a1a12" opacity=".85"/><rect x="4" y="27" width="12" height="9" rx="1" fill="#f3e9da" opacity=".85"/><path d="M5.5 21c0-2 1.5-3.5 2.5-4.5" stroke="#fff" stroke-opacity=".45" stroke-width="1.1" fill="none"/></svg>`;
 const miniCork = (col, cls = "") => `<svg viewBox="0 0 20 20" class="mc ${cls}" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#140d0a" stroke="${col}" stroke-width="2.6"/><circle cx="10" cy="10" r="4.8" fill="#c9a57a"/><circle cx="10" cy="10" r="4.8" fill="none" stroke="#8a6a48" stroke-width=".8"/><path d="M5 6.5a6.5 6.5 0 0 1 4-3" stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none"/></svg>`;
 function locMapHtml(place, o = {}) {
-  const occ = (o.occ || placeOcc(place)).occ, side = place.kind === "skap", hi = o.hi || new Set(), pick = o.pick || new Set(), mine = o.mine || new Set();
+  const occ = (o.occ || placeOcc(place)).occ, hi = o.hi || new Set(), pick = o.pick || new Set(), mine = o.mine || new Set(), dep = placeDepth(place);
   const word = (PLACE_KINDS[place.kind] || PLACE_KINDS.skap).rowWord;
+  const cell = (r, c, back, type) => {
+    const k = slotKey(r, c, back), f = occ.get(k), picked = pick.has(k), busy = f && !mine.has(k);
+    const draw = (col, cls) => type === "ligg" ? miniCork(col, cls) : miniBottle(col, cls);
+    const inner = picked ? draw("#eaa560", "ghost") : busy ? draw(wineCol(f.w), hi.has(k) ? "glow" : "") : `<span class="e"></span>`;
+    return `<button type="button" class="sl${busy ? " full" : ""}${picked ? " pick" : ""}${hi.has(k) ? " hi" : ""}" data-slot="${k}" aria-label="${place.kind === "kasse" ? "" : word + " " + r + ", "}plass ${c}${back ? " bak" : ""}${busy ? ": " + esc(f.w.name) : ": ledig"}">${inner}</button>`;
+  };
   let rows = "";
   for (let r = 1; r <= place.rows; r++) {
-    let cells = "";
-    for (let c = 1; c <= place.cols; c++) {
-      const k = r + "-" + c, f = occ.get(k), isMine = mine.has(k), picked = pick.has(k);
-      const busy = f && !isMine;
-      const inner = picked ? (side ? miniBottle("#eaa560", "ghost") : miniCork("#eaa560", "ghost")) : busy ? (side ? miniBottle(wineCol(f.w), hi.has(k) ? "glow" : "") : miniCork(wineCol(f.w), hi.has(k) ? "glow" : "")) : `<span class="e"></span>`;
-      cells += `<button type="button" class="sl${busy ? " full" : ""}${picked ? " pick" : ""}${hi.has(k) ? " hi" : ""}" data-slot="${k}" aria-label="${word} ${r}, plass ${c}${busy ? ": " + esc(f.w.name) : ": ledig"}">${inner}</button>`;
-    }
-    rows += `<div class="shelf" style="grid-template-columns:repeat(${place.cols},minmax(0,1fr))"><span class="lab">${r}</span>${cells}</div>`;
+    const cols = shelfCols(place, r), type = shelfType(place, r), grid = `grid-template-columns:repeat(${cols},minmax(0,1fr));--cols:${cols}`;
+    let subs = "";
+    if (dep === 2) { let b = ""; for (let c = 1; c <= cols; c++) b += cell(r, c, true, type); subs += `<div class="sub back" style="${grid}">${b}</div>`; }
+    let f = ""; for (let c = 1; c <= cols; c++) f += cell(r, c, false, type); subs += `<div class="sub front" style="${grid}">${f}</div>`;
+    rows += `<div class="shelf t-${type}"><span class="lab">${r}</span>${subs}</div>`;
   }
-  return `<div class="cab ${esc(place.kind)}" style="--cols:${place.cols}"><div class="in">${rows}</div></div>`;
+  return `<div class="cab ${esc(place.kind)}${dep === 2 ? " deep" : ""}"><div class="in">${rows}</div></div>`;
 }
 function mapLegend(place, occ) {
   const types = [...new Set([...occ.values()].map((f) => f.w.type).filter(Boolean))];
@@ -3490,13 +3516,13 @@ function mapLegend(place, occ) {
 }
 const MAPUI = { place: "", hi: new Set(), sel: "", move: null };
 function locMapCard(place) {
-  const o = placeOcc(place), tot = place.rows * place.cols, used = o.occ.size;
+  const o = placeOcc(place), tot = placeCap(place), used = o.occ.size;
   const sel = MAPUI.place === place.id && MAPUI.sel ? o.occ.get(MAPUI.sel) : null;
   const word = PLACE_KINDS[place.kind].rowWord;
   let pop = "";
   if (MAPUI.move && MAPUI.place === place.id) pop = `<div class="mappop move"><span>Trykk på en ledig plass for å flytte flasken.</span><button class="btn small" type="button" data-mapcancel="1">Avbryt</button></div>`;
-  else if (sel) { const [r, c] = MAPUI.sel.split("-"); const w = sel.w;
-    pop = `<div class="mappop"><span class="pb">${bottleOf(w, 70)}</span><div class="pt"><b>${esc(w.name)}</b><small>${esc([w.type, w.vintage].filter(Boolean).join(" · "))} · ${esc(place.kind === "kasse" ? "plass " + c : word.toLowerCase() + " " + r + ", plass " + c)}</small>
+  else if (sel) { const { r, c, back } = slotParse(MAPUI.sel); const w = sel.w;
+    pop = `<div class="mappop"><span class="pb">${bottleOf(w, 70)}</span><div class="pt"><b>${esc(w.name)}</b><small>${esc([w.type, w.vintage].filter(Boolean).join(" · "))} · ${esc((place.kind === "kasse" ? "plass " + c : word.toLowerCase() + " " + r + ", plass " + c) + (back ? " bak" : ""))}</small>
       <div class="pa"><button class="btn small primary" type="button" data-mapdrink="${MAPUI.sel}">Drakk en</button><button class="btn small" type="button" data-mapmove="${MAPUI.sel}">Flytt</button><button class="btn small" type="button" data-vin="${esc(w.id)}">Åpne vinen</button></div></div><button class="xbtn" type="button" data-mapcancel="1" aria-label="Lukk">${icon("x", 14)}</button></div>`; }
   return `<div class="mapcard" id="mapCard" data-place="${esc(place.id)}"><div class="mapc-h"><span><b>${used}</b> av ${tot} plasser i bruk</span><span><b>${tot - used}</b> ledige</span></div>
     ${locMapHtml(place, { occ: o, hi: MAPUI.place === place.id ? MAPUI.hi : new Set() })}
@@ -3515,7 +3541,7 @@ function mapSlotClick(place, k) {
   MAPUI.place = place.id; MAPUI.sel = k; MAPUI.hi = new Set([...o.occ.entries()].filter(([, x]) => x.w.id === f.w.id).map(([kk]) => kk)); renderCelBody();
 }
 async function mapDrink(place, k) {
-  const f = placeOcc(place).occ.get(k); if (!f) return; const w = f.w, c = +k.split("-")[1];
+  const f = placeOcc(place).occ.get(k); if (!f) return; const w = f.w, c = slotParse(k).c;
   locTakeSlot(w, f.li, c); w.qty = Math.max(0, (w.qty || 0) - 1); locClamp(w); (w.drunk = w.drunk || []).push({ d: new Date().toISOString().slice(0, 10), s: place.name });
   await celSave("wines", w); MAPUI.sel = ""; MAPUI.hi = new Set(); renderCelBody(); toast(w.qty ? "Skål! Én flaske mindre" : "Skål! Det var den siste");
 }
@@ -3544,14 +3570,14 @@ function locEdit(which, preset) {
   const max = (w.qty || 0) - locN(w) + (cur ? cur.n : 0);
   if (max < 1) { toast("Alle flaskene har allerede en plass. Øk antallet i kjelleren først."); return; }
   const places = () => locPlaces().map((p) => p.s);
-  const curKeys = () => { if (!cur) return new Set(); const r = shelfNo(cur.h); return new Set(Number.isFinite(r) ? locSlots(cur).map((c) => r + "-" + c) : []); };
+  const curKeys = () => { if (!cur) return new Set(); const r = shelfNo(cur.h); return new Set(Number.isFinite(r) ? locSlots(cur).map((c) => slotKey(r, c, !!cur.bak)) : []); };
   const st = { s: preset || (cur ? cur.s : places()[0] || ""), h: cur ? cur.h || "" : "", p: cur ? cur.p || "" : "", n: cur ? cur.n : Math.min(max, Math.max(1, locFree(w))), note: cur ? cur.note || "" : "", pick: curKeys() };
   if (!st.s && !places().length) { locPlaceNew("", (name) => locEdit(which, name)); return; }
   const draw = () => {
     const pl = placeByName(st.s), map = hasMap(pl);
     const occ = map ? placeOcc(pl) : null, mine = map ? curKeys() : new Set();
-    const picks = [...st.pick].sort((a, b) => { const [r1, c1] = a.split("-").map(Number), [r2, c2] = b.split("-").map(Number); return r1 - r2 || c1 - c2; });
-    const pickTxt = (() => { const by = {}; picks.forEach((k) => { const [r, c] = k.split("-").map(Number); (by[r] = by[r] || []).push(c); }); return Object.entries(by).map(([r, cs]) => (pl && pl.kind === "kasse" ? "" : PLACE_KINDS[pl ? pl.kind : "skap"].rowWord.toLowerCase() + " " + r + " ") + "plass " + fmtSlots(cs)).join(", "); })();
+    const picks = [...st.pick].sort((a, b) => { const x = slotParse(a), y = slotParse(b); return x.r - y.r || x.back - y.back || x.c - y.c; });
+    const pickTxt = (() => { const by = {}; picks.forEach((k) => { const s = slotParse(k), g = s.r + (s.back ? "b" : ""); (by[g] = by[g] || { r: s.r, back: s.back, cs: [] }).cs.push(s.c); }); return Object.values(by).map(({ r, back, cs }) => (pl && pl.kind === "kasse" ? "" : PLACE_KINDS[pl ? pl.kind : "skap"].rowWord.toLowerCase() + " " + r + " ") + "plass " + fmtSlots(cs) + (back ? " bak" : "")).join(", "); })();
     locSheet(`<p class="kicker">${esc(w.name)}</p><h3>${cur ? "Endre plassering" : "Hvor legger du flaskene?"}</h3>
       <div class="hhf"><span>Sted</span><div class="chips locchips">${places().map((p) => `<button class="chip" type="button" data-lplace="${esc(p)}" aria-pressed="${st.s === p}">${esc(p)}</button>`).join("")}<button class="chip" type="button" data-lnew="1">＋ Nytt sted</button></div></div>
       ${map ? `<p class="hhlead">Trykk på ledige plasser – én per flaske. Du kan legge ${max} ${max === 1 ? "flaske" : "flasker"}.</p>${locMapHtml(pl, { occ, pick: st.pick, mine })}
@@ -3605,31 +3631,51 @@ const TPL_ICO = {
   fritt: `<svg viewBox="0 0 64 58" width="58" aria-hidden="true"><path d="M32 6c-10 0-17 7.5-17 16.5C15 35 32 52 32 52s17-17 17-29.5C49 13.5 42 6 32 6z" fill="#e68aa0" opacity=".85"/><circle cx="32" cy="22" r="6.5" fill="#1a110c"/></svg>`,
 };
 function locPlaceNew(prefill, done, back, doc) {
-  const st = doc ? { kind: doc.kind, name: doc.name, rows: doc.rows || 8, cols: doc.cols || 6 } : { kind: "skap", name: prefill || "", rows: 8, cols: 6 };
+  const st = doc ? { kind: doc.kind, name: doc.name, rows: doc.rows || 8, cols: doc.cols || 6, depth: doc.depth === 2 ? 2 : 1, shelves: (doc.shelves || []).map((s) => ({ ...s })), open: !!(doc.shelves && doc.shelves.length) }
+    : { kind: "skap", name: prefill || "", rows: 8, cols: 6, depth: 1, shelves: [], open: false };
   const lim = { skap: [1, 20, 1, 16], reol: [1, 20, 1, 16], kasse: [1, 3, 2, 4] };
+  const defType = () => (st.kind === "reol" ? "ligg" : "sta");
+  const norm = () => { while (st.shelves.length < st.rows) st.shelves.push({}); st.shelves.length = st.rows; };
+  const sh = (i) => { norm(); return st.shelves[i]; };
+  const shCols = (i) => +sh(i).cols || st.cols, shType = (i) => sh(i).type || defType();
   const draw = () => {
-    const k = PLACE_KINDS[st.kind], tot = st.rows * st.cols;
+    norm();
+    const k = PLACE_KINDS[st.kind], custom = st.kind === "skap" || st.kind === "reol";
+    const preview = { kind: st.kind, rows: st.rows, cols: st.cols, depth: st.depth, shelves: st.shelves, name: "\u0000" };
+    const tot = st.kind === "fritt" ? 0 : placeCap(preview);
     locSheet(`<p class="kicker">${doc ? "Lagringssted" : "Nytt lagringssted"}</p><h3>${doc ? "Endre " + esc(doc.name) : "Hvordan ser det ut?"}</h3>
       <div class="loctpl">${Object.entries(PLACE_KINDS).map(([id, t]) => `<button type="button" class="ltpl" data-ptpl="${id}" aria-pressed="${st.kind === id}"><span class="ico">${TPL_ICO[id]}</span><b>${t.label}</b><small>${t.desc}</small></button>`).join("")}</div>
       <label class="hhf"><span>Navn</span><input class="input" id="pName" maxlength="40" placeholder="F.eks. Vinskap kjøkken" value="${esc(st.name)}"></label>
       ${st.kind === "kasse" ? `<div class="hhf"><span>Størrelse</span><div class="chips"><button class="chip" type="button" data-psize="2x3" aria-pressed="${tot === 6}">6 flasker</button><button class="chip" type="button" data-psize="3x4" aria-pressed="${tot === 12}">12 flasker</button></div></div>`
-      : st.kind !== "fritt" ? `<div class="locgrid"><div class="hhf"><span>${k.rowWord === "Rad" ? "Rader" : "Hyller"}</span><div class="locstep"><button type="button" data-pr="-1">−</button><b>${st.rows}</b><button type="button" data-pr="1">+</button></div></div><div class="hhf"><span>${st.kind === "reol" ? "Flasker per rad" : "Flasker per hylle"}</span><div class="locstep"><button type="button" data-pc="-1">−</button><b>${st.cols}</b><button type="button" data-pc="1">+</button></div></div></div>
-        <p class="hhlead">${tot} plasser. Du kan endre dette senere.</p>` : `<p class="hhlead">Uten kart skriver du selv hylle og plass når du legger inn en vin.</p>`}
+      : custom ? `<div class="locgrid"><div class="hhf"><span>${k.rowWord === "Rad" ? "Rader" : "Hyller"}</span><div class="locstep"><button type="button" data-pr="-1">−</button><b>${st.rows}</b><button type="button" data-pr="1">+</button></div></div><div class="hhf"><span>${st.kind === "reol" ? "Flasker per rad" : "Flasker per hylle"}</span><div class="locstep"><button type="button" data-pc="-1">−</button><b>${st.cols}</b><button type="button" data-pc="1">+</button></div></div></div>
+        <button class="loctoggle" type="button" data-pdepth="1" aria-pressed="${st.depth === 2}"><i></i><span><b>Dobbel dybde</b><small>To flasker bak hverandre på hver plass</small></span></button>
+        <button class="loctoggle" type="button" data-popen="1" aria-pressed="${st.open}"><i></i><span><b>Tilpass hver ${k.rowWord === "Rad" ? "rad" : "hylle"}</b><small>Ulikt antall flasker, og stående, liggende eller visningshylle</small></span></button>
+        ${st.open ? `<div class="locshelves">${st.shelves.map((s, i) => `<div class="lsh"><b>${k.rowWord} ${i + 1}</b><div class="locstep sm"><button type="button" data-shc="${i}:-1">−</button><b>${shCols(i)}</b><button type="button" data-shc="${i}:1">+</button></div><div class="chips">${Object.entries(SHELF_TYPES).map(([t, lbl]) => `<button class="chip" type="button" data-sht="${i}:${t}" aria-pressed="${shType(i) === t}">${lbl}</button>`).join("")}</div></div>`).join("")}</div>` : ""}`
+      : `<p class="hhlead">Uten kart skriver du selv hylle og plass når du legger inn en vin.</p>`}
+      ${st.kind !== "fritt" ? `<p class="hhlead">${tot} plasser. Du kan endre dette senere.</p><div class="locprev">${locMapHtml(preview, { occ: { occ: new Map() } })}</div>` : ""}
       <p class="mkp-hint hhmsg err" id="pMsg"></p>
       <button class="btn primary" type="button" data-psave="1">${doc ? "Lagre endringene" : k.btn}</button>
       <button class="btn small" type="button" data-pback="1">${icon("left", 15)}Tilbake</button>`, (d) => {
       const nm = $("#pName"); if (nm) st.name = nm.value;
       if (d.pback) { locClose(); if (back) back(); return; }
-      if (d.ptpl) { st.kind = d.ptpl; const t = PLACE_KINDS[st.kind]; if (!doc || doc.kind !== st.kind) { st.rows = t.rows; st.cols = t.cols; } draw(); return; }
+      if (d.ptpl) { const was = st.kind; st.kind = d.ptpl; const t = PLACE_KINDS[st.kind]; if (!doc || doc.kind !== st.kind) { st.rows = t.rows; st.cols = t.cols; } if (was !== st.kind) st.shelves = st.shelves.map((s) => ({ ...s, type: undefined })); draw(); return; }
       if (d.psize) { const [r, c] = d.psize.split("x").map(Number); st.rows = r; st.cols = c; draw(); return; }
       const L = lim[st.kind];
       if (d.pr) { st.rows = Math.max(L[0], Math.min(L[1], st.rows + +d.pr)); draw(); return; }
-      if (d.pc) { st.cols = Math.max(L[2], Math.min(L[3], st.cols + +d.pc)); draw(); return; }
+      if (d.pc) { const nc = Math.max(L[2], Math.min(L[3], st.cols + +d.pc)); st.shelves.forEach((s) => { if (+s.cols === st.cols) delete s.cols; }); st.cols = nc; draw(); return; }
+      if (d.pdepth) { st.depth = st.depth === 2 ? 1 : 2; draw(); return; }
+      if (d.popen) { st.open = !st.open; draw(); return; }
+      if (d.shc) { const [i, dl] = d.shc.split(":").map(Number); const v = Math.max(1, Math.min(16, shCols(i) + dl)); sh(i).cols = v === st.cols ? undefined : v; draw(); return; }
+      if (d.sht) { const [i, t] = d.sht.split(":"); sh(+i).type = t === defType() ? undefined : t; draw(); return; }
       if (d.psave) {
         const name = st.name.trim(); if (!name) { $("#pMsg").textContent = "Gi stedet et navn"; return; }
         const clash = locPlaces().find((p) => p.s.toLowerCase() === name.toLowerCase() && (!doc || p.s !== doc.name));
         if (clash && clash.doc) { $("#pMsg").textContent = "Du har allerede et sted med det navnet"; return; }
+        norm();
+        const shelves = custom ? st.shelves.map((s) => { const o = {}; if (s.cols && +s.cols !== st.cols) o.cols = +s.cols; if (s.type && s.type !== defType()) o.type = s.type; return o; }) : [];
         const nd = { ...(doc || {}), id: doc ? doc.id : "sted_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: clash ? clash.s : name, kind: st.kind, rows: st.kind === "fritt" ? 0 : st.rows, cols: st.kind === "fritt" ? 0 : st.cols, createdAt: doc ? doc.createdAt : new Date().toISOString() };
+        if (custom && shelves.some((s) => Object.keys(s).length)) nd.shelves = shelves; else delete nd.shelves;
+        if (custom && st.depth === 2) nd.depth = 2; else delete nd.depth;
         if (doc && doc.name !== nd.name) Object.values(CEL.wines).forEach((w) => { if ((w.locs || []).some((l) => l.s === doc.name)) { w.locs.forEach((l) => { if (l.s === doc.name) l.s = nd.name; }); celSave("wines", w); } });
         if (doc && cv.place === doc.name) cv.place = nd.name;
         CEL.places = CEL.places || {}; celSave("places", nd);
@@ -3644,7 +3690,7 @@ function locAdmin() {
     const places = locPlaces();
     locSheet(`<p class="kicker">Vinkjeller</p><h3>Lagringssteder</h3>
       <p class="hhlead">Vinskap, reoler og kasser – med kart over hvor flaskene står.</p>
-      ${places.length ? `<div class="hhdev">${places.map((p) => `<div class="hhd"><span class="av">${ill("bottle", 20)}</span><span class="nm"><b>${esc(p.s)}</b><small>${p.bottles} fl. · ${p.wines.size} ${p.wines.size === 1 ? "vin" : "viner"}${hasMap(p.doc) ? ` · ${PLACE_KINDS[p.doc.kind].label.toLowerCase()} med ${p.doc.rows * p.doc.cols} plasser` : ""}</small></span><button class="btn small" type="button" data-pedit="${esc(p.s)}">${p.doc ? "Endre" : "Lag kart"}</button><button class="xbtn" type="button" data-lrm="${esc(p.s)}" aria-label="Fjern ${esc(p.s)}" title="Fjern stedet">${icon("x", 15)}</button></div>`).join("")}</div>` : `<p class="muted">Ingen steder ennå.</p>`}
+      ${places.length ? `<div class="hhdev">${places.map((p) => `<div class="hhd"><span class="av">${ill("bottle", 20)}</span><span class="nm"><b>${esc(p.s)}</b><small>${p.bottles} fl. · ${p.wines.size} ${p.wines.size === 1 ? "vin" : "viner"}${hasMap(p.doc) ? ` · ${PLACE_KINDS[p.doc.kind].label.toLowerCase()} med ${placeCap(p.doc)} plasser` : ""}</small></span><button class="btn small" type="button" data-pedit="${esc(p.s)}">${p.doc ? "Endre" : "Lag kart"}</button><button class="xbtn" type="button" data-lrm="${esc(p.s)}" aria-label="Fjern ${esc(p.s)}" title="Fjern stedet">${icon("x", 15)}</button></div>`).join("")}</div>` : `<p class="muted">Ingen steder ennå.</p>`}
       <button class="btn" type="button" data-padd="1">${icon("plus", 15)}Nytt lagringssted</button>
       <button class="btn small primary" type="button" data-lclose="1">Ferdig</button>`, (d) => {
       if (d.lclose) { locClose(); return; }
@@ -4723,7 +4769,7 @@ document.addEventListener("click", (ev) => {
   if (d.vmap) { locShowMap(d.vmap); return; }
   if (d.slot && t.closest("#mapCard")) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); if (pl) mapSlotClick(pl, d.slot); return; }
   if (d.mapdrink) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); if (pl) mapDrink(pl, d.mapdrink); return; }
-  if (d.mapmove) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); const f = pl && placeOcc(pl).occ.get(d.mapmove); if (f) { MAPUI.move = { w: f.w.id, li: f.li, c: +d.mapmove.split("-")[1] }; MAPUI.place = pl.id; renderCelBody(); } return; }
+  if (d.mapmove) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); const f = pl && placeOcc(pl).occ.get(d.mapmove); if (f) { MAPUI.move = { w: f.w.id, li: f.li, c: slotParse(d.mapmove).c }; MAPUI.place = pl.id; renderCelBody(); } return; }
   if (d.mapcancel) { MAPUI.move = null; MAPUI.sel = ""; MAPUI.hi = new Set(); renderCelBody(); return; }
   if (d.cplace !== undefined) { cv.place = d.cplace; MAPUI.sel = ""; MAPUI.move = null; MAPUI.hi = new Set(); const pd = placeByName(d.cplace); if (pd) MAPUI.place = pd.id; renderCelBody(); return; }
   if (d.ladmin) { locAdmin(); return; }
