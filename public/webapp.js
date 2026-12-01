@@ -99,6 +99,7 @@
     { k: "mk-kjoleskap", p: "f", mode: "whole" },
     { k: "kokebok-sett", p: "seen", mode: "whole" },
     { k: "mk-listmode", p: "lm", mode: "raw" },
+    { k: "mk-hh-eierkjeller", p: "ok", mode: "raw" },
   ];
   const BYKEY = Object.fromEntries(KEYS.map((x) => [x.k, x]));
   const LWW = (p) => p.startsWith("m/") || p.startsWith("v/");

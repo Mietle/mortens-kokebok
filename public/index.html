@@ -3235,7 +3235,9 @@ function regToWine(r) {
     grapes: regGrapes(r, T), scales: [["Fylde", r[11]], ["Friskhet", r[12]], ["Garvestoffer", r[13]], ["Sødme", r[14]]].filter(([, v]) => v > 0).map(([k, v]) => ({ k, v: v * 2 })) };
 }
 // ---------- hvilke viner gjelder for denne brukeren ----------
-const isOwnerCellar = () => !!CAP.isOwner;
+// I webappen: er Morten (eier) med i en husstand, ser hele husstanden vinkjelleren hans.
+const HH_EIERKJELLER = "mk-hh-eierkjeller";
+const isOwnerCellar = () => !!CAP.isOwner || (WEBAPP && !!(window.MKHH && window.MKHH.get()) && (() => { try { return localStorage.getItem(HH_EIERKJELLER) === "1"; } catch (e) { return false; } })());
 function myWines() { return Object.values(CEL.wines).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))); }
 function cellarList() { return isOwnerCellar() ? WINES.map((w) => ({ ...w, _m: true })) : myWines(); }
 function recipesForPairing(pairing, n = 6) {
@@ -4464,7 +4466,11 @@ async function hhClick(e) {
 if (WEBAPP) {
   const hook = () => {
     const x = HHX(); if (!x) return setTimeout(hook, 200);
+    const eierFlag = () => { try { const on = !!x.get(); if (WEBOWNER) { if (on && localStorage.getItem(HH_EIERKJELLER) !== "1") localStorage.setItem(HH_EIERKJELLER, "1"); } else if (!on && localStorage.getItem(HH_EIERKJELLER)) { localStorage.removeItem(HH_EIERKJELLER); if (view.page === "cellar") renderCellar(); } } catch (e) {} };
+    eierFlag();
     x.on((ev) => {
+      eierFlag();
+      if (ev.type === "data" && view.page === "cellar") renderCellar();
       if (ev.type === "data" && !ev.first) { const n = hhNames(ev.by || []); toast(n ? `Oppdatert fra ${n}` : "Oppdatert fra husstanden"); }
       if (ev.type === "gone") { toast(ev.message || "Denne enheten er ikke lenger med i husstanden"); }
       if (HHUI.el && HHUI.screen === "home") { if (ev.type === "gone") hhOpen("start"); else if (!HHUI.busy) { const m = HHUI.el.querySelector(".hhmsg"), g = x.get(); if (m && g && !HHUI.msg) m.textContent = hhStatus(g); if (ev.type !== "status") hhRender(); } }
