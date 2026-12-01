@@ -1887,9 +1887,11 @@ function renderStats() {
     <p class="muted st-note">Tallene er anonyme: hver telefon eller PC får en tilfeldig id, og ingen navn eller e-post lagres. Dine egne besøk i eier-modus telles ikke.</p></div>`;
 }
 /* ---------- nyheter: vises én gang for dem som brukte appen fra før ---------- */
-const NEWS = [
-  ...(WEBAPP ? [["house", "Nyhet: Del appen med husstanden", "Hele familien kan ha akkurat det samme på alle mobiler og PC-er – handleliste, ukemeny, egne oppskrifter og vinkjeller. Trykk «Slik setter du det opp» under."]] : []),
-  ...(WEBAPP ? [["bottle", "Nyhet: Hvor ligger vinen?", "Åpne en vin i vinkjelleren og trykk «Legg til plass» – vinskap, hylle og plass. Filtrer kjelleren på sted, og søk f.eks. «hylle 3»."]] : []),
+// «Nytt i appen» viser bare det som er nytt i siste oppdatering (NEWS_ID). Bytt ut listen ved neste oppdatering.
+const NEWS = WEBAPP ? [
+  ["house", "Del appen med husstanden", "Hele familien kan ha akkurat det samme på alle mobiler og PC-er – handleliste, ukemeny, egne oppskrifter og vinkjeller. Trykk «Slik setter du det opp» under."],
+  ["bottle", "Hvor ligger vinen?", "Åpne en vin i vinkjelleren og trykk «Legg til plass» – vinskap, hylle og plass. Filtrer kjelleren på sted, og søk f.eks. «hylle 3»."],
+] : [
   ["chefhat", "Jeg er alltid nederst på skjermen", "Trykk på meg når som helst – også midt i en oppskrift."],
   ["fridge", "Hva har du i kjøleskapet?", "Trykk «Hva har jeg?» over oppskriftene, så finner jeg retter du kan lage."],
   ["wineglass", "Vin du kan kjøpe", "Hver oppskrift foreslår tre viner fra Vinmonopolet: rimelig, mellomklasse og til fest."],
@@ -1899,7 +1901,6 @@ const NEWS = [
   ["cart", "Handleliste som i butikken", "Sortert etter avdeling, og like varer slås sammen."],
   ["speaker", "Jeg leser høyt mens du lager mat", "Slå på «Les høyt», og si «neste» eller «gjenta»."],
   ["toast", "Planlegg selskapet", "I «Selskap og menykort»: handleliste for alle gjestene og tidsplan for dagen."],
-  ...(WEBAPP ? [["star", "Ukens oppskrift", "Øverst på forsiden finner du ukens rett fra meg, med en liten hilsen."], ["send", "Send oppskriften din rett til meg", "Liker jeg den, kommer den med i kokeboka for alle."]] : []),
 ];
 function showNews(force) {
   let seen = ""; try { seen = localStorage.getItem("mk-nytt") || ""; } catch (e) {}
