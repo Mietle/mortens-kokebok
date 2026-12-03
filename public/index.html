@@ -169,7 +169,7 @@ body.page-cellar .kpis, body.page-cellar #shelves, body.page-cellar .filterbar, 
 .wishi { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--glass); border: 1px solid var(--line); }
 .wishi .rb { width: 56px; } .wishi .t { display: grid; gap: 3px; min-width: 0; } .wishi .t b { font-family: var(--display); font-weight: 500; font-size: 18px; } .wishi .t small { color: var(--muted); } .wishi a { color: #e68aa0; font-size: 13px; }
 .wishi .acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-.rank .rb { width: 46px; height: 46px; overflow: hidden; }
+.rank .rb { width: 48px; height: 88px; flex: none; overflow: visible; }
 .rate5 { display: flex; gap: 4px; } .rate5 button { font-size: 20px; line-height: 1; color: rgba(230, 138, 160, .3); } .rate5 button.on { color: #e68aa0; text-shadow: 0 0 10px rgba(230, 138, 160, .6); }
 .wd-spr { display: grid; place-items: center; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .65)); animation: bottlefloat 6s ease-in-out infinite; }
 .wd-recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -429,7 +429,7 @@ h1.brand em { font-style: italic; font-weight: 400; background: linear-gradient(
 .rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .rank li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; text-align: left; }
 .rank li button:hover { background: var(--glass-hi); }
-.rank img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; }
+.rank img { width: auto; height: auto; max-width: 48px; max-height: 88px; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .5)); }
 .rank .t { flex: 1; min-width: 0; font-size: 14px; }
 .rank .t small { display: block; color: var(--faint); font-size: 12px; }
 .rank .v { font-variant-numeric: tabular-nums; color: var(--ember); font-weight: 600; }
@@ -3347,7 +3347,7 @@ function renderCelBody() {
     const top = list.filter((w) => w.rating).sort((a, b) => b.rating - a.rating).slice(0, 6);
     el.innerHTML = list.length ? `<div class="kpis"><div class="kpi"><span class="n">${st.n}</span><span class="l">viner</span></div><div class="kpi"><span class="n">${st.bottles}</span><span class="l">flasker i kjelleren</span></div><div class="kpi"><span class="n">${Math.round(st.value).toLocaleString("nb-NO")}</span><span class="l">kr i verdi</span></div><div class="kpi"><span class="n">${st.avg ? st.avg.toFixed(1).replace(".", ",") : "–"}</span><span class="l">snittkarakter</span></div></div>
       <div class="insights" style="margin-top:16px"><div class="panel"><h3>Vintyper</h3>${bars(by((w) => w.type))}</div><div class="panel"><h3>Land</h3>${bars(by((w) => w.country))}</div>
-      <div class="panel"><h3>Best likt</h3>${top.length ? `<ul class="rank">${top.map((w) => `<li><button type="button" ${w._m ? `data-wine="${esc(w.id)}"` : `data-vin="${esc(w.id)}"`}><span class="rb">${bottleOf(w, 46)}</span><span class="t">${esc(w.name)}<small>${esc([w.type, w.country].filter(Boolean).join(" · "))}</small></span><span class="v">${"●".repeat(w.rating)}</span></button></li>`).join("")}</ul>` : `<p class="muted">Gi vinene karakter, så dukker favorittene opp her.</p>`}</div></div>`
+      <div class="panel"><h3>Best likt</h3>${top.length ? `<ul class="rank">${top.map((w) => `<li><button type="button" ${w._m ? `data-wine="${esc(w.id)}"` : `data-vin="${esc(w.id)}"`}><span class="rb">${bottleOf(w, 88)}</span><span class="t">${esc(w.name)}<small>${esc([w.type, w.country].filter(Boolean).join(" · "))}</small></span><span class="v">${"●".repeat(w.rating)}</span></button></li>`).join("")}</ul>` : `<p class="muted">Gi vinene karakter, så dukker favorittene opp her.</p>`}</div></div>`
       : `<div class="empty"><h3>Ingen data ennå</h3><p>Legg til viner, så får du statistikk over kjelleren din.</p></div>`;
   } else if (cv.tab === "middag") {
     const pick = cv.food;
