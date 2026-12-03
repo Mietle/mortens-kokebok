@@ -7,7 +7,8 @@ const UA = { "User-Agent": "Mozilla/5.0 (compatible; MortensKokebok/1.0)", Accep
 const DAY = 86400e3, LIMIT_PER_HOUR = 80;
 const hits = new Map();
 const store = () => getStore({ name: "vmp", consistency: "strong" });
-const json = (status, obj, cache) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache || "no-store" } });
+// CORS: vinkjeller-appen (claude.ai) kan også slå opp her
+const json = (status, obj, cache) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache || "no-store", "access-control-allow-origin": "*" } });
 const nm = (o) => (o && o.name) || null;
 
 async function get(url) {
@@ -49,6 +50,7 @@ async function details(code) {
 }
 
 export default async (req, context) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
   if (req.method !== "GET") return json(405, { message: "Ikke tillatt" });
   const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "x";
   const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
