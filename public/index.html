@@ -4381,7 +4381,8 @@ function renderMyWine() {
   const region = [w.country, w.district, w.sub].filter(Boolean).join(" · ");
   const facts = [["Produsent", w.producer], ["Druer", w.grapes], ["Stil", w.style], ["Utvalg", vmpCodeOf(w) ? selOf(vmpCodeOf(w)) : ""], ["Alkohol", w.alcohol], ["Sukker", w.sugar], ["Syre", w.acid], ["Lagring", w.storage], ["Korken", w.cork], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
   const recs = recipesForPairing(w.pairing, 6);
-  const needVmp = VMP_ON && vmpCodeOf(w) && !w.detailsAt && !w.smell;
+  const lacks = !w.smell || !w.taste || !w.grapes, wcode = vmpCodeOf(w);
+  const needVmp = VMP_ON && lacks, tried = !!(wcode && w.detailsAt && w.vmpTried);
   const log = (w.buys || []).map((b) => ({ ...b, k: "Kjøpt" })).concat((w.drunk || []).map((b) => ({ ...b, k: "Drukket" }))).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 10);
   d.innerHTML = `<div class="wd">
     <div class="wd-hero" style="--wc:${col}">${w.img ? `<img src="${esc(w.img)}" alt="">` : `<span class="wd-spr">${bottleOf(w, 260)}</span>`}</div>
@@ -4399,7 +4400,9 @@ function renderMyWine() {
     ${popLine(w)}
     ${CAP.sample ? `<button class="btn askv" type="button" data-askvin="${esc(w.id)}">${faceSVG(26, "mini", "img/sommelier.webp")}Spør sommelieren om denne vinen</button>` : ""}
     ${stockBox(w)}
-    ${needVmp ? `<div class="vmiss"><b>Mangler druer, lukt og smak</b><p class="muted">Vinen ble lagt inn før appen hentet alle detaljer.</p><button class="btn small primary" type="button" data-vmpget="${esc(w.id)}">Hent detaljer fra Vinmonopolet</button></div>` : ""}
+    ${needVmp ? `<div class="vmiss"><b>Mangler ${esc([!w.grapes ? "druer" : "", !w.smell ? "lukt" : "", !w.taste ? "smak" : ""].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " og $1"))}</b>
+      ${wcode ? `<p class="muted">${tried ? "Vinmonopolet hadde ikke alt sist vi spurte. Du kan prøve igjen." : "Hent fargen, lukten, smaken, druene og resten av detaljene fra Vinmonopolet."}</p><div class="row" style="gap:8px"><button class="btn small primary" type="button" data-vmpget="${esc(w.id)}">Hent data fra Vinmonopolet</button><button class="btn small" type="button" data-vmpfind="${esc(w.id)}">Feil vin? Finn riktig</button></div>`
+        : `<p class="muted">Vinen er ikke koblet til Vinmonopolet ennå. Finn den, så hentes alt automatisk.</p><div class="row" style="gap:8px"><button class="btn small primary" type="button" data-vmpfind="${esc(w.id)}">Finn vinen hos Vinmonopolet</button><button class="btn small" type="button" data-vedit="1">Skriv inn varenummer</button></div>`}</div>` : ""}
     ${w.color || w.smell || w.taste ? `<div class="wd-note">${w.color ? `<div class="k">Farge</div><p>${esc(w.color)}</p>` : ""}${w.smell ? `<div class="k">Lukt</div><p>${esc(w.smell)}</p>` : ""}${w.taste ? `<div class="k">Smak</div><p>${esc(w.taste)}</p>` : ""}</div>` : ""}
     ${locHtml(w)}
     ${(w.pairing || []).length ? `<div class="wd-note"><div class="k">Passer til</div><div class="row" style="gap:6px">${w.pairing.map((p) => `<span class="chip" style="height:30px;cursor:default">${esc(p)}</span>`).join("")}</div></div>` : ""}
@@ -4778,13 +4781,34 @@ async function vmpEnrich(kind, id, quiet) {
     ["type", "country", "district", "vintage"].forEach((k) => { if (!w[k] && x[k]) w[k] = x[k]; });
     if (!(w.pairing || []).length && x.pairing.length) w.pairing = x.pairing;
     if (!w.img && (w.si == null || w.si < 0) && x.img) w.img = x.img;
-    w.code = code; w.detailsAt = x.detailsAt;
+    w.code = code; w.detailsAt = x.detailsAt; w.vmpTried = true;
     await celSave(kind, w);
     if (view.drawer === "vin" && myv.id === id) renderMyWine();
     if (view.page === "cellar") renderCellar();
     if (!quiet) toast("Detaljene er hentet fra Vinmonopolet");
     return true;
   } catch (e) { if (!quiet) toast(e.message || "Fikk ikke hentet detaljene"); return false; }
+}
+// ----- koble en vin uten varenummer til Vinmonopolet (søk på navnet) -----
+async function vmpFindFor(id) {
+  const kind = id.startsWith("onske_") ? "wish" : "wines", w = CEL[kind][id]; if (!w) return;
+  if (!canHH("wedit")) { toast(hhNoMsg("wedit")); return; }
+  try { await loadReg(); } catch (e) { toast("Fikk ikke lastet vinregisteret"); return; }
+  const q = { v: String(w.name || "").replace(/\b(19|20)\d{2}\b/g, " ").trim() };
+  const draw = () => {
+    const terms = qTerms(q.v), T = REGV.tabs, hits = [];
+    if (terms.length) for (const r of REGV.rows) { if (qMatch(r.hay, terms)) { hits.push(r); if (hits.length >= 12) break; } }
+    if (!hits.length && terms.length > 1) for (const r of REGV.rows) { if (terms.filter((t) => qHit(r.hay, t)).length >= Math.max(1, terms.length - 1)) { hits.push(r); if (hits.length >= 12) break; } }
+    locSheet(`<p class="kicker">${esc(w.name)}</p><h3>Hvilken vin er det?</h3>
+      <label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="vfQ" type="search" value="${esc(q.v)}" autocomplete="off" placeholder="Navn, produsent eller område"></label>
+      <div class="shoplist" id="vfHits">${hits.length ? hits.map((r) => `<button class="shopi" type="button" data-vfpick="${esc(r[0])}"><span class="rb" style="width:26px;flex:none;display:grid;place-items:center">${r[10] >= 0 ? sprite(r[10], 52, r[0]) : bottleSvg(T.cat[r[4]], 52)}</span><span><b>${esc(r[1])}</b><small>${esc([T.cat[r[4]], T.district[r[6]] || T.country[r[5]], r[2] ? Math.round(r[2]) + " kr" : ""].filter(Boolean).join(" · "))}</small></span></button>`).join("") : `<p class="muted shopempty">Ingen treff. Prøv færre ord.</p>`}</div>
+      <div class="hhrow"><button class="btn small" type="button" data-lclose="1">Avbryt</button></div>`, async (d) => {
+      if (d.lclose) { locClose(); return; }
+      if (d.vfpick) { const ww = CEL[kind][id]; if (!ww) return; ww.code = d.vfpick; ww.url = "https://www.vinmonopolet.no/p/" + d.vfpick; delete ww.detailsAt; delete ww.vmpTried; locClose(); await celSave(kind, ww); toast("Koblet til Vinmonopolet – henter detaljene …"); await vmpEnrich(kind, id); }
+    }, "shopsheet");
+    const qi = $("#vfQ"); if (qi) { qi.oninput = () => { q.v = qi.value; clearTimeout(q.t); q.t = setTimeout(() => { const pos = qi.selectionStart; draw(); const n = $("#vfQ"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 250); }; }
+  };
+  draw();
 }
 // ----- skanner (BarcodeDetector der det finnes, ellers ZXing) -----
 const SCAN = { el: null, stream: null, reader: null, timer: null, done: false };
@@ -5985,6 +6009,7 @@ document.addEventListener("click", (ev) => {
   if (d.vfq) { cv.add.foundQty = Math.max(1, (cv.add.foundQty || 1) + +d.vfq); const o = document.querySelector(".vf-qty output b"); if (o) o.textContent = cv.add.foundQty; return; }
   if (d.vfsave) { vmpSaveFound(); return; }
   if (d.vfx) { cv.add.found = null; renderAddVin(); return; }
+  if (d.vmpfind) { vmpFindFor(d.vmpfind); return; }
   if (d.vmpget) { t.disabled = true; t.textContent = "Henter …"; vmpEnrich(d.vmpget.startsWith("onske_") ? "wish" : "wines", d.vmpget); return; }
   if (d.regwish) { regAdd(d.regwish, true); return; }
   if (d.vmanual) { cv.add.manual = true; openDrawer("addvin"); return; }
