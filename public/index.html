@@ -1117,6 +1117,8 @@ body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data
 .avh em { color: #e68aa0; }
 .avhome { border: 1px dashed rgba(159, 211, 154, .5); border-radius: 14px; padding: 9px 12px; font: 400 13px var(--sans); color: var(--muted); background: none; text-align: left; cursor: pointer; }
 .avhome b { color: var(--ink); }
+.hdimg { width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .55)); }
+.hdph { display: inline-grid; place-items: center; }
 .avc { display: flex; gap: 12px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(255, 236, 218, .07), rgba(255, 236, 218, .02)); padding: 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .avc .avb { width: 46px; flex: none; display: grid; place-items: center; }
 .avc .avt { display: grid; gap: 2px; min-width: 0; }
@@ -3871,11 +3873,53 @@ function loadReg() {
   }).catch((e) => { REGP = null; throw e; });
   return REGP;
 }
-function sprite(si, h = 96) {
+// ---------- skarpe flaskebilder ----------
+// Vinregisterets små bilder (32×96) brukes bare mens det skarpe bildet hentes: /api/vmp?img= (515 px fra Vinmonopolet),
+// klippes fri fra den hvite bakgrunnen og lagres på enheten (IndexedDB), så det bare hentes én gang.
+const HD = { mem: new Map(), q: [], busy: 0, db: null, bad: new Set(), t: 0 };
+const hdCode = (si) => { if (!REGV || si == null || si < 0) return ""; if (!REGV.si2c) { REGV.si2c = new Map(); REGV.rows.forEach((r) => { if (r[10] >= 0 && !REGV.si2c.has(r[10])) REGV.si2c.set(r[10], r[0]); }); } return REGV.si2c.get(si) || ""; };
+const hdImg = (u, h, code) => `<img class="hdimg" src="${u}" alt="" data-hd="${esc(code)}" data-hdq="1" style="height:${h}px">`;
+function hdDb() {
+  if (HD.db) return HD.db;
+  HD.db = new Promise((res) => { try { const r = indexedDB.open("mk-hd", 1); r.onupgradeneeded = () => r.result.createObjectStore("img"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch (e) { res(null); } });
+  return HD.db;
+}
+async function hdGet(code) {
+  if (HD.mem.has(code)) return HD.mem.get(code); const db = await hdDb(); if (!db) return null;
+  return new Promise((res) => { try { const t = db.transaction("img").objectStore("img").get(code); t.onsuccess = () => res(t.result || null); t.onerror = () => res(null); } catch (e) { res(null); } });
+}
+async function hdPut(code, u) { HD.mem.set(code, u); const db = await hdDb(); if (!db) return; try { db.transaction("img", "readwrite").objectStore("img").put(u, code); } catch (e) {} }
+async function hdLoad(code) {
+  let u = await hdGet(code); if (u) { HD.mem.set(code, u); return u; }
+  try { u = await cutWhite("/api/vmp?img=" + encodeURIComponent(code)); } catch (e) { u = ""; }
+  if (u) await hdPut(code, u); else HD.bad.add(code);
+  return u;
+}
+function hdSwap(el, u) { if (!u || !el.isConnected || el.tagName === "IMG") return; const h = parseFloat(el.style.height) || el.getBoundingClientRect().height || 96; el.outerHTML = hdImg(u, Math.round(h), el.dataset.hd); }
+function hdPump() {
+  while (HD.busy < 4 && HD.q.length) {
+    const el = HD.q.shift(), code = el.dataset.hd; if (!el.isConnected || HD.bad.has(code)) continue;
+    HD.busy++;
+    hdLoad(code).then((u) => { if (u) document.querySelectorAll(`[data-hd="${code}"]:not(img)`).forEach((x) => hdSwap(x, u)); }).finally(() => { HD.busy--; hdPump(); });
+  }
+}
+const hdIO = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { hdIO.unobserve(e.target); HD.q.push(e.target); hdPump(); } }), { rootMargin: "300px" }) : null;
+function hdScan() {
+  if (!VMP_ON) return;
+  document.querySelectorAll("[data-hd]:not([data-hdq])").forEach((el) => {
+    el.dataset.hdq = "1"; const c = el.dataset.hd; if (!c || HD.bad.has(c)) return;
+    if (HD.mem.has(c)) { hdSwap(el, HD.mem.get(c)); return; }
+    if (hdIO) hdIO.observe(el); else { HD.q.push(el); hdPump(); }
+  });
+}
+if (typeof MutationObserver !== "undefined") new MutationObserver(() => { clearTimeout(HD.t); HD.t = setTimeout(hdScan, 50); }).observe(document.documentElement, { childList: true, subtree: true });
+function sprite(si, h = 96, code) {
   if (!REGM || !REGV || si == null || si < 0) return "";
+  const hc = VMP_ON ? code || hdCode(si) : "";
+  if (hc && HD.mem.has(hc)) return hdImg(HD.mem.get(hc), h, hc);
   const im = REGV.img, k = Math.floor(si / im.per), j = si % im.per, url = REGM.sheets[k]; if (!url) return "";
   const s = h / im.ch;
-  return `<i class="spr" style="width:${im.cw * s}px;height:${h}px;background-image:url('${esc(url)}');background-size:${im.cols * im.cw * s}px auto;background-position:-${(j % im.cols) * im.cw * s}px -${Math.floor(j / im.cols) * im.ch * s}px"></i>`;
+  return `<i class="spr"${hc ? ` data-hd="${esc(hc)}"` : ""} style="width:${im.cw * s}px;height:${h}px;background-image:url('${esc(url)}');background-size:${im.cols * im.cw * s}px auto;background-position:-${(j % im.cols) * im.cw * s}px -${Math.floor(j / im.cols) * im.ch * s}px"></i>`;
 }
 const BCOL = { "Rødvin": "#7b1e34", "Hvitvin": "#d9b95a", "Rosévin": "#e59aab", "Musserende": "#e8d48a", "Perlende": "#e8d48a", "Sterkvin": "#8a4b2a", "Dessertvin": "#e8b04a", "Sider": "#d9a441" };
 function bottleSvg(type, h = 96) {
@@ -3884,7 +3928,9 @@ function bottleSvg(type, h = 96) {
 }
 function bottleOf(w, h = 96) {
   if (w.img) return `<img src="${esc(w.img)}" alt="" loading="lazy" style="max-height:${h}px">`;
-  if (w.si != null && w.si >= 0) { const s = sprite(w.si, h); if (s) return s; }
+  const code = VMP_ON ? vmpCodeOf(w) : "";
+  if (w.si != null && w.si >= 0) { const s = sprite(w.si, h, code); if (s) return s; }
+  if (code) return HD.mem.has(code) ? hdImg(HD.mem.get(code), h, code) : `<span class="hdph" data-hd="${esc(code)}" style="height:${h}px">${bottleSvg(w.type, h)}</span>`;
   return bottleSvg(w.type, h);
 }
 // Vinmonopolet oppgir ikke drue i katalogen – vi gjetter ut fra navn og område (godt nok til å matche mat).

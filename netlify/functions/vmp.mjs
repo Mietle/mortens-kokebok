@@ -9,7 +9,8 @@ import { inflateRawSync } from "node:zlib";
 
 const BASE = "https://www.vinmonopolet.no/vmpws";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; MortensKokebok/1.0)", Accept: "application/json" };
-const DAY = 86400e3, LIMIT_PER_HOUR = 80;
+const DAY = 86400e3, LIMIT_PER_HOUR = 80, IMG_PER_HOUR = 1500;
+const imgHits = new Map();
 const hits = new Map();
 const store = () => getStore({ name: "vmp", consistency: "strong" });
 // CORS: vinkjeller-appen (claude.ai) kan også slå opp her
@@ -145,20 +146,21 @@ export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
   if (req.method !== "GET") return json(405, { message: "Ikke tillatt" });
   const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "x";
-  const now = Date.now(), list = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
-  if (list.length >= LIMIT_PER_HOUR) return json(429, { message: "Mange oppslag den siste timen. Prøv igjen litt senere." });
-  list.push(now); hits.set(ip, list);
-  const u = new URL(req.url);
+  const u = new URL(req.url), isImg = !!u.searchParams.get("img"), bucket = isImg ? imgHits : hits;
+  const now = Date.now(), list = (bucket.get(ip) || []).filter((t) => now - t < 3600e3);
+  if (list.length >= (isImg ? IMG_PER_HOUR : LIMIT_PER_HOUR)) return json(429, { message: "Mange oppslag den siste timen. Prøv igjen litt senere." });
+  list.push(now); bucket.set(ip, list);
   try {
     if (u.searchParams.get("stores")) return json(200, { stores: await allStores() }, "public, max-age=86400");
     if (u.searchParams.get("hours")) { const id = (u.searchParams.get("hours") || "").replace(/\D/g, ""); const st = (await allStoresFull()).find((x) => x.id === id); return st ? json(200, { id: st.id, name: st.name, oh: st.oh || [] }, "public, max-age=1800") : json(404, { message: "Fant ikke butikken" }); }
     if (u.searchParams.get("pop")) { const d = await bestsellers(); return d ? json(200, d, "public, max-age=21600") : json(404, { message: "Fant ikke bestselgerlista" }); }
     if (u.searchParams.get("img")) {
       const c = (u.searchParams.get("img") || "").replace(/\D/g, ""); if (!c) return json(400, { message: "Mangler varenummer" });
-      const d = await details(c); if (!d || !d.imgUrl) return json(404, { message: "Fant ikke bildet" });
-      const r = await fetch(d.imgUrl.replace(/\/\d+x\d+-\d+\//, "/515x515-0/"), { headers: { "User-Agent": UA["User-Agent"] } });
+      // vanlig adresse først (rask), ellers via produktdetaljene
+      let r = await fetch(`https://bilder.vinmonopolet.no/cache/515x515-0/${c}-1.jpg`, { headers: { "User-Agent": UA["User-Agent"] } });
+      if (!r.ok) { const d = await details(c); if (!d || !d.imgUrl) return json(404, { message: "Fant ikke bildet" }); r = await fetch(d.imgUrl.replace(/\/\d+x\d+-\d+\//, "/515x515-0/"), { headers: { "User-Agent": UA["User-Agent"] } }); }
       if (!r.ok) return json(404, { message: "Fant ikke bildet" });
-      return new Response(await r.arrayBuffer(), { status: 200, headers: { "content-type": r.headers.get("content-type") || "image/jpeg", "cache-control": "public, max-age=604800", "access-control-allow-origin": "*" } });
+      return new Response(await r.arrayBuffer(), { status: 200, headers: { "content-type": r.headers.get("content-type") || "image/jpeg", "cache-control": "public, max-age=604800", "netlify-cdn-cache-control": "public, s-maxage=2592000, durable", "access-control-allow-origin": "*" } });
     }
     if (u.searchParams.get("stock")) {
       const sid = (u.searchParams.get("store") || "").replace(/\D/g, "");
