@@ -211,6 +211,26 @@ body.page-cellar .kpis, body.page-cellar #shelves, body.page-cellar .filterbar, 
 .fr-r b { display: block; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 16px; line-height: 1.2; } .fr-r small { color: var(--muted); font-size: 12px; }
 .fr-r em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; }
 .fr-ok { background: rgba(155,189,143,.15); color: #b9d6ad; } .fr-miss { background: rgba(234,165,96,.13); color: #f0c08a; }
+.vscan { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 14px; border-radius: 18px; border: 1px solid rgba(234, 165, 96, .55); background: linear-gradient(150deg, rgba(234, 165, 96, .18), rgba(255, 236, 218, .03)); box-shadow: 0 0 30px rgba(234, 165, 96, .12); color: inherit; font: inherit; cursor: pointer; }
+.vscan .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(234, 165, 96, .18); flex: none; } .vscan b { display: block; font-size: 15.5px; } .vscan small { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block; }
+.or-line { display: flex; align-items: center; gap: 10px; color: var(--faint); font-size: 12px; } .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.status.err .btn { margin-left: 6px; vertical-align: middle; }
+.scanv { background: rgba(5, 3, 2, .92); place-items: center; }
+.scan-in { width: min(460px, 100%); display: grid; gap: 14px; justify-items: center; text-align: center; }
+.scan-t { margin: 0; font-weight: 600; } .scan-s { margin: 0; color: var(--muted); font-size: 13px; }
+.scan-view { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 62vh; border-radius: 24px; overflow: hidden; background: #000; }
+.scan-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scan-frame { position: absolute; left: 10%; right: 10%; top: 36%; height: 26%; border: 3px solid var(--ember); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .45); }
+.scan-frame i { position: absolute; left: 8px; right: 8px; top: 50%; height: 2px; background: #ff6a3d; box-shadow: 0 0 12px #ff6a3d; animation: scanline 1.6s ease-in-out infinite; }
+@keyframes scanline { 0%, 100% { transform: translateY(-30px); } 50% { transform: translateY(30px); } }
+.vfound { gap: 12px; } .vf-top { display: flex; gap: 14px; align-items: center; } .vf-b { flex: none; width: 80px; display: grid; place-items: center; } .vf-b img, .vf-b svg { max-height: 150px; max-width: 80px; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .5)); }
+.vf-top h3 { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 6px 0 2px; } .vf-top .muted { margin: 0; font-size: 13px; }
+.vf-badge { display: inline-block; font-size: 11.5px; color: #9fd39a; border: 1px solid rgba(159, 211, 154, .4); border-radius: 999px; padding: 3px 10px; background: rgba(159, 211, 154, .08); }
+.vf-facts input { width: 70px; border: 1px solid var(--line); background: rgba(255, 240, 225, .06); border-radius: 8px; padding: 3px 8px; color: inherit; font: inherit; font-weight: 600; }
+.vf-hint { margin: -6px 0 0; font-size: 12px; }
+.vf-n { font-size: 13.5px; color: var(--muted); } .vf-n b { display: block; color: var(--ember); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+.vf-qty { display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; }
+.vmiss { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 14px; border-radius: 16px; border: 1px dashed rgba(234, 165, 96, .45); margin: 0 0 14px; } .vmiss .muted { margin: 0; font-size: 13px; }
 .fr-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 8px 0 0; } .fr-h small { letter-spacing: 0; text-transform: none; color: var(--faint); font-weight: 400; font-size: 12px; text-align: right; }
 .fr-row { display: flex; gap: 8px; align-items: center; } .fr-row .fr-r { flex: 1; min-width: 0; } .fr-add { flex: none; width: 46px; height: 46px; padding: 0; justify-content: center; gap: 1px; border-radius: 50%; } .fr-add b { font-size: 14px; }
 .fr-morten { display: grid; gap: 8px; justify-items: center; text-align: center; padding: 16px; border-radius: 20px; border: 1px solid rgba(234, 165, 96, .4); background: linear-gradient(150deg, rgba(234, 165, 96, .15), rgba(255, 236, 218, .03)); }
@@ -3475,8 +3495,9 @@ function renderMyWine() {
   const w = CEL.wines[myv.id]; const d = $("#drawerBody"); if (!w || !d) return;
   const col = WCOL[w.type] || BCOL[w.type] || "#9a98a5";
   const region = [w.country, w.district, w.sub].filter(Boolean).join(" · ");
-  const facts = [["Druer", w.grapes], ["Stil", w.style], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
+  const facts = [["Produsent", w.producer], ["Druer", w.grapes], ["Stil", w.style], ["Alkohol", w.alcohol], ["Sukker", w.sugar], ["Syre", w.acid], ["Lagring", w.storage], ["Korken", w.cork], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
   const recs = recipesForPairing(w.pairing, 6);
+  const needVmp = VMP_ON && vmpCodeOf(w) && !w.detailsAt && !w.smell;
   const log = (w.buys || []).map((b) => ({ ...b, k: "Kjøpt" })).concat((w.drunk || []).map((b) => ({ ...b, k: "Drukket" }))).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 10);
   d.innerHTML = `<div class="wd">
     <div class="wd-hero" style="--wc:${col}">${w.img ? `<img src="${esc(w.img)}" alt="">` : `<span class="wd-spr">${bottleOf(w, 260)}</span>`}</div>
@@ -3489,6 +3510,8 @@ function renderMyWine() {
       <div style="grid-column:1/-1"><div class="k">Smak</div><div class="taste">${TASTE.map((t) => `<button class="chip" type="button" data-vtaste="${esc(t)}" aria-pressed="${(w.smak || []).includes(t)}">${esc(t)}</button>`).join("")}</div></div>
       <div style="grid-column:1/-1"><div class="k">Notatet ditt</div><textarea class="note" id="vnote" placeholder="Hvordan smakte den? Hva drakk du den til?">${esc(w.note || "")}</textarea></div>
     </div>
+    ${needVmp ? `<div class="vmiss"><b>Mangler druer, lukt og smak</b><p class="muted">Vinen ble lagt inn før appen hentet alle detaljer.</p><button class="btn small primary" type="button" data-vmpget="${esc(w.id)}">Hent detaljer fra Vinmonopolet</button></div>` : ""}
+    ${w.color || w.smell || w.taste ? `<div class="wd-note">${w.color ? `<div class="k">Farge</div><p>${esc(w.color)}</p>` : ""}${w.smell ? `<div class="k">Lukt</div><p>${esc(w.smell)}</p>` : ""}${w.taste ? `<div class="k">Smak</div><p>${esc(w.taste)}</p>` : ""}</div>` : ""}
     ${locHtml(w)}
     ${(w.pairing || []).length ? `<div class="wd-note"><div class="k">Passer til</div><div class="row" style="gap:6px">${w.pairing.map((p) => `<span class="chip" style="height:30px;cursor:default">${esc(p)}</span>`).join("")}</div></div>` : ""}
     ${recs.length ? `<div class="wd-note"><div class="k">Lag dette til fra kokeboka</div><div class="wd-recs">${recs.map((r) => `<button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span>${esc(r.title)}</span></button>`).join("")}</div></div>` : ""}
@@ -3837,17 +3860,132 @@ function locDrinkChoice(w) {
 // ta en flaske fra en plassering (siste plass i kartet blir ledig)
 function locTakeOne(w, li) { const l = w.locs[li]; if (!l) return ""; const s = l.s; const sl = locSlots(l); if (sl.length && hasMap(placeByName(s))) locTakeSlot(w, li, sl[sl.length - 1]); else { l.n--; if (l.n <= 0) w.locs.splice(li, 1); } return s; }
 // ---------- legg til vin ----------
+// ---------- Vinmonopolet: strekkode og fulle detaljer (bare webappen, via /api/vmp) ----------
+const VMP_ON = WEBAPP;
+const vmpCodeOf = (w) => (w && (w.code || (String(w.id || "").match(/^(?:vin|onske)_(\d{3,10})$/) || [])[1])) || "";
+async function vmpLookup(q) {
+  const r = await fetch("/api/vmp?" + new URLSearchParams(q), { cache: "no-store" });
+  let j = null; try { j = await r.json(); } catch (e) {}
+  if (!r.ok || !j) throw Object.assign(new Error((j && j.message) || "Fikk ikke kontakt med Vinmonopolet"), { notFound: !!(j && j.notFound) });
+  return j;
+}
+const VMP_FIELDS = ["producer", "grapes", "color", "smell", "taste", "alcohol", "sugar", "acid", "storage", "cork", "method", "volume", "style", "scales", "sub", "url"];
+function vmpToWine(d) {
+  const r = REGV && REGV.rows.find((x) => x[0] === d.code), base = r ? regToWine(r) : {};
+  const w = { ...base, code: d.code, name: d.vmpName || base.name || "Vin", type: d.type || base.type || null, country: d.country || base.country || null, district: d.district || base.district || null,
+    vintage: d.vintage || base.vintage || null, price: d.price || base.price || null, pairing: (d.pairing && d.pairing.length ? d.pairing : base.pairing || []).map((x) => PNORM[x] || x), detailsAt: new Date().toISOString() };
+  VMP_FIELDS.forEach((k) => { if (d[k] != null && !(Array.isArray(d[k]) && !d[k].length)) w[k] = d[k]; });
+  if (base.si == null || base.si < 0) w.img = d.imgUrl || "";
+  if (d.ean) w.ean = d.ean;
+  return w;
+}
+// fyll inn detaljer på en vin som allerede finnes – uten å røre det brukeren har skrevet
+async function vmpEnrich(kind, id, quiet) {
+  const w0 = CEL[kind] && CEL[kind][id], code = vmpCodeOf(w0); if (!w0 || !code) return false;
+  try {
+    const d = await vmpLookup({ code }), x = vmpToWine(d), w = CEL[kind][id]; if (!w) return false;
+    VMP_FIELDS.forEach((k) => { if (x[k] != null) w[k] = x[k]; });
+    ["type", "country", "district", "vintage"].forEach((k) => { if (!w[k] && x[k]) w[k] = x[k]; });
+    if (!(w.pairing || []).length && x.pairing.length) w.pairing = x.pairing;
+    if (!w.img && (w.si == null || w.si < 0) && x.img) w.img = x.img;
+    w.code = code; w.detailsAt = x.detailsAt;
+    await celSave(kind, w);
+    if (view.drawer === "vin" && myv.id === id) renderMyWine();
+    if (view.page === "cellar") renderCellar();
+    if (!quiet) toast("Detaljene er hentet fra Vinmonopolet");
+    return true;
+  } catch (e) { if (!quiet) toast(e.message || "Fikk ikke hentet detaljene"); return false; }
+}
+// ----- skanner (BarcodeDetector der det finnes, ellers ZXing) -----
+const SCAN = { el: null, stream: null, reader: null, timer: null, done: false };
+function scanStop() {
+  clearTimeout(SCAN.timer); SCAN.timer = null;
+  try { if (SCAN.reader) SCAN.reader.reset(); } catch (e) {}
+  SCAN.reader = null;
+  if (SCAN.stream) { SCAN.stream.getTracks().forEach((t) => t.stop()); SCAN.stream = null; }
+  if (SCAN.el) { SCAN.el.remove(); SCAN.el = null; lock(!!$("#drawer") || !!$("#sheet")); }
+}
+async function scanOpen() {
+  scanStop(); SCAN.done = false;
+  const el = document.createElement("div"); el.className = "mkprev scanv"; SCAN.el = el;
+  el.innerHTML = `<div class="scan-in"><p class="scan-t">Hold strekkoden inne i rammen</p><div class="scan-view"><video playsinline muted autoplay></video><div class="scan-frame"><i></i></div></div><p class="scan-s" id="scanS">Starter kameraet …</p><button class="btn" type="button" data-scanx="1">Avbryt</button></div>`;
+  el.addEventListener("click", (e) => { if (e.target.closest("[data-scanx]") || e.target === el) scanStop(); });
+  document.body.appendChild(el); lock(true);
+  const v = el.querySelector("video"), st = el.querySelector("#scanS");
+  const got = (code) => { if (SCAN.done) return; const ean = String(code || "").replace(/\D/g, ""); if (ean.length < 8) return; SCAN.done = true; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} scanStop(); vmpFind(ean); };
+  try {
+    let det = null;
+    if ("BarcodeDetector" in window) { try { const f = await window.BarcodeDetector.getSupportedFormats(); if (f.includes("ean_13")) det = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"].filter((x) => f.includes(x)) }); } catch (e) {} }
+    if (det) {
+      SCAN.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false });
+      if (!SCAN.el) { scanStop(); return; }
+      v.srcObject = SCAN.stream; await v.play().catch(() => {}); st.textContent = "Leter etter strekkode …";
+      const tick = async () => { if (!SCAN.el || SCAN.done) return; try { if (v.readyState >= 2) { const r = await det.detect(v); if (r && r[0]) return got(r[0].rawValue); } } catch (e) {} SCAN.timer = setTimeout(tick, 200); };
+      tick();
+    } else {
+      if (!window.ZXing) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/zxing.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+      if (!SCAN.el) return;
+      const Z = window.ZXing, hints = new Map(); hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+      SCAN.reader = new Z.BrowserMultiFormatReader(hints, 200);
+      st.textContent = "Leter etter strekkode …";
+      await SCAN.reader.decodeFromConstraints({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false }, v, (res) => { if (res) got(res.getText()); });
+    }
+  } catch (e) {
+    if (st) st.textContent = e && e.name === "NotAllowedError" ? "Appen fikk ikke bruke kameraet. Skriv inn tallene under strekkoden i stedet." : "Fikk ikke startet kameraet. Skriv inn tallene under strekkoden i stedet.";
+  }
+}
+async function vmpFind(ean) {
+  const a = cv.add; a.found = null; a.scanErr = ""; a.ean = ean; a.busy = true; if (view.drawer === "addvin") renderAddVin(); else openDrawer("addvin");
+  try { const d = await vmpLookup({ ean }); a.found = vmpToWine(d); a.foundQty = a.mode === "onske" ? 0 : 1; a.foundYear = a.found.vintage || ""; }
+  catch (e) { a.scanErr = e.notFound ? `Fant ikke strekkoden ${ean} hos Vinmonopolet. Vinen kan være kjøpt et annet sted – ta bilde av etiketten i stedet.` : e.message; }
+  a.busy = false; if (view.drawer === "addvin") renderAddVin();
+}
+function vmpFoundHtml(a) {
+  const w = a.found, region = [w.type, w.country, w.district, w.sub].filter(Boolean).join(" · ");
+  const facts = [["Druer", w.grapes], ["Alkohol", w.alcohol], ["Pris", w.price ? w.price.toLocaleString("nb-NO", { minimumFractionDigits: w.price % 1 ? 2 : 0, maximumFractionDigits: 2 }) + " kr" : ""], ["Lagring", w.storage], ["Korken", w.cork], ["Volum", w.volume]].filter(([, v]) => v);
+  const have = CEL.wines["vin_" + w.code];
+  return `<div class="form vfound">
+    <div class="vf-top"><span class="vf-b">${bottleOf(w, 150)}</span><div><span class="vf-badge">✓ Hentet fra Vinmonopolet</span><h3>${esc(w.name)}</h3><p class="muted">${esc(region)}</p></div></div>
+    <dl class="wd-facts vf-facts"><div><dt>Årgang</dt><dd><input id="vfYear" inputmode="numeric" value="${esc(String(a.foundYear || ""))}" aria-label="Årgang"></dd></div>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>
+    <p class="muted vf-hint">Står det en annen årgang på flaska di? Rett den over.</p>
+    ${w.color ? `<div class="vf-n"><b>Farge</b>${esc(w.color)}</div>` : ""}${w.smell ? `<div class="vf-n"><b>Lukt</b>${esc(w.smell)}</div>` : ""}${w.taste ? `<div class="vf-n"><b>Smak</b>${esc(w.taste)}</div>` : ""}
+    ${a.mode === "onske" ? "" : `<div class="vf-qty"><b>Antall flasker</b><div class="stepper"><button type="button" data-vfq="-1" aria-label="Færre">−</button><output><b>${a.foundQty}</b></output><button type="button" data-vfq="1" aria-label="Flere">+</button></div></div>`}
+    ${have && a.mode !== "onske" ? `<p class="muted">Du har ${have.qty || 0} fl. av denne fra før – flaskene legges til.</p>` : ""}
+    <button class="btn primary" type="button" data-vfsave="1">${a.mode === "onske" ? "Legg i ønskelista" : "Legg i kjelleren"}</button>
+    <div class="row" style="justify-content:center"><button class="btn small" type="button" data-scan="1">Skann en til</button><button class="btn small" type="button" data-vfx="1">Avbryt</button></div>
+  </div>`;
+}
+async function vmpSaveFound() {
+  const a = cv.add, x = a.found; if (!x) return;
+  const now = new Date().toISOString(), today = now.slice(0, 10), y = parseInt(($("#vfYear") && $("#vfYear").value) || "", 10) || null;
+  if (a.mode === "onske") {
+    await celSave("wish", { ...x, vintage: y || x.vintage || null, id: "onske_" + x.code, createdAt: now }); toast("Lagt i ønskelista");
+  } else {
+    const id = "vin_" + x.code, ex = CEL.wines[id], n = Math.max(1, a.foundQty || 1);
+    const w = ex ? { ...ex, qty: (ex.qty || 0) + n, buys: (ex.buys || []).concat([{ d: today, n, p: x.price || null }]) }
+      : { ...x, id, name: y && x.vintage && y !== x.vintage ? x.name.replace(String(x.vintage), String(y)) : x.name, vintage: y || x.vintage || null, qty: n, rating: 0, note: "", buys: [{ d: today, n, p: x.price || null }], drunk: [], createdAt: now };
+    if (ex) { VMP_FIELDS.forEach((k) => { if (x[k] != null && w[k] == null) w[k] = x[k]; }); if (x.ean) w.ean = x.ean; w.detailsAt = x.detailsAt; }
+    await celSave("wines", w); toast(ex ? `${n} ${n === 1 ? "flaske" : "flasker"} til i kjelleren` : "Lagt i kjelleren din");
+  }
+  a.found = null; closeDrawer(); if (view.page === "cellar") renderCellar();
+}
 function renderAddVin() {
   const d = $("#drawerBody"); if (!d) return; const a = cv.add;
   if (a.manual) return renderManualVin();
-  d.innerHTML = `<div class="form">
+  if (VMP_ON && a.mode !== "sok" && a.found) { d.innerHTML = vmpFoundHtml(a); return; }
+  const scanBox = VMP_ON && a.mode !== "sok" ? `<button class="vscan" type="button" data-scan="1"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M3 5h2v14H3zM6.5 5h1v14h-1zM9 5h2.5v14H9zM13 5h1v14h-1zM15.5 5h2v14h-2zM19 5h1v14h-1zM21 5h1v14h-1z" opacity=".9"/></svg></span><span><b>Skann strekkoden</b><small>Pek kameraet mot strekkoden på flaska – alt fylles ut fra Vinmonopolet</small></span></button>
+    <form class="addrow" id="eanForm" style="margin:0"><input class="input" id="eanIn" inputmode="numeric" placeholder="… eller skriv tallene under strekkoden" value="${esc(a.ean || "")}" autocomplete="off" aria-label="Strekkode"><button class="btn small primary" type="submit">Finn</button></form>
+    ${a.busy ? `<p class="status">Henter fra Vinmonopolet …</p>` : a.scanErr ? `<div class="status err">${esc(a.scanErr)}${CAP.sample && CAP.imgAI ? ` <button class="btn small" type="button" data-vmanual="1">Ta bilde av etiketten</button>` : ""}</div>` : ""}
+    <div class="or-line">eller søk</div>` : "";
+  d.innerHTML = `<div class="form">${scanBox}
     <p class="muted" style="margin:0">${a.mode === "sok" ? `Søk blant alle vinene til Vinmonopolet på navn, område, drue eller hva den passer til (f.eks. «lam», «Barolo», «fisk Chablis»)` : a.mode === "onske" ? "Finn vinen du ønsker deg" : "Søk blant alle vinene til Vinmonopolet og legg dem i kjelleren din"}.</p>
     <label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="regQ" type="search" placeholder="Navn, område, land eller årgang …" value="${esc(a.q)}" autocomplete="off"></label>
     <div class="chips noscroll" id="regTypes"></div>
     <div id="regHits"><p class="muted">Laster vinregisteret …</p></div>
     ${a.mode === "sok" ? "" : `<button class="btn small" type="button" data-vmanual="1">${icon("edit", 15)}Finner du den ikke? Registrer selv</button>`}
   </div>`;
-  const qi = $("#regQ"); qi.oninput = () => { a.q = qi.value; renderRegHits(); }; setTimeout(() => qi.focus(), 60);
+  const qi = $("#regQ"); qi.oninput = () => { a.q = qi.value; renderRegHits(); }; if (!scanBox) setTimeout(() => qi.focus(), 60);
+  const ef = $("#eanForm"); if (ef) ef.onsubmit = (e) => { e.preventDefault(); const v = $("#eanIn").value.replace(/\D/g, ""); if (v.length >= 8) vmpFind(v); else toast("Skriv alle tallene under strekkoden"); };
   loadReg().then(() => { renderRegTypes(); renderRegHits(); }).catch(() => { $("#regHits").innerHTML = `<p class="muted">Klarte ikke å laste vinregisteret. Du kan registrere vinen selv.</p>`; });
 }
 function renderRegTypes() {
@@ -3870,11 +4008,12 @@ function renderRegHits() {
 async function regAdd(code, wish) {
   const r = REGV && REGV.rows.find((x) => x[0] === code); if (!r) return;
   const base = regToWine(r), now = new Date().toISOString(), today = now.slice(0, 10);
-  if (wish) { await celSave("wish", { ...base, id: "onske_" + code, createdAt: now }); toast("Lagt i ønskelista"); }
+  if (wish) { await celSave("wish", { ...base, id: "onske_" + code, createdAt: now }); toast("Lagt i ønskelista"); if (VMP_ON) vmpEnrich("wish", "onske_" + code, true); }
   else {
     const id = "vin_" + code, ex = CEL.wines[id];
     const w = ex ? { ...ex, qty: (ex.qty || 0) + 1, buys: (ex.buys || []).concat([{ d: today, n: 1, p: base.price }]) } : { ...base, id, qty: 1, rating: 0, note: "", buys: [{ d: today, n: 1, p: base.price }], drunk: [], createdAt: now };
     await celSave("wines", w); toast(ex ? "Én flaske til i kjelleren" : "Lagt i kjelleren din");
+    if (VMP_ON && !w.detailsAt) vmpEnrich("wines", id, true);
   }
   renderRegHits(); if (view.page === "cellar") renderCellar();
 }
@@ -4876,6 +5015,11 @@ document.addEventListener("click", (ev) => {
   if (d.vdel) { if (t.dataset.armed) { celDel("wines", myv.id); closeDrawer(); toast("Vinen er fjernet"); if (view.page === "cellar") renderCellar(); } else { t.dataset.armed = "1"; t.textContent = "Trykk igjen for å fjerne"; } return; }
   if (d.rtype !== undefined && t.closest("#regTypes")) { cv.add.type = d.rtype; renderRegTypes(); renderRegHits(); return; }
   if (d.regadd) { regAdd(d.regadd, false); return; }
+  if (d.scan) { if (!view.drawer || view.drawer !== "addvin") { cv.add = cv.add || { q: "", type: "", mode: "kjeller", manual: false, img: "" }; } cv.add.found = null; cv.add.scanErr = ""; scanOpen(); return; }
+  if (d.vfq) { cv.add.foundQty = Math.max(1, (cv.add.foundQty || 1) + +d.vfq); const o = document.querySelector(".vf-qty output b"); if (o) o.textContent = cv.add.foundQty; return; }
+  if (d.vfsave) { vmpSaveFound(); return; }
+  if (d.vfx) { cv.add.found = null; renderAddVin(); return; }
+  if (d.vmpget) { t.disabled = true; t.textContent = "Henter …"; vmpEnrich(d.vmpget.startsWith("onske_") ? "wish" : "wines", d.vmpget); return; }
   if (d.regwish) { regAdd(d.regwish, true); return; }
   if (d.vmanual) { cv.add.manual = true; openDrawer("addvin"); return; }
   if (d.vback) { cv.add.manual = false; openDrawer("addvin"); return; }
