@@ -1052,6 +1052,7 @@ body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data
 .hhlock { border-radius: 14px; border: 1px dashed var(--line); padding: 10px 12px; display: grid; gap: 3px; text-align: left; }
 .hhlock b { font-size: 13px; }
 .hhlock p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.hhme { background: none; border: 0; padding: 0; color: #e68aa0; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .hhcrown { font-size: 11px; color: var(--ember); border: 1px solid rgba(234, 165, 96, .4); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-weight: 500; white-space: nowrap; }
 /* lagerstatus + flytting */
 .stag { display: inline-block; margin: 5px 0 0 4px; font-size: 11px; line-height: 1.3; color: #a9dca4; background: rgba(159, 211, 154, .1); border: 1px solid rgba(159, 211, 154, .3); border-radius: 999px; padding: 2px 8px; white-space: nowrap; width: max-content; justify-self: start; align-self: start; }
@@ -3526,7 +3527,9 @@ function canHH(k) {
   const g = window.MKHH && window.MKHH.get(); if (!g || g.isAdmin) return true;
   return !(g.rights && g.rights[k] === false);
 }
-function hhAdminName() { const g = window.MKHH && window.MKHH.get(); const d = g && (g.devices || []).find((x) => x.id === g.admin); return d ? String(d.name || "").split(/\s+[–-]\s+/)[0] || "Hovedbrukeren" : "Hovedbrukeren"; }
+// enhetsnavn lagres som «Ellen – iPhone»
+function hhSplitName(s) { s = String(s || "").trim(); const m = /^(.*\S)\s+[–-]\s+(\S.*)$/.exec(s); return m ? { person: m[1], kind: m[2] } : { person: "", kind: s || "Enhet" }; }
+function hhAdminName() { const g = window.MKHH && window.MKHH.get(); const d = g && (g.devices || []).find((x) => x.id === g.admin); return (d && hhSplitName(d.name).person) || "Hovedbrukeren"; }
 const hhNoMsg = (k) => { const r = HH_RIGHTS.find((x) => x[0] === k); return `I denne husstanden er det bare ${hhAdminName()} som kan ${r ? r[3] : "gjøre dette"}.`; };
 const canPlaces = () => canHH("places");
 const PLACES_NO_F = () => hhNoMsg("places");
@@ -5242,7 +5245,7 @@ window.MKReloadLocal = () => {
 };
 const HHUI = { el: null, screen: "", code: "", peek: null, peekFor: "", msg: "", busy: false, stream: null, qrLib: null };
 const HHX = () => (WEBAPP && window.MKHH) || null;
-const hhNames = (ids) => { const g = HHX() && HHX().get(); if (!g) return ""; return [...new Set(ids.map((id) => (g.devices.find((d) => d.id === id) || {}).name).filter(Boolean))].join(", "); };
+const hhNames = (ids) => { const g = HHX() && HHX().get(); if (!g) return ""; return [...new Set(ids.map((id) => { const d = g.devices.find((v) => v.id === id); if (!d) return ""; const n = hhSplitName(d.name); return n.person || n.kind; }).filter(Boolean))].join(", "); };
 const hhAgo = (t) => { if (!t) return ""; const s = (Date.now() - t) / 1000; return s < 60 ? "nå" : s < 3600 ? Math.round(s / 60) + " min siden" : s < 86400 ? Math.round(s / 3600) + " t siden" : new Date(t).toLocaleDateString("nb-NO", { day: "numeric", month: "short" }); };
 const hhStatus = (g) => g.status === "offline" ? "Uten nett – synkroniseres når du er på nett igjen" : g.status === "error" ? "Får ikke kontakt akkurat nå – prøver igjen" : g.status === "syncing" ? "Synkroniserer …" : "Synkronisert" + (g.lastOk ? " · " + hhAgo(g.lastOk) : "");
 function hhPill() {
@@ -5295,8 +5298,8 @@ function hhRender() {
       <button class="btn small" type="button" data-hhclose="1">Avbryt</button></div>`;
   } else if (s === "create") {
     html = `<form class="rsh-card hh" data-hhform="create"><p class="kicker">Ny husstand</p><h3>Opprett husstanden</h3>
-      <label class="hhf"><span>Navn på husstanden</span><input class="input" id="hhName" maxlength="50" placeholder="F.eks. Familien Hansen" autocomplete="off" required></label>
-      <label class="hhf"><span>Ditt navn</span><input class="input" id="hhPerson" maxlength="30" placeholder="F.eks. Hans" value="${esc(person)}" autocomplete="given-name"></label>
+      <label class="hhf"><span>Navn på husstanden</span><input class="input" id="hhName" maxlength="50" placeholder="F.eks. Familien Hansen" autocomplete="off" required value="${esc(HHUI.hname || "")}"></label>
+      <label class="hhf"><span>Ditt navn</span><input class="input" id="hhPerson" maxlength="30" placeholder="F.eks. Knut Arild" value="${esc(person)}" autocomplete="given-name" required></label>
       <p class="hhlead">Det du allerede har i appen på denne ${esc(x.devKind() === "PC" || x.devKind() === "Mac" ? "maskinen" : "enheten")}, blir starten på husstanden. Ingenting slettes.</p>
       <button class="btn primary" type="submit" ${HHUI.busy ? "disabled" : ""}>${HHUI.busy ? "Oppretter …" : "Opprett husstanden"}</button>
       ${hhLine()}<button class="btn small" type="button" data-hhgo="start">${icon("left", 15)}Tilbake</button></form>`;
@@ -5307,7 +5310,7 @@ function hhRender() {
       ${"BarcodeDetector" in window ? `<div class="hhcam" id="hhCam">${HHUI.stream ? `<video id="hhVid" playsinline muted></video><i></i>` : `<button class="btn small" type="button" data-hhscan="1">Skann QR-kode med kameraet</button>`}</div>` : ""}
       <label class="hhf"><span>Kode</span><input class="input hhcode" id="hhCode" maxlength="16" placeholder="LAKS-4821" value="${esc(HHUI.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></label>
       <div id="hhPeek">${pk ? `<div class="hhnote"><b>${esc(pk.name)}</b> · ${pk.devices} ${pk.devices === 1 ? "enhet" : "enheter"}<br>Det du allerede har på denne enheten blir slått sammen med husstanden – ingenting slettes.</div>` : ""}</div>
-      <label class="hhf"><span>Ditt navn</span><input class="input" id="hhPerson" maxlength="30" placeholder="F.eks. Kari" value="${esc(person)}" autocomplete="given-name"></label>
+      <label class="hhf"><span>Ditt navn</span><input class="input" id="hhPerson" maxlength="30" placeholder="F.eks. Ellen" value="${esc(person)}" autocomplete="given-name" required></label>
       <button class="btn primary" type="submit" ${HHUI.busy || !pk ? "disabled" : ""}>${HHUI.busy ? "Kobler til …" : pk ? "Bli med i " + esc(pk.name) : "Bli med"}</button>
       ${hhLine()}<button class="btn small" type="button" data-hhgo="${g ? "home" : "start"}">${icon("left", 15)}Tilbake</button></form>`;
   } else if (s === "home" && g) {
@@ -5318,9 +5321,9 @@ function hhRender() {
       ${canHH("invite") ? `<div class="hhqr">${inv ? `<div class="q" id="hhQr" data-url="${esc(url)}"></div><div class="hhcodebig">${esc(inv.code)}</div><small>Åpne appen på den nye mobilen, trykk «Om» → «Kom i gang» → «Bli med», og skriv inn koden – eller skann QR-koden med kameraet. Gjelder til ${esc(until)}.</small>
         <div class="hhrow"><button class="btn small primary" type="button" data-hhsend="1">${ill("send")}Send koden</button><button class="btn small" type="button" data-hhnew="1">Ny kode</button></div>` : `<span class="typing">Lager invitasjonskode …</span>`}</div>` : `<div class="hhlock"><b>🔒 Invitasjoner</b><p>Det er ${esc(hhAdminName())} som inviterer nye enheter i denne husstanden.</p></div>`}
       ${hhRightsHtml(g)}
-      <div class="hhdev"><h4>Enheter i husstanden</h4>${g.devices.map((d) => `<div class="hhd"><span class="av">${esc((d.name || "?").trim().charAt(0).toUpperCase())}</span><span class="nm"><b>${esc(d.name)}${d.id === g.admin ? `<span class="hhcrown">Hovedbruker</span>` : ""}</b><small>${d.id === g.did ? "Denne enheten" : "Sist aktiv " + esc(hhAgo(d.seen))}</small></span>${d.id === g.did ? `<span class="ok">● ${esc(g.status === "ok" || g.status === "idle" ? "Synkronisert" : hhStatus(g))}</span>` : (canHH("invite") && (g.isAdmin || d.id !== g.admin) ? `<button class="xbtn" type="button" data-hhrm="${esc(d.id)}" aria-label="Fjern ${esc(d.name)}" title="Fjern fra husstanden">${icon("x", 15)}</button>` : "")}</div>`).join("")}</div>
+      <div class="hhdev"><h4>Enheter i husstanden</h4>${g.devices.map((d) => { const n = hhSplitName(d.name); return `<div class="hhd"><span class="av">${esc((n.person || n.kind || "?").trim().charAt(0).toUpperCase())}</span><span class="nm"><b>${esc(n.person || "Uten navn")}${d.id === g.admin ? `<span class="hhcrown">Hovedbruker</span>` : ""}</b><small>${esc(n.kind)} · ${d.id === g.did ? `denne enheten · <button type="button" class="hhme" data-hhme="1">Endre mitt navn</button>` : "sist aktiv " + esc(hhAgo(d.seen))}</small></span>${d.id === g.did ? `<span class="ok">● ${esc(g.status === "ok" || g.status === "idle" ? "Synkronisert" : hhStatus(g))}</span>` : (canHH("invite") && (g.isAdmin || d.id !== g.admin) ? `<button class="xbtn" type="button" data-hhrm="${esc(d.id)}" aria-label="Fjern ${esc(d.name)}" title="Fjern fra husstanden">${icon("x", 15)}</button>` : "")}</div>`; }).join("")}</div>
       ${hhLine(hhStatus(g))}
-      <div class="hhrow"><button class="btn small" type="button" data-hhsync="1">Synkroniser nå</button><button class="btn small" type="button" data-hhrename="1">Endre navn</button><button class="btn small" type="button" data-hhgo="guide">Slik fungerer det</button></div>
+      <div class="hhrow"><button class="btn small" type="button" data-hhsync="1">Synkroniser nå</button><button class="btn small" type="button" data-hhrename="1">Endre husstandens navn</button><button class="btn small" type="button" data-hhgo="guide">Slik fungerer det</button></div>
       <button class="btn small danger" type="button" data-hhleave="1">Forlat husstanden</button>
       <button class="btn small primary" type="button" data-hhclose="1">Ferdig</button></div>`;
   } else {
@@ -5385,7 +5388,9 @@ function hhJoinBtn() { const b = HHUI.el && HHUI.el.querySelector('[data-hhform=
 async function hhSubmit(kind) {
   const x = HHX(); if (!x || HHUI.busy) return;
   const person = ($("#hhPerson") && $("#hhPerson").value.trim()) || "";
-  try { if (person) localStorage.setItem("mk-navn", person); } catch (e) {}
+  if ($("#hhName")) HHUI.hname = $("#hhName").value;
+  if (!person) { HHUI.msg = "Skriv navnet ditt – da ser de andre i husstanden hvem som har gjort hva"; hhRender(); setTimeout(() => $("#hhPerson")?.focus(), 50); return; }
+  try { localStorage.setItem("mk-navn", person); } catch (e) {}
   HHUI.busy = true; HHUI.msg = "";
   try {
     if (kind === "create") { const name = $("#hhName").value.trim(); if (!name) { HHUI.busy = false; HHUI.msg = "Skriv et navn på husstanden"; hhRender(); return; } hhRender(); await x.create(name, person); HHUI.busy = false; hhOpen("home"); toast(`Husstanden «${name}» er opprettet – nå kan du invitere de andre`); }
@@ -5420,6 +5425,7 @@ async function hhClick(e) {
     return;
   }
   if (d.hhrm) { const g = x.get(), dv = g && g.devices.find((z) => z.id === d.hhrm); if (!dv || !confirm(`Fjerne «${dv.name}» fra husstanden? Den mister tilgangen med en gang.`)) return; try { await x.remove(d.hhrm); toast(`«${dv.name}» er fjernet`); } catch (err) { toast(err.message); } hhRender(); return; }
+  if (d.hhme) { const g = x.get(); if (!g) return; const me = g.devices.find((v) => v.id === g.did), cur = hhSplitName(me && me.name).person || g.person || ""; const n = prompt("Ditt navn – slik de andre i husstanden ser det", cur); if (n == null) return; if (!n.trim()) { toast("Navnet kan ikke være tomt"); return; } try { await x.setMyName(n.trim()); try { localStorage.setItem("mk-navn", n.trim()); } catch (e) {} toast("Navnet er endret"); } catch (err) { toast(err.message || "Fikk ikke endret navnet"); } hhRender(); return; }
   if (d.hhright) { const g = x.get(); if (!g || !g.isAdmin) return; const r = { ...(g.rights || {}) }; if (r[d.hhright] === false) delete r[d.hhright]; else r[d.hhright] = false; t.setAttribute("aria-pressed", r[d.hhright] !== false); try { await x.setRights(r); hhRightsClass(); } catch (err) { toast(err.message || "Fikk ikke lagret"); hhRender(); } return; }
   if (d.hhrename) { const g = x.get(); const n = prompt("Nytt navn på husstanden", g ? g.name : ""); if (!n || !n.trim()) return; try { await x.rename(n.trim()); } catch (err) { toast(err.message); } hhRender(); return; }
   if (d.hhleave) { if (!confirm("Forlate husstanden? Du beholder en kopi av alt på denne enheten, men endringer deles ikke lenger.")) return; await x.leave(); toast("Du har forlatt husstanden"); hhOpen("start"); return; }

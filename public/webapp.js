@@ -278,6 +278,7 @@
     async remove(did) { await api("remove", { target: did }); if (did === st.did) { gone(""); return; } await cycle("remove"); },
     async leave() { try { await api("remove", { target: st.did }); } catch (e) {} st = null; persist(); info.status = "off"; emit({ type: "status" }); },
     async rename(name) { await api("rename", { name }); await cycle("rename"); },
+    async setMyName(person) { await api("devname", { device: { name: devLabel(person) } }); st.person = person; persist(); await cycle("devname"); },
     async setRights(rights) { const r = await api("rights", { rights }); st.rights = r.rights || {}; persist(); emit({ type: "rights" }); return st.rights; },
     sync: () => cycle("manual"),
     _merge3: merge3,

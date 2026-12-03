@@ -177,6 +177,11 @@ export default async (req, context) => {
       await update(b.hid, (h) => { delete h.devices[t]; });
       return json(200, { ok: true });
     }
+    if (a === "devname") {
+      const name = devName(b.device);
+      await update(b.hid, (h) => { if (h.devices[b.did]) h.devices[b.did].name = name; });
+      return json(200, { ok: true, name });
+    }
     if (a === "rename") {
       const name = str(b.name, 50).trim(); if (!name) return json(400, { message: "Navnet mangler" });
       await update(b.hid, (h) => { h.name = name; });
