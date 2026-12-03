@@ -1,5 +1,8 @@
 // Oppslag hos Vinmonopolet: GET /api/vmp?ean=<strekkode> eller /api/vmp?code=<varenummer>
 // Svarer med produktdetaljer (årgang, druer, lukt, smak, farge …). Svar mellomlagres i Netlify Blobs.
+//   GET /api/vmp?stores=1                    -> alle butikkene { stores: [{id, name, addr, lat, lon}] }
+//   GET /api/vmp?stock=<kode,kode…>&store=<butikk-id>  -> { store, at, stock: { <kode>: antall } }
+//   GET /api/vmp?img=<kode>                  -> produktbildet (samme opprinnelse, så appen kan klippe det fritt)
 import { getStore } from "@netlify/blobs";
 
 const BASE = "https://www.vinmonopolet.no/vmpws";
@@ -49,6 +52,27 @@ async function details(code) {
   return f;
 }
 
+async function allStores() {
+  const c = await store().get("stores", { type: "json" }).catch(() => null);
+  if (c && Date.now() - c.at < DAY) return c.d;
+  const r = await get(`${BASE}/v2/vmp/stores?pageSize=1000&fields=BASIC`);
+  const d = ((r && r.stores) || []).filter((x) => x.geoPoint && x.name).map((x) => ({ id: String(x.name), name: x.displayName || x.name, addr: (x.address && x.address.formattedAddress) || "", lat: x.geoPoint.latitude, lon: x.geoPoint.longitude }));
+  if (d.length) await store().setJSON("stores", { at: Date.now(), d }).catch(() => {});
+  return d;
+}
+const STOCK_TTL = 3 * 3600e3;
+async function stockAt(code, st) {
+  const key = `s/${st.id}/${code}`;
+  const c = await store().get(key, { type: "json" }).catch(() => null);
+  if (c && Date.now() - c.at < STOCK_TTL) return c;
+  const r = await get(`${BASE}/v2/vmp/products/${code}/stock?pageSize=10&currentPage=0&fields=BASIC&latitude=${st.lat}&longitude=${st.lon}`);
+  const hit = ((r && r.stores) || []).find((x) => x.pointOfService && String(x.pointOfService.id || x.pointOfService.name) === st.id);
+  const v = { at: Date.now(), n: hit && hit.stockInfo ? +hit.stockInfo.stockLevel || 0 : 0 };
+  await store().setJSON(key, v).catch(() => {});
+  return v;
+}
+async function pool(items, n, fn) { const out = []; let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]).catch(() => null); } })); return out; }
+
 export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
   if (req.method !== "GET") return json(405, { message: "Ikke tillatt" });
@@ -57,6 +81,28 @@ export default async (req, context) => {
   if (list.length >= LIMIT_PER_HOUR) return json(429, { message: "Mange oppslag den siste timen. Prøv igjen litt senere." });
   list.push(now); hits.set(ip, list);
   const u = new URL(req.url);
+  try {
+    if (u.searchParams.get("stores")) return json(200, { stores: await allStores() }, "public, max-age=86400");
+    if (u.searchParams.get("img")) {
+      const c = (u.searchParams.get("img") || "").replace(/\D/g, ""); if (!c) return json(400, { message: "Mangler varenummer" });
+      const d = await details(c); if (!d || !d.imgUrl) return json(404, { message: "Fant ikke bildet" });
+      const r = await fetch(d.imgUrl.replace(/\/\d+x\d+-\d+\//, "/515x515-0/"), { headers: { "User-Agent": UA["User-Agent"] } });
+      if (!r.ok) return json(404, { message: "Fant ikke bildet" });
+      return new Response(await r.arrayBuffer(), { status: 200, headers: { "content-type": r.headers.get("content-type") || "image/jpeg", "cache-control": "public, max-age=604800", "access-control-allow-origin": "*" } });
+    }
+    if (u.searchParams.get("stock")) {
+      const sid = (u.searchParams.get("store") || "").replace(/\D/g, "");
+      const codes = [...new Set((u.searchParams.get("stock") || "").split(",").map((x) => x.replace(/\D/g, "")).filter((x) => /^\d{3,10}$/.test(x)))].slice(0, 60);
+      const st = (await allStores()).find((x) => x.id === sid);
+      if (!st) return json(404, { message: "Fant ikke butikken" });
+      const res = await pool(codes, 6, (c) => stockAt(c, st));
+      const stock = {}; let at = 0;
+      codes.forEach((c, i) => { if (res[i]) { stock[c] = res[i].n; at = Math.max(at, res[i].at); } });
+      return json(200, { store: st, at: at ? new Date(at).toISOString() : null, stock }, "public, max-age=600");
+    }
+  } catch (e) {
+    return json(502, { message: "Fikk ikke kontakt med Vinmonopolet akkurat nå. Prøv igjen om litt.", status: e.status || 0 });
+  }
   let code = (u.searchParams.get("code") || "").replace(/\D/g, "");
   const ean = (u.searchParams.get("ean") || "").replace(/\D/g, "");
   try {

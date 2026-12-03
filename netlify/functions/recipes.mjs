@@ -104,6 +104,9 @@ export default async (req, context) => {
     if (!weekly.rid) return json(400, { message: "Mangler oppskrift" });
     await store("recipes").setJSON("weekly", weekly); return json(200, { ok: true, weekly });
   }
+  // Mortens kjeller flyttet fra vinkjeller-appen: lastes opp én gang og hentes av eier-enheten (privat, bare med eierkoden)
+  if (b.action === "cellar_put") { if (!b.data || !Array.isArray(b.data.wines)) return json(400, { message: "Mangler viner" }); await store("private").setJSON("kjeller", { at: now, ...b.data }); return json(200, { ok: true, wines: b.data.wines.length }); }
+  if (b.action === "cellar_get") { const d = await store("private").get("kjeller", { type: "json" }); if (!d) return json(404, { message: "Fant ingen kjeller å hente." }); return json(200, d); }
   if (b.action === "delete") { const all = await readAll(); delete all.docs[str(b.id, 80)]; await writeAll(all); return json(200, { ok: true }); }
   return json(400, { message: "Ukjent handling" });
 };
