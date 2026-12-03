@@ -3633,11 +3633,22 @@ function eierImportCard() {
   if (!WEBOWNER || imported()) return "";
   return `<div class="impcard"><span class="ic">${ill("bottle", 30)}</span><div><b>Hent kjelleren din fra vinkjeller-appen</b><small>Alle vinene med kjøp, uttak, karakterer, kommentarer, plasseringer, flaskebilder og ønskelista. Bare enheter med eierkoden ser denne knappen.</small></div><button class="btn primary small" type="button" data-eierimp="1">Hent kjelleren min</button></div>`;
 }
+// Kjelleren ligger kryptert med eierkoden (AES-GCM) – bare en enhet med koden kan åpne den.
+async function eierCellarFile() {
+  let tok = EIERTOK();
+  if (!tok) { const c = prompt("Skriv inn eierkoden din én gang til"); if (!c || !(await eierUnlock(c))) throw Object.assign(new Error("kode"), { text: "Feil eller manglende eierkode" }); tok = EIERTOK(); }
+  const r = await fetch("/eier/kjeller.json", { cache: "no-store" }); if (!r.ok) throw Object.assign(new Error("fil"), { text: "Fant ikke kjelleren på serveren" });
+  const e = await r.json(), b = (x) => Uint8Array.from(atob(x), (ch) => ch.charCodeAt(0));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(tok), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b(e.salt), iterations: e.it }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  try { return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b(e.iv) }, key, b(e.data)))); }
+  catch (x) { throw Object.assign(new Error("dekrypt"), { text: "Eierkoden passer ikke til kjelleren" }); }
+}
 async function eierImport(btn) {
   if (!WEBOWNER) return;
   if (btn) { btn.disabled = true; btn.textContent = "Henter …"; }
   let j;
-  try { j = await webApi("cellar_get"); } catch (e) { toast(e.text || "Fikk ikke hentet kjelleren. Prøv igjen."); renderCellar(); return; }
+  try { j = await eierCellarFile(); } catch (e) { toast(e.text || "Fikk ikke hentet kjelleren. Prøv igjen."); renderCellar(); return; }
   let add = 0, merged = 0;
   const bkey = (b) => [b.d, b.n, b.p].join("|");
   (j.wines || []).forEach((w) => {
