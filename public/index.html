@@ -2343,6 +2343,7 @@ function stepHtml(t, rid, label) {
   });
 }
 function openRecipe(id, push = true) {
+  setTimeout(() => { try { assistIcon(); } catch (e) {} }, 0);
   STATS.hit("r", id);
   const r = BY[id]; if (!r) return;
   if (view.id !== id) { view.checked = {}; view.doneSteps = {}; }
@@ -3775,7 +3776,7 @@ function recipesForPairing(pairing, n = 6) {
 }
 // ---------- side ----------
 function setPage(p) {
-  view.page = p; document.body.classList.toggle("page-cellar", p === "cellar");
+  view.page = p; setTimeout(() => { try { assistIcon(); } catch (e) {} }, 0); document.body.classList.toggle("page-cellar", p === "cellar");
   document.querySelectorAll("[data-page]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.page === p));
   if (p === "cellar") { renderCellar(); if (!isOwnerCellar()) loadReg().then(() => renderCellar()).catch(() => {}); if (VMP_ON && !POP) popLoad().then((d) => { if (d && view.page === "cellar") renderCelBody(); }); }
 }
@@ -5043,6 +5044,7 @@ function closeDrawer(silent) {
   view.drawer = null; document.body.classList.remove("chef-on"); if (!silent) lock(!!$("#sheet") || !!$("#cook"));
 }
 function closeRecipe() {
+  setTimeout(() => { try { assistIcon(); } catch (e) {} }, 0);
   layer.querySelectorAll(".sheet, .overlay[data-close]").forEach((e) => e.remove());
   view.kind = null; view.id = null; stopSpeak(); lock(!!$("#drawer"));
   if (location.hash) { let d = false; try { d = !!localStorage.getItem("kokebok-velkommen"); } catch (e) {} history.replaceState(null, "", location.pathname + location.search + (d ? "#" + APPHASH : "")); }
@@ -5943,11 +5945,18 @@ document.addEventListener("change", (ev) => {
   if (ev.target.id === "vlabel" && ev.target.files[0]) { vinLabelAI(ev.target.files[0]); return; }
   if (ev.target.id === "vimg" && ev.target.files[0]) { vinPhoto(ev.target.files[0], false).then((u) => { cv.add.img = u; const box = $("#vimgbox"); box.querySelector("img")?.remove(); box.insertAdjacentHTML("afterbegin", `<img src="${u}" alt="">`); box.querySelector(".ov").textContent = "Bytt bilde"; }).catch(() => toast("Kunne ikke lese bildet")); return; }
   if (ev.target.id === "ed_file" && ev.target.files[0]) uploadImg(ev.target.files[0]); if (ev.target.id === "ed_aifile" && ev.target.files[0]) { $("#ed_aistat").textContent = "Bilde valgt: " + ev.target.files[0].name + ". Trykk «Fyll ut»."; } });
-{ const f = $("#chefFab"); f.querySelector("svg.hat")?.remove(); f.insertAdjacentHTML("afterbegin", `<span class="fabclip">${faceSVG(62)}</span>`); }
+{ const f = $("#chefFab"); f.querySelector("svg.hat")?.remove(); f.insertAdjacentHTML("afterbegin", `<span class="fabclip">${faceSVG(62)}</span>`); assistIcon(); }
 $("#scrollcue").onclick = () => { const t = document.querySelector(".under"); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 10, behavior: "smooth" }); };
+// Assistenten følger hvor du er: Oppskrifter = kokken, Vinkjeller = sommelieren (samme Morten, med vinglass)
+function assistIcon() {
+  const somm = view.page === "cellar" && !view.id, src = somm ? "img/sommelier.webp" : "img/kokk.webp", lab = somm ? "Spør sommelieren" : "Spør Morten";
+  document.querySelectorAll(".bn-chef .bn-clip img, #chefFab .fabclip img").forEach((im) => { if (!im.src.endsWith(src)) im.src = src; });
+  const bn = $(".bn-chef"); if (bn) { bn.setAttribute("aria-label", lab); const l = bn.querySelector(".bn-l"); if (l) l.textContent = somm ? "Sommelier" : "Morten"; }
+  const fab = $("#chefFab"); if (fab) fab.setAttribute("aria-label", lab);
+}
 $("#chefFab").onclick = () => {
   if (view.page === "cellar" && !view.id && CAP.sample) { openSomm(); return; }
-  if (view.id && chef.mode === "somm") chefMode("kokk");
+  if (chef.mode === "somm") chefMode("kokk");
   if (chef.mode !== "somm") { if (chef.ctx && !view.id) { chef.ctx = null; chef.msgs = []; } if (view.id && chef.ctx !== view.id) { chef.ctx = view.id; chef.msgs = []; } }
   openDrawer("chef");
 };
