@@ -54,14 +54,18 @@ async function details(code) {
   return f;
 }
 
-async function allStores() {
-  const c = await store().get("stores", { type: "json" }).catch(() => null);
-  if (c && Date.now() - c.at < DAY) return c.d;
-  const r = await get(`${BASE}/v2/vmp/stores?pageSize=1000&fields=BASIC`);
-  const d = ((r && r.stores) || []).filter((x) => x.geoPoint && x.name).map((x) => ({ id: String(x.name), name: x.displayName || x.name, addr: (x.address && x.address.formattedAddress) || "", lat: x.geoPoint.latitude, lon: x.geoPoint.longitude }));
-  if (d.length) await store().setJSON("stores", { at: Date.now(), d }).catch(() => {});
+// Alle butikkene med åpningstider (hentes én gang i døgnet). Lista til appen sendes uten åpningstidene.
+async function allStoresFull() {
+  const c = await store().get("stores2", { type: "json" }).catch(() => null);
+  if (c && Date.now() - c.at < DAY / 2 && new Date(c.at).toDateString() === new Date().toDateString()) return c.d;
+  const r = await get(`${BASE}/v2/vmp/stores?pageSize=1000&fields=FULL`);
+  const d = ((r && r.stores) || []).filter((x) => x.geoPoint && x.name).map((x) => ({ id: String(x.name), name: x.displayName || x.name, addr: (x.address && x.address.formattedAddress) || "", lat: x.geoPoint.latitude, lon: x.geoPoint.longitude,
+    oh: ((x.openingHours && x.openingHours.currentOpeningList) || []).map((o) => ({ d: o.day && o.day.isoDateFormat, x: !!o.closed, o: o.hours && o.hours.openingHour, c: o.hours && o.hours.closingHour })).filter((o) => o.d) }));
+  if (d.length) await store().setJSON("stores2", { at: Date.now(), d }).catch(() => {});
+  else if (c) return c.d;
   return d;
 }
+async function allStores() { return (await allStoresFull()).map(({ oh, ...x }) => x); }
 const STOCK_TTL = 3 * 3600e3;
 async function stockAt(code, st) {
   const key = `s/${st.id}/${code}`;
@@ -147,6 +151,7 @@ export default async (req, context) => {
   const u = new URL(req.url);
   try {
     if (u.searchParams.get("stores")) return json(200, { stores: await allStores() }, "public, max-age=86400");
+    if (u.searchParams.get("hours")) { const id = (u.searchParams.get("hours") || "").replace(/\D/g, ""); const st = (await allStoresFull()).find((x) => x.id === id); return st ? json(200, { id: st.id, name: st.name, oh: st.oh || [] }, "public, max-age=1800") : json(404, { message: "Fant ikke butikken" }); }
     if (u.searchParams.get("pop")) { const d = await bestsellers(); return d ? json(200, d, "public, max-age=21600") : json(404, { message: "Fant ikke bestselgerlista" }); }
     if (u.searchParams.get("img")) {
       const c = (u.searchParams.get("img") || "").replace(/\D/g, ""); if (!c) return json(400, { message: "Mangler varenummer" });

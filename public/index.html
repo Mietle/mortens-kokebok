@@ -1102,6 +1102,33 @@ body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data
 .celsync { display: flex; align-items: center; gap: 7px; margin-top: 8px; background: none; border: 0; padding: 0; color: var(--faint); font: 400 12.5px var(--sans); cursor: pointer; text-align: left; }
 .celsync i { width: 7px; height: 7px; border-radius: 50%; background: var(--herb); box-shadow: 0 0 10px var(--herb); flex: none; }
 .celsync.warn i { background: #f0b37a; box-shadow: 0 0 10px #f0b37a; }
+.av { display: grid; gap: 10px; }
+.av .k { font: 600 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ember); margin-top: 4px; }
+.avch { flex-wrap: wrap; }
+.avch .chip[aria-pressed="true"] { border-color: rgba(230, 138, 160, .6); background: rgba(194, 70, 95, .22); color: var(--ink); }
+.avstore { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; border: 1px solid rgba(159, 211, 154, .35); background: rgba(159, 211, 154, .08); border-radius: 14px; padding: 10px 13px; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; }
+.avstore small { display: block; color: #a9dca4; font-size: 12px; font-weight: 400; margin-top: 1px; }
+.avstore small.cl { color: #f0b37a; }
+.avstore i { font-style: normal; color: var(--faint); font-size: 12.5px; white-space: nowrap; }
+.avstore.none { border-color: var(--line); background: rgba(255, 240, 225, .04); }
+.avstore.none small { color: var(--faint); }
+.avgo { width: 100%; justify-content: center; padding: 13px; font-size: 15px; margin-top: 6px; }
+.avh { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; }
+.avh em { color: #e68aa0; }
+.avhome { border: 1px dashed rgba(159, 211, 154, .5); border-radius: 14px; padding: 9px 12px; font: 400 13px var(--sans); color: var(--muted); background: none; text-align: left; cursor: pointer; }
+.avhome b { color: var(--ink); }
+.avc { display: flex; gap: 12px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgba(255, 236, 218, .07), rgba(255, 236, 218, .02)); padding: 12px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.avc .avb { width: 46px; flex: none; display: grid; place-items: center; }
+.avc .avt { display: grid; gap: 2px; min-width: 0; }
+.avc .band { font: 600 10.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #e68aa0; }
+.avc b { font: 500 17px/1.2 var(--display); }
+.avc small { color: var(--faint); font-size: 12px; }
+.avc .avtags { display: flex; flex-wrap: wrap; gap: 5px; }
+.avc .avtags .stag, .avc .avtags .ptag { margin: 3px 0 0; font-style: normal; }
+.avc .why { margin: 4px 0 2px; font-size: 13px; font-style: italic; color: #eadfd3; }
+.avacts { gap: 6px; margin-top: 4px; }
+.avbot { gap: 8px; margin-top: 6px; }
+.avbot .btn { display: inline-flex; align-items: center; gap: 7px; }
 /* lagerstatus + flytting */
 .stag { display: inline-block; margin: 5px 0 0 4px; font-size: 11px; line-height: 1.3; color: #a9dca4; background: rgba(159, 211, 154, .1); border: 1px solid rgba(159, 211, 154, .3); border-radius: 999px; padding: 2px 8px; white-space: nowrap; width: max-content; justify-self: start; align-self: start; }
 .stag.z { color: var(--muted); background: rgba(255, 240, 225, .04); border-color: var(--line); }
@@ -2034,7 +2061,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const NEWS_ID = WEBAPP ? "2026-12-03c" : "2026-11-25";
+const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
 const APPURL = WEBAPP ? location.origin + "/" : "https://claude.ai/artifact/87euqhuMEw6PK3QF8TCziv";
@@ -2133,8 +2160,8 @@ function renderStats() {
 /* ---------- nyheter: vises én gang for dem som brukte appen fra før ---------- */
 // «Nytt i appen» viser bare det som er nytt i siste oppdatering (NEWS_ID). Bytt ut listen ved neste oppdatering.
 const NEWS = WEBAPP ? [
-  ["wineglass", "Morten er også sommelier", "Trykk på meg i vinkjelleren, eller «Spør sommelieren om denne vinen» på vinkortet. Jeg kjenner kjelleren din, ønskelista, Vinmonopolet og kokeboka – og vi kan smake sammen, steg for steg. Velg nivået ditt, så tilpasser jeg språket."],
-  ["star", "Bestselgere", "Vinkortet viser plassen på Vinmonopolets bestselgerliste, og «Topp 10/50/100» står på de mest solgte vinene."],
+  ["wineglass", "Anbefal en vin – løp & kjøp", "Trykk «Anbefal en vin» i vinkjelleren. Velg anledning, mat, pris, type og utvalg, så får du tre viner som står på hylla i ditt vinmonopol nå – med åpningstid og hvorfor de passer."],
+  ["search", "Filtrer på utvalg", "Søk hos Vinmonopolet kan nå filtreres på Basis, Tillegg, Bestilling, Spesial og Test. Utvalget vises også på vinkortet."],
 ] : [
   ["chefhat", "Jeg er alltid nederst på skjermen", "Trykk på meg når som helst – også midt i en oppskrift."],
   ["fridge", "Hva har du i kjøleskapet?", "Trykk «Hva har jeg?» over oppskriftene, så finner jeg retter du kan lage."],
@@ -3052,13 +3079,13 @@ const TOOLS0 = [
     execute: () => myWines().slice(0, 60).map((x) => ({ navn: x.name, type: x.type, land: x.country, distrikt: x.district, passer_til: x.pairing, karakter: x.rating, notat: x.note, antall: x.qty, pris: x.price })) },
   { name: "vinkjeller", description: "Søk i vinene Morten har i kjelleren: navn, årgang, type, distrikt, druer, stil, «passer til»-kategorier fra Vinmonopolet, hans karakter (1–5), kommentar og antall flasker. Søk på f.eks. 'lam', 'Burgund', 'hvitvin' eller la sok være tom for alle.", inputSchema: { type: "object", properties: { sok: { type: "string" } } },
     execute: ({ sok }) => { const w = String(sok || "").toLowerCase().split(/[\s,]+/).filter(Boolean); return WINES.filter((x) => x.qty > 0 && (!w.length || w.some((t) => JSON.stringify(x).toLowerCase().includes(t)))).slice(0, 30).map((x) => ({ navn: x.name, årgang: x.vintage, type: x.type, distrikt: [x.country, x.district, x.sub].filter(Boolean).join(", "), druer: x.grapes, stil: x.style, passer_til: x.pairing, karakter: x.rating, kommentar: x.comment, antall: x.qty, pris: x.price, lukt: x.smell, smak: x.taste, produsent: x.producer })); } },
-  { name: "sok_vinmonopolet", description: "Søk i hele Vinmonopolets vinsortiment (ca. 27 700 produkter) – også viner som verken Morten eller brukeren har. Søk på navn, land, område, drue, stil eller hva vinen passer til (f.eks. 'lam', 'Barolo', 'fisk', 'Champagne'). Filtrer på type og pris. Returnerer opptil 12 treff med pris, stil, «passer til», utvalg og lenke til Vinmonopolet. Basisutvalget finnes i de fleste butikker.", inputSchema: { type: "object", properties: { sok: { type: "string", description: "Søkeord, flere ord må alle passe" }, type: { type: "string", enum: ["Rødvin", "Hvitvin", "Rosévin", "Musserende", "Perlende", "Sterkvin"] }, min_pris: { type: "number" }, maks_pris: { type: "number" } } },
-    execute: async ({ sok, type, min_pris, maks_pris }) => {
+  { name: "sok_vinmonopolet", description: "Søk i hele Vinmonopolets vinsortiment (ca. 27 700 produkter) – også viner som verken Morten eller brukeren har. Søk på navn, land, område, drue, stil eller hva vinen passer til (f.eks. 'lam', 'Barolo', 'fisk', 'Champagne'). Filtrer på type og pris. Returnerer opptil 12 treff med pris, stil, «passer til», utvalg og lenke til Vinmonopolet. Basisutvalget finnes i de fleste butikker.", inputSchema: { type: "object", properties: { sok: { type: "string", description: "Søkeord, flere ord må alle passe" }, type: { type: "string", enum: ["Rødvin", "Hvitvin", "Rosévin", "Musserende", "Perlende", "Sterkvin"] }, min_pris: { type: "number" }, maks_pris: { type: "number" }, utvalg: { type: "string", enum: ["Basis", "Tillegg", "Bestilling", "Spesial", "Test"], description: "Basis finnes i de fleste butikker, Bestilling må bestilles" } } },
+    execute: async ({ sok, type, min_pris, maks_pris, utvalg }) => {
       await loadReg(); const T = REGV.tabs, words = qTerms(sok), basis = T.sel.indexOf("Basisutvalget");
       const hits = [];
       for (const x of REGV.rows) {
         if (!x[9] || !x[2]) continue; if (type && T.cat[x[4]] !== type) continue;
-        if (min_pris && x[2] < min_pris) continue; if (maks_pris && x[2] > maks_pris) continue;
+        if (min_pris && x[2] < min_pris) continue; if (maks_pris && x[2] > maks_pris) continue; if (utvalg && !selMatch(x, utvalg)) continue;
         if (words.length && !qMatch(x.hay, words)) continue;
         hits.push(x);
       }
@@ -3298,6 +3325,138 @@ function chefMode(m) {
   chef.mode = m; const s = chef.saved[m] || { msgs: [], ctx: null, focus: null };
   chef.msgs = s.msgs; chef.ctx = s.ctx; chef.focus = s.focus;
   if (m === "somm") { loadReg().catch(() => {}); popLoad(); }
+}
+
+/* ============================== Anbefal en vin ============================== */
+// Fem raske valg → tre viner som står på hylla i brukerens vinmonopol nå. Regnes ut i appen (ingen AI), med samme logikk som vinforslagene til rettene.
+const AV_OCC = [["hverdag", "Hverdagskos"], ["fredag", "Fredagskos"], ["gjester", "Gjester til middag"], ["fest", "Fest"], ["gave", "Gave"]];
+const avFood = () => [["", "Uten mat"]].concat(PCATS.map((p) => [p, p]));
+const AV_PRICE = [["0-200", "Under 200", 0, 200], ["200-350", "200–350", 200, 350], ["350-600", "350–600", 350, 600], ["600-", "Over 600", 600, 1e6], ["alle", "Samme for meg", 0, 1e6]];
+const AV_TYPE = [["rod", "Rødt", ["Rødvin"]], ["hvit", "Hvitt", ["Hvitvin"]], ["rose", "Rosé", ["Rosévin"]], ["bobler", "Bobler", ["Musserende", "Perlende"]], ["alle", "Overrask meg", null]];
+const AV_SEL = [["alle", "Alle"], ["Basis", "Basis"], ["Tillegg", "Tillegg"], ["Spesial", "Spesial"], ["Bestilling", "Bestilling"]];
+const AV_PROF = { "Storfe": { heavy: 1, grill: 1 }, "Storvilt": { heavy: 1, grill: 1 }, "Lam og sau": { heavy: 1, grill: 1 }, "Lyst kjøtt": { light: 1 }, "Fisk": { fish: 1, light: 1 }, "Skalldyr": { fish: 1, light: 1 }, "Grønnsaker": { light: 1 } };
+const AV = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem("mk-anbefal") || "{}"); } catch (e) {} return { occ: s.occ || "fredag", food: s.food != null ? s.food : "", price: s.price || "200-350", type: s.type || "alle", sel: s.sel || "alle", step: "pick", res: null, busy: false, seen: new Set(), msg: "" }; })();
+const avSave = () => { try { localStorage.setItem("mk-anbefal", JSON.stringify({ occ: AV.occ, food: AV.food, price: AV.price, type: AV.type, sel: AV.sel })); } catch (e) {} };
+// ---------- åpningstider ----------
+const HOURS = {};
+async function storeHours(id) {
+  const k = id + "|" + new Date().toDateString(); if (HOURS[k] !== undefined) return HOURS[k];
+  try { const r = await fetch("/api/vmp?hours=" + encodeURIComponent(id)); HOURS[k] = r.ok ? (await r.json()).oh || [] : null; } catch (e) { HOURS[k] = null; }
+  return HOURS[k];
+}
+function hoursTxt(oh) {
+  if (!oh || !oh.length) return "";
+  const today = new Date().toISOString().slice(0, 10), now = new Date().toTimeString().slice(0, 5), i = oh.findIndex((o) => o.d === today), t = oh[i];
+  const nxt = () => { const n = oh.slice(i + 1).find((o) => !o.x && o.o); if (!n) return ""; const dd = new Date(n.d + "T12:00"), tm = new Date(Date.now() + 864e5).toISOString().slice(0, 10) === n.d ? "i morgen" : dd.toLocaleDateString("nb-NO", { weekday: "long" }); return ` · åpner ${tm} kl. ${n.o}`; };
+  if (!t || t.x || !t.o) return { open: false, txt: "Stengt i dag" + nxt() };
+  if (now < t.o) return { open: false, txt: `Åpner kl. ${t.o} i dag` };
+  if (now < t.c) return { open: true, txt: `Åpent til ${t.c} i dag` };
+  return { open: false, txt: "Stengt nå" + nxt() };
+}
+// ---------- regn ut forslagene ----------
+async function avCompute(more) {
+  await loadReg(); await popLoad();
+  const T = REGV.tabs, food = AV.food, pr = AV_PRICE.find((x) => x[0] === AV.price) || AV_PRICE[4], ty = AV_TYPE.find((x) => x[0] === AV.type) || AV_TYPE[4];
+  const bit = food ? T.p.indexOf(P_REV[food] || food) : -1, prof = AV_PROF[food] || {}, tags = food ? [food] : [];
+  const basis = T.sel.indexOf("Basisutvalget"), tillegg = T.sel.indexOf("Tilleggsutvalget"), seed = todayKey() + AV.occ + food + AV.price + AV.type + (more ? AV.seen.size : "");
+  const famous = /barolo|barbaresco|brunello|amarone|champagne|chablis|meursault|puligny|pauillac|margaux|saint-julien|ch[aâ]teauneuf|rioja gran|ribera|bourgogne|burgund|sancerre|hermitage/i;
+  const types = ty[2] || (food === "Dessert" ? ["Rødvin", "Hvitvin", "Musserende", "Dessertvin", "Sterkvin"] : ["Rødvin", "Hvitvin", "Rosévin", "Musserende", "Perlende"]);
+  const cand = [];
+  for (const x of REGV.rows) {
+    if (!x[9] || !x[2] || x[2] < pr[2] || x[2] >= pr[3] || x[3] < 70 || x[3] > 75 || AV.seen.has(x[0])) continue;
+    if (AV.sel !== "alle" && !selMatch(x, AV.sel)) continue;
+    const cat = T.cat[x[4]]; if (!types.includes(cat)) continue;
+    const hit = bit >= 0 ? (x[16] >> bit) & 1 : 0; if (bit >= 0 && !hit) continue;
+    if (food === "Dessert" && !(cat === "Sterkvin" || cat === "Dessertvin" || x[14] >= 4)) continue;
+    const gr = regGrapes(x, T), fit = styleFit({ type: cat, grapes: gr, scales: [{ k: "Fylde", v: x[11] * 2 }, { k: "Garvestoffer", v: x[13] * 2 }, { k: "Sødme", v: x[14] * 2 }].filter((y) => y.v > 0) }, prof, tags);
+    if (fit.s <= -3) continue;
+    const p = popOf({ name: x[1] }), rel = pr[3] < 1e6 ? (x[2] - pr[2]) / (pr[3] - pr[2]) : Math.min(1, x[2] / 600);
+    let sc = fit.s * 1.5 + hit * 3 + (x[8] === basis ? 2.5 : x[8] === tillegg ? 1 : 0) + (x[10] >= 0 ? 1 : 0) + (p ? (p[0] <= 100 ? 3 : p[0] <= 400 ? 2 : 1) : 0);
+    if (AV.occ === "hverdag") sc += (1 - rel) * 2 + (x[8] === basis ? 1.5 : 0);
+    if (AV.occ === "fredag") sc += p ? 1 : 0;
+    if (AV.occ === "gjester") sc += rel * 2 + (famous.test(x[1] + " " + (T.district[x[6]] || "") + " " + (T.sub[x[7]] || "")) ? 1.5 : 0);
+    if (AV.occ === "fest") sc += (/Musser/.test(cat) && AV.type === "alle" ? 3 : 0) + (x[8] === basis ? 1 : 0) + (1 - rel);
+    if (AV.occ === "gave") sc += rel * 1.5 + (famous.test(x[1] + " " + (T.district[x[6]] || "") + " " + (T.sub[x[7]] || "")) ? 3 : 0);
+    sc += (hashStr(x[0] + "|" + seed) % 100) / 45;
+    cand.push({ x, sc, why: fit.why, gr, pop: p });
+  }
+  cand.sort((a, b) => b.sc - a.sc);
+  const pool = [], perDist = {};
+  for (const c of cand) { const k = c.x[6] + "|" + c.gr; if ((perDist[k] = (perDist[k] || 0) + 1) > 2) continue; pool.push(c); if (pool.length >= 50) break; }
+  let ok = pool.slice(0, 50), stockNote = "";
+  if (SHOP_ON() && pool.length) {
+    const inStock = [];
+    for (let i = 0; i < pool.length && inStock.length < 8 && i < 50; i += 25) {
+      const chunk = pool.slice(i, i + 25);
+      try { const r = await fetch(`/api/vmp?stock=${chunk.map((c) => c.x[0]).join(",")}&store=${encodeURIComponent(SHOP.st.id)}`); if (!r.ok) throw 0; const j = await r.json(); Object.assign(SHOP.stock, j.stock || {}); chunk.forEach((c) => { SHOP.t[c.x[0]] = Date.now(); if ((j.stock || {})[c.x[0]] > 0) inStock.push(c); }); if (j.at) SHOP.at = j.at; }
+      catch (e) { stockNote = "Fikk ikke sjekket lageret akkurat nå – forslagene er ikke sjekket mot butikken."; inStock.push(...chunk); break; }
+    }
+    stockSave(); ok = inStock;
+  } else if (VMP_ON) stockNote = "Velg vinmonopol for å se bare det som er på lager.";
+  const picks = [];
+  const safe = ok.slice().sort((a, b) => b.sc + (b.pop ? 1.5 : 0) - (a.sc + (a.pop ? 1.5 : 0)))[0];
+  if (safe) picks.push({ ...safe, band: "Tryggest" });
+  const fun = ok.find((c) => c !== safe && safe && (REGV.tabs.country[c.x[5]] !== REGV.tabs.country[safe.x[5]] || c.gr !== safe.gr) && c.x[6] !== safe.x[6]);
+  if (fun) picks.push({ ...fun, band: "Litt spennende" });
+  const rest = ok.filter((c) => !picks.includes(c) && c !== safe && c !== fun), med = rest.length ? rest.map((c) => c.sc).sort((a, b) => a - b)[Math.floor(rest.length / 2)] : 0;
+  const val = rest.filter((c) => c.sc >= med - 1).sort((a, b) => a.x[2] - b.x[2])[0];
+  if (val) picks.push({ ...val, band: "Mest for pengene" });
+  picks.forEach((c) => AV.seen.add(c.x[0]));
+  // har du noe hjemme som passer?
+  const home = myWines().filter((w) => (w.qty || 0) > 0 && (!food || (w.pairing || []).includes(food)) && (!ty[2] || ty[2].includes(w.type))).sort((a, b) => (b.rating || 0) - (a.rating || 0))[0] || null;
+  return { picks, home, stockNote, n: cand.length };
+}
+function avWhy(c) {
+  const w = regToWine(c.x), gs = grapesShort(c.gr).split(",").map((x) => x.trim()).filter(Boolean), nm = String(c.x[1]).toLowerCase();
+  const g = gs.find((x) => nm.includes(x.toLowerCase().split(" ")[0])) || gs[0] || "";
+  if (c.band === "Litt spennende") return [g && w.country ? `${g} fra ${w.country}` : g || w.country, w.style ? w.style.toLowerCase() : ""].filter(Boolean).join(" – ");
+  if (c.band === "Mest for pengene") return `${w.style || "God vin"} – mye vin for ${Math.round(w.price)} kr`;
+  if (c.pop && c.pop[0] <= 300) return `${c.why || w.style || "Trygt valg"} – nr ${c.pop[0]} blant Vinmonopolets bestselgere`;
+  if (c.why) return c.why;
+  if (AV.food && w.style) return `${w.style} – passer til ${AV.food.toLowerCase()}`;
+  if (w.style) return w.style;
+  return w.pairing.length ? "Passer til " + w.pairing.slice(0, 2).join(" og ").toLowerCase() : "";
+}
+function avCard(c) {
+  const x = c.x, w = regToWine(x), st = stockOf({ code: x[0] }), wished = !!CEL.wish["onske_" + x[0]], why = avWhy(c);
+  return `<div class="avc"><span class="avb">${x[10] >= 0 ? sprite(x[10], 120) : bottleSvg(w.type, 120)}</span><div class="avt"><span class="band">${esc(c.band)}</span><b>${esc(w.name)}</b><small>${esc([w.type, w.district || w.country, Math.round(w.price) + " kr", x[8] >= 0 ? SEL_SHORT[REGV.tabs.sel[x[8]]] || "" : ""].filter(Boolean).join(" · "))}</small>
+    <div class="avtags">${st != null ? `<i class="stag${st ? "" : " z"}">${st ? st + " på lager" : "Ikke på lager"}</i>` : ""}${popBadge({ name: x[1] })}${CEL.wines["vin_" + x[0]] ? `<i class="stag z">Har du</i>` : ""}</div>
+    ${why ? `<p class="why">${esc(why)}</p>` : ""}
+    <div class="row avacts"><button class="btn small" type="button" data-avwish="${esc(x[0])}" ${wished ? "disabled" : ""}>${wished ? "✓ I ønskelista" : "♡ Ønske"}</button><a class="btn small" href="https://www.vinmonopolet.no/p/${esc(x[0])}" target="_blank" rel="noopener">Vinmonopolet ↗</a></div></div></div>`;
+}
+const avLabel = (arr, k) => (arr.find((x) => x[0] === k) || [, ""])[1];
+function renderAnbefal() {
+  const d = $("#drawerBody"); if (!d) return;
+  const store = SHOP.st, hk = store ? HOURS[store.id + "|" + new Date().toDateString()] : undefined, ht = hk ? hoursTxt(hk) : null;
+  if (store && hk === undefined) storeHours(store.id).then(() => { if (view.drawer === "anbefal") renderAnbefal(); });
+  const storeBox = VMP_ON ? `<button class="avstore${store ? "" : " none"}" type="button" data-shop="1"><span>${store ? `Vinmonopolet ${esc(store.name)}` : "Velg vinmonopol"}<small class="${ht && ht.open ? "" : "cl"}">${store ? (ht ? "● " + esc(ht.txt) : "Henter åpningstider …") : "Da får du bare viner som står på hylla"}</small></span><i>${store ? "Bytt ›" : "Velg ›"}</i></button>` : "";
+  if (AV.step === "res" && AV.res) {
+    const r = AV.res;
+    d.innerHTML = `<div class="av"><span class="k">${esc([avLabel(AV_OCC, AV.occ), AV.food ? AV.food.toLowerCase() : "uten mat", avLabel(AV_PRICE, AV.price) + (AV.price === "alle" ? "" : " kr"), AV.type !== "alle" ? avLabel(AV_TYPE, AV.type).toLowerCase() : "", AV.sel !== "alle" ? AV.sel.toLowerCase() + "utvalget" : ""].filter(Boolean).join(" · "))}</span>
+      <h3 class="avh">${r.picks.length ? r.picks.length === 3 ? "Tre gode" : "Gode" : "Ingen"} <em>valg</em></h3>
+      ${storeBox}
+      ${r.home ? `<button class="avhome" type="button" data-vin="${esc(r.home.id)}">Du har allerede <b>${esc(wName(r.home))}</b> hjemme som passer – åpne den</button>` : ""}
+      ${r.picks.length ? r.picks.map(avCard).join("") : `<p class="muted">Fant ingen viner${SHOP_ON() ? " på lager i " + esc(SHOP.st.name) : ""} med disse valgene. Prøv en annen pris eller «Overrask meg».</p>`}
+      ${r.stockNote ? `<p class="muted" style="font-size:12.5px;margin:0">${esc(r.stockNote)}</p>` : ""}
+      <div class="row avbot"><button class="btn" type="button" data-avmore="1">Tre nye forslag</button><button class="btn" type="button" data-avback="1">Endre valgene</button>${CAP.sample ? `<button class="btn" type="button" data-avsomm="1">${faceSVG(22, "mini", "img/sommelier.webp")}Spør sommelieren</button>` : ""}</div></div>`;
+    d.scrollTop = 0; return;
+  }
+  const chips = (arr, key) => `<div class="chips avch">${arr.map(([k, l]) => `<button class="chip" type="button" data-av="${key}" data-avv="${esc(k)}" aria-pressed="${AV[key] === k}">${esc(l)}</button>`).join("")}</div>`;
+  d.innerHTML = `<div class="av"><p class="muted" style="margin:0">Velg, så finner jeg vin${VMP_ON ? " som står på hylla i butikken din nå" : ""}.</p>
+    <span class="k">Anledning</span>${chips(AV_OCC, "occ")}
+    <span class="k">Til maten</span>${chips(avFood(), "food")}
+    <span class="k">Pris</span>${chips(AV_PRICE, "price")}
+    <span class="k">Type</span>${chips(AV_TYPE, "type")}
+    <span class="k">Utvalg hos Vinmonopolet</span>${chips(AV_SEL, "sel")}${AV.sel !== "alle" && SEL_INFO[AV.sel] ? `<p class="muted" style="margin:-4px 0 0;font-size:12.5px">${esc(AV.sel)}: ${esc(SEL_INFO[AV.sel])}${AV.sel === "Bestilling" ? " – står sjelden på hylla, men kan bestilles til butikken" : ""}.</p>` : ""}
+    ${VMP_ON ? `<span class="k">Vinmonopol</span>${storeBox}` : ""}
+    <p class="mkp-hint hhmsg" id="avMsg">${esc(AV.msg)}</p>
+    <button class="btn primary avgo" type="button" data-avgo="1" ${AV.busy ? "disabled" : ""}>${AV.busy ? "Leter på hyllene …" : "Finn vinen"}</button></div>`;
+}
+async function avRun(more) {
+  if (AV.busy) return; AV.busy = true; AV.msg = ""; if (!more) AV.seen = new Set(); renderAnbefal();
+  const b = $(".avgo, [data-avmore]"); if (b) { b.disabled = true; b.textContent = "Leter på hyllene …"; }
+  try { AV.res = await avCompute(more); AV.step = "res"; } catch (e) { AV.msg = "Klarte ikke å hente vinregisteret. Prøv igjen."; }
+  AV.busy = false; if (view.drawer === "anbefal") renderAnbefal();
 }
 
 /* ============================== legg til / rediger oppskrift ============================== */
@@ -3924,7 +4083,7 @@ function shopPick() {
         SHOP.st = { id: s.id, name: s.name, addr: s.addr }; SHOP.stock = {}; SHOP.t = {}; SHOP.at = null;
         try { localStorage.setItem(SHOP_K, JSON.stringify(SHOP.st)); } catch (e) {} stockSave();
         locClose(); toast(`Lagerstatus fra ${s.name}`);
-        if (view.page === "cellar") renderCellar(); if (view.drawer === "vin") renderMyWine(); const b = document.getElementById("buySug"); if (b && b.dataset.rid) fillBuy(b.dataset.rid);
+        if (view.page === "cellar") renderCellar(); if (view.drawer === "vin") renderMyWine(); if (view.drawer === "anbefal") { if (AV.step === "res") avRun(false); else renderAnbefal(); } const b = document.getElementById("buySug"); if (b && b.dataset.rid) fillBuy(b.dataset.rid);
       }
     }, "shopsheet");
     const qi = $("#shopQ"); if (qi) qi.oninput = () => { SHOP.q = qi.value; const l = $("#shopList"); if (l) l.innerHTML = shopListHtml(); };
@@ -3989,7 +4148,7 @@ function renderCellar() {
   el.innerHTML = `<div class="cel-head">
       <div><div class="k">${owner ? "Fra vinkjeller-appen din" : "Bygg din egen samling"}</div><h2>${owner ? "Mortens" : "Min"} <em>vinkjeller</em></h2>
       <p class="muted">${st.n ? `${st.n} ${st.n === 1 ? "vin" : "viner"} · ${st.bottles} ${st.bottles === 1 ? "flaske" : "flasker"}${st.value ? ` · verdi ${Math.round(st.value).toLocaleString("nb-NO")} kr` : ""}` : "Ingen viner ennå"}</p>${owner ? "" : shopPill()}${celSyncHtml()}</div>
-      <div class="row">${owner ? `<button class="btn primary" type="button" data-addvin="sok">${icon("search", 16)}Søk i Vinmonopolet</button>${WEBAPP ? "" : `<a class="btn" href="${VINKJELLER}" target="_blank" rel="noopener">${icon("wine", 16)}Åpne vinkjeller-appen ↗</a>`}` : `<button class="btn primary" type="button" data-addvin="kjeller">${icon("plus", 16)}Legg til vin</button>${CAP.sample && CAP.imgAI ? `<label class="btn">Les kvittering<input type="file" accept="image/*" id="rcptFile" hidden></label>` : ""}${canPlaces() ? `<button class="btn" type="button" data-ladmin="1">${ill("bottle", 18)}Lagringssteder</button>` : ""}<button class="btn" type="button" data-backup="1">Sikkerhetskopi</button><label class="btn">Hent kopi<input type="file" accept="application/json,.json" id="restoreFile" hidden></label>`}</div>
+      <div class="row">${owner ? `<button class="btn primary" type="button" data-addvin="sok">${icon("search", 16)}Søk i Vinmonopolet</button>${WEBAPP ? "" : `<a class="btn" href="${VINKJELLER}" target="_blank" rel="noopener">${icon("wine", 16)}Åpne vinkjeller-appen ↗</a>`}` : `<button class="btn primary" type="button" data-addvin="kjeller">${icon("plus", 16)}Legg til vin</button><button class="btn avbtn" type="button" data-anbefal="1">${ill("wineglass", 18)}Anbefal en vin</button>${CAP.sample && CAP.imgAI ? `<label class="btn">Les kvittering<input type="file" accept="image/*" id="rcptFile" hidden></label>` : ""}${canPlaces() ? `<button class="btn" type="button" data-ladmin="1">${ill("bottle", 18)}Lagringssteder</button>` : ""}<button class="btn" type="button" data-backup="1">Sikkerhetskopi</button><label class="btn">Hent kopi<input type="file" accept="application/json,.json" id="restoreFile" hidden></label>`}</div>
     </div>
     ${eierImportCard()}
     <div class="seg cel-tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" data-ctab="${k}" aria-pressed="${cv.tab === k}">${l}</button>`).join("")}</div>
@@ -4174,7 +4333,7 @@ function renderMyWine() {
   if (VMP_ON && !POP) popLoad().then((x) => { if (x && popOf(w) && view.drawer === "vin" && myv.id === w.id) renderMyWine(); });
   const col = WCOL[w.type] || BCOL[w.type] || "#9a98a5";
   const region = [w.country, w.district, w.sub].filter(Boolean).join(" · ");
-  const facts = [["Produsent", w.producer], ["Druer", w.grapes], ["Stil", w.style], ["Alkohol", w.alcohol], ["Sukker", w.sugar], ["Syre", w.acid], ["Lagring", w.storage], ["Korken", w.cork], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
+  const facts = [["Produsent", w.producer], ["Druer", w.grapes], ["Stil", w.style], ["Utvalg", vmpCodeOf(w) ? selOf(vmpCodeOf(w)) : ""], ["Alkohol", w.alcohol], ["Sukker", w.sugar], ["Syre", w.acid], ["Lagring", w.storage], ["Korken", w.cork], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
   const recs = recipesForPairing(w.pairing, 6);
   const needVmp = VMP_ON && vmpCodeOf(w) && !w.detailsAt && !w.smell;
   const log = (w.buys || []).map((b) => ({ ...b, k: "Kjøpt" })).concat((w.drunk || []).map((b) => ({ ...b, k: "Drukket" }))).sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 10);
@@ -4665,7 +4824,7 @@ function renderAddVin() {
   d.innerHTML = `<div class="form">${scanBox}
     <p class="muted" style="margin:0">${a.mode === "sok" ? `Søk blant alle vinene til Vinmonopolet på navn, område, drue eller hva den passer til (f.eks. «lam», «Barolo», «fisk Chablis»)` : a.mode === "onske" ? "Finn vinen du ønsker deg" : "Søk blant alle vinene til Vinmonopolet og legg dem i kjelleren din"}.</p>
     <label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="regQ" type="search" placeholder="Navn, område, land eller årgang …" value="${esc(a.q)}" autocomplete="off"></label>
-    <div class="chips noscroll" id="regTypes"></div>
+    <div class="chips noscroll" id="regTypes"></div><div class="chips noscroll" id="regSel"></div>
     <div id="regHits"><p class="muted">Laster vinregisteret …</p></div>
     ${a.mode === "sok" ? "" : `<button class="btn small" type="button" data-vmanual="1">${icon("edit", 15)}Finner du den ikke? Registrer selv</button>`}
   </div>`;
@@ -4673,20 +4832,27 @@ function renderAddVin() {
   const ef = $("#eanForm"); if (ef) ef.onsubmit = (e) => { e.preventDefault(); const v = $("#eanIn").value.replace(/\D/g, ""); if (v.length >= 8) vmpFind(v); else toast("Skriv alle tallene under strekkoden"); };
   loadReg().then(() => { renderRegTypes(); renderRegHits(); }).catch(() => { $("#regHits").innerHTML = `<p class="muted">Klarte ikke å laste vinregisteret. Du kan registrere vinen selv.</p>`; });
 }
+// Vinmonopolets utvalg (Basis, Tillegg, Bestilling, Spesial, Test …) – fra vinregisteret
+const SEL_SHORT = { "Basisutvalget": "Basis", "Tilleggsutvalget": "Tillegg", "Bestillingsutvalget": "Bestilling", "Spesialutvalg": "Spesial", "Testutvalget": "Test", "Partiutvalget": "Parti", "Tilleggsutvalget - Spesialbutikk": "Tillegg" };
+const SEL_INFO = { Basis: "finnes i de fleste butikker", Tillegg: "i mange butikker", Bestilling: "bestilles til butikken", Spesial: "begrenset antall", Test: "kort tid i salg", Parti: "begrenset parti" };
+const selOf = (code) => { if (!REGV) return ""; const r = REGV.rows.find((x) => x[0] === String(code)); return r && r[8] >= 0 ? SEL_SHORT[REGV.tabs.sel[r[8]]] || REGV.tabs.sel[r[8]] || "" : ""; };
+const SEL_CHIPS = [["", "Alle utvalg"], ["Basis", "Basis"], ["Tillegg", "Tillegg"], ["Bestilling", "Bestilling"], ["Spesial", "Spesial"], ["Test", "Test"]];
+const selMatch = (r, sel) => !sel || (r[8] >= 0 && (SEL_SHORT[REGV.tabs.sel[r[8]]] || "") === sel);
 function renderRegTypes() {
   const el = $("#regTypes"); if (!el || !REGV) return; const a = cv.add;
   el.innerHTML = `<button class="chip" type="button" data-rtype="" aria-pressed="${!a.type}">Alle</button>` + REGV.tabs.cat.map((c, i) => `<button class="chip" type="button" data-rtype="${i}" aria-pressed="${String(a.type) === String(i)}">${esc(c)}</button>`).join("");
+  const es = $("#regSel"); if (es) es.innerHTML = SEL_CHIPS.map(([k, l]) => `<button class="chip" type="button" data-rsel="${k}" aria-pressed="${(a.sel || "") === k}" ${k ? `title="${esc(SEL_INFO[k] || "")}"` : ""}>${esc(l)}</button>`).join("");
 }
 function renderRegHits() {
   const el = $("#regHits"); if (!el || !REGV) return; const a = cv.add;
   const words = qTerms(a.q);
-  if (!words.length && a.type === "") { el.innerHTML = `<p class="muted">Skriv for å søke blant ${REGV.rows.length.toLocaleString("nb-NO")} viner.</p>`; return; }
+  if (!words.length && a.type === "" && !a.sel) { el.innerHTML = `<p class="muted">Skriv for å søke blant ${REGV.rows.length.toLocaleString("nb-NO")} viner.</p>`; return; }
   const hits = [];
-  for (const r of REGV.rows) { if (a.type !== "" && String(r[4]) !== String(a.type)) continue; if (qMatch(r.hay, words)) { hits.push(r); if (hits.length >= 40) break; } }
+  for (const r of REGV.rows) { if (a.type !== "" && String(r[4]) !== String(a.type)) continue; if (!selMatch(r, a.sel)) continue; if (qMatch(r.hay, words)) { hits.push(r); if (hits.length >= 40) break; } }
   const T = REGV.tabs;
   el.innerHTML = hits.length ? hits.map((r) => {
     const code = r[0], have = !!CEL.wines["vin_" + code], wished = !!CEL.wish["onske_" + code];
-    return `<div class="rhit"><span class="rb">${r[10] >= 0 ? sprite(r[10], 84) : bottleSvg(T.cat[r[4]], 84)}</span><div class="t"><b>${esc(r[1])}</b><small>${esc([T.cat[r[4]], T.country[r[5]], T.district[r[6]]].filter(Boolean).join(" · "))}</small><small>${r[2] ? Math.round(r[2]) + " kr" : ""}${r[9] ? "" : " · ikke i salg nå"}</small></div>
+    return `<div class="rhit"><span class="rb">${r[10] >= 0 ? sprite(r[10], 84) : bottleSvg(T.cat[r[4]], 84)}</span><div class="t"><b>${esc(r[1])}</b><small>${esc([T.cat[r[4]], T.country[r[5]], T.district[r[6]]].filter(Boolean).join(" · "))}</small><small>${r[2] ? Math.round(r[2]) + " kr" : ""}${r[8] >= 0 && REGV.tabs.sel[r[8]] ? " · " + esc(SEL_SHORT[REGV.tabs.sel[r[8]]] || REGV.tabs.sel[r[8]]) : ""}${r[9] ? "" : " · ikke i salg nå"}</small></div>
       <div class="acts">${a.mode === "sok" ? `<a class="btn small" href="https://www.vinmonopolet.no/p/${esc(code)}" target="_blank" rel="noopener">Vinmonopolet ↗</a>${MC() ? "" : `<button class="btn small" type="button" data-regwish="${code}" ${wished ? "disabled" : ""}>${wished ? "Ønsket" : "♡ Ønske"}</button>`}</div></div>` : ""}${a.mode === "sok" ? "" : `<button class="btn small ${a.mode === "kjeller" ? "primary" : ""}" type="button" data-regadd="${code}">${have ? "+1 i kjelleren" : "Kjeller"}</button><button class="btn small ${a.mode === "onske" ? "primary" : ""}" type="button" data-regwish="${code}" ${wished ? "disabled" : ""}>${wished ? "Ønsket" : "Ønske"}</button></div></div>`}`;
   }).join("") + (hits.length >= 40 ? `<p class="muted">Viser de 40 første. Skriv mer for å snevre inn.</p>` : "") : `<p class="muted">Ingen treff. Prøv færre ord, eller registrer vinen selv.</p>`;
 }
@@ -5011,7 +5177,7 @@ async function deleteComment(key) {
 function openDrawer(kind) {
   closeDrawer(true);
   view.drawer = kind;
-  const titles = { list: "Handleliste", week: "Ukemeny", chef: "Spør Morten", edit: edit.id ? "Rediger oppskrift" : edit.mine ? "Ny oppskrift – bare for meg" : "Ny oppskrift", send: "Send til Morten", wine: "Vinen", vin: "Vinen din", rcpt: "Les kvittering", om: "Om appen", inbox: "Innboks", stats: "Statistikk", fridge: "Hva har du i kjøleskapet?", guide: GUIDES[view.guide] || "Guide", weekly: "Ukens oppskrift", meny: "Selskap og menykort", addvin: cv.add.mode === "sok" ? "Søk i Vinmonopolet" : cv.add.mode === "onske" ? "Legg til ønske" : "Legg til vin" };
+  const titles = { list: "Handleliste", week: "Ukemeny", chef: "Spør Morten", edit: edit.id ? "Rediger oppskrift" : edit.mine ? "Ny oppskrift – bare for meg" : "Ny oppskrift", send: "Send til Morten", wine: "Vinen", vin: "Vinen din", anbefal: "Anbefal en vin", rcpt: "Les kvittering", om: "Om appen", inbox: "Innboks", stats: "Statistikk", fridge: "Hva har du i kjøleskapet?", guide: GUIDES[view.guide] || "Guide", weekly: "Ukens oppskrift", meny: "Selskap og menykort", addvin: cv.add.mode === "sok" ? "Søk i Vinmonopolet" : cv.add.mode === "onske" ? "Legg til ønske" : "Legg til vin" };
   const foot = kind === "list" ? `<button class="btn small" type="button" data-lcopy="1">Kopier</button><button class="btn small" type="button" data-ldl="1" ${CAP.dl ? "" : "hidden"}>Last ned</button><button class="btn small" type="button" data-lclean="1">Fjern avkryssede</button><button class="btn small" type="button" data-lclear="1">Tøm listen</button>`
     : kind === "week" ? `<button class="btn small primary" type="button" data-week2list="1">${icon("cart", 15)}Legg uka i handlelisten</button><button class="btn small" type="button" data-wrand="1">${icon("dice", 15)}Fyll tomme dager</button><button class="btn small" type="button" data-wclear="1">Tøm uka</button>`
     : kind === "edit" ? `<button class="btn small primary" type="button" data-esave="1">${icon("check", 15)}Lagre</button><button class="btn small" type="button" data-dclose="1">Avbryt</button>${edit.id && BY[edit.id] && BY[edit.id].edited ? `<button class="btn small" type="button" data-ereset="1">Angre endringene</button>` : ""}${edit.id && BY[edit.id] ? `<button class="btn small danger" type="button" data-edel="1">Slett oppskriften</button>` : ""}`
@@ -5022,6 +5188,7 @@ function openDrawer(kind) {
     : kind === "stats" ? `<button class="btn small primary" type="button" data-dclose="1">Lukk</button><button class="btn small" type="button" data-streload="1">Oppdater</button>`
     : kind === "inbox" ? `<button class="btn small primary" type="button" data-dclose="1">Lukk</button><button class="btn small" type="button" data-inreload="1">Oppdater</button>`
     : kind === "meny" ? `<button class="btn small primary" type="button" data-mkprev="1">${icon("check", 15)}Se menykortet</button><button class="btn small" type="button" data-mkreset="1">Start på nytt</button>`
+    : kind === "anbefal" ? `<button class="btn small" type="button" data-dclose="1">Lukk</button>`
     : kind === "vin" ? `<a class="btn small primary" id="wvmp" href="https://www.vinmonopolet.no" target="_blank" rel="noopener">Se hos Vinmonopolet ↗</a><button class="btn small danger" type="button" data-vdel="1">Slett vinen</button>`
     : kind === "addvin" ? (cv.add.manual ? `<button class="btn small primary" type="button" data-vsave="1">${icon("check", 15)}Lagre</button><button class="btn small" type="button" data-vback="1">Tilbake til søket</button>` : `<button class="btn small" type="button" data-dclose="1">Ferdig</button>`)
     : kind === "wine" ? `<a class="btn small primary" id="wvmp" href="https://www.vinmonopolet.no" target="_blank" rel="noopener">Se hos Vinmonopolet ↗</a>${CAP.isOwner && !WEBAPP ? `<a class="btn small" href="${VINKJELLER}" target="_blank" rel="noopener">Åpne vinkjelleren ↗</a>` : ""}`
@@ -5033,7 +5200,7 @@ function openDrawer(kind) {
   layer.insertAdjacentHTML("beforeend", `<div class="overlay ${isChef ? "clear" : ""}" data-dclose="1" style="z-index:49"></div><aside class="drawer ${isChef ? "chefpanel" : ""}" id="drawer" role="dialog" aria-modal="true" aria-label="${titles[kind]}"><div class="d-head">${head}${kind === "vin" ? `<button class="btn small hedit" type="button" data-vedit="1">${icon("edit", 15)}Endre</button>` : ""}<button class="xbtn" type="button" data-dclose="1" aria-label="Lukk">${icon("x", 18)}</button></div><div class="d-body" id="drawerBody"></div><div class="d-foot">${foot}</div></aside>`);
   document.body.classList.toggle("chef-on", isChef);
   lock(true);
-  if (kind === "list") renderList(); else if (kind === "week") renderWeek(); else if (kind === "edit") renderEditor(); else if (kind === "send") renderSend(); else if (kind === "wine") renderWine(); else if (kind === "vin") renderMyWine(); else if (kind === "rcpt") renderReceipt(); else if (kind === "om") renderAbout(); else if (kind === "inbox") renderInbox(); else if (kind === "stats") renderStats(); else if (kind === "guide") renderGuide(); else if (kind === "fridge") renderFridge(); else if (kind === "weekly") renderWeekly(); else if (kind === "meny") renderMeny(); else if (kind === "addvin") renderAddVin(); else { renderChef(); setTimeout(() => $("#chefq")?.focus(), 50); }
+  if (kind === "list") renderList(); else if (kind === "week") renderWeek(); else if (kind === "edit") renderEditor(); else if (kind === "send") renderSend(); else if (kind === "wine") renderWine(); else if (kind === "vin") renderMyWine(); else if (kind === "anbefal") renderAnbefal(); else if (kind === "rcpt") renderReceipt(); else if (kind === "om") renderAbout(); else if (kind === "inbox") renderInbox(); else if (kind === "stats") renderStats(); else if (kind === "guide") renderGuide(); else if (kind === "fridge") renderFridge(); else if (kind === "weekly") renderWeekly(); else if (kind === "meny") renderMeny(); else if (kind === "addvin") renderAddVin(); else { renderChef(); setTimeout(() => $("#chefq")?.focus(), 50); }
 }
 function closeDrawer(silent) {
   myv.editing = false; myv.ed = null;
@@ -5749,6 +5916,13 @@ document.addEventListener("click", (ev) => {
   if (d.cplace !== undefined) { cv.place = d.cplace; MAPUI.sel = ""; MAPUI.move = null; MAPUI.hi = new Set(); const pd = placeByName(d.cplace); if (pd) MAPUI.place = pd.id; renderCelBody(); return; }
   if (d.ladmin) { if (canPlaces()) locAdmin(); else toast(PLACES_NO_F()); return; }
   if (d.shop) { shopPick(); return; }
+  if (d.anbefal) { AV.step = "pick"; openDrawer("anbefal"); return; }
+  if (d.av) { AV[d.av] = d.avv; avSave(); renderAnbefal(); return; }
+  if (d.avgo) { avRun(false); return; }
+  if (d.avmore) { avRun(true); return; }
+  if (d.avback) { AV.step = "pick"; renderAnbefal(); return; }
+  if (d.avwish) { const code = d.avwish; if (!canHH("wines")) { toast(hhNoMsg("wines")); return; } loadReg().then(() => regAdd(code, true)).then(() => { if (view.drawer === "anbefal") renderAnbefal(); }); return; }
+  if (d.avsomm) { const r = AV.res, names = r ? r.picks.map((c) => regToWine(c.x).name) : []; const q = `Jeg vil ha vin til ${avLabel(AV_OCC, AV.occ).toLowerCase()}${AV.food ? ", til " + AV.food.toLowerCase() : ", uten mat"}, ${AV.price === "alle" ? "prisen spiller ingen rolle" : "budsjett " + avLabel(AV_PRICE, AV.price) + " kr"}${AV.type !== "alle" ? ", " + avLabel(AV_TYPE, AV.type).toLowerCase() : ""}. Appen foreslo ${names.join(", ") || "ingen"}. Hva anbefaler du – og hvorfor?`; openSomm(); setTimeout(() => askChef(q), 150); return; }
   if (d.imgorig) { const w = CEL.wines[myv.id]; if (w && w.imgOrig) { w.imgCutUrl = w.imgCut ? w.img : w.imgCutUrl; w.img = w.imgOrig; w.imgCut = false; celSave("wines", w); renderMyWine(); if (view.page === "cellar") renderCelBody(); } return; }
   if (d.imgcut) { const w = CEL.wines[myv.id]; if (!w) return; if (w.imgCutUrl) { w.img = w.imgCutUrl; w.imgCut = true; delete w.imgCutUrl; celSave("wines", w); renderMyWine(); if (view.page === "cellar") renderCelBody(); } else bottleCut("wines", w.id, true); return; }
   if (d.eierimp) { eierImport(t); return; }
@@ -5759,6 +5933,7 @@ document.addEventListener("click", (ev) => {
   if (d.weimg) { const w = CEL.wines[myv.id], e = myv.ed; if (!w || !e) return; if (d.weimg === "none") { e.img = ""; e.imgSet = true; renderMyWine(); return; } t.disabled = true; t.textContent = "Henter …"; cutWhite("/api/vmp?img=" + encodeURIComponent(vmpCodeOf(w))).then((u) => { e.img = u; e.imgSet = true; renderMyWine(); }).catch(() => { e.img = "/api/vmp?img=" + vmpCodeOf(w); e.imgSet = true; renderMyWine(); }); return; }
   if (d.heredrink) { hereDrink(); return; }
   if (d.rtype !== undefined && t.closest("#regTypes")) { cv.add.type = d.rtype; renderRegTypes(); renderRegHits(); return; }
+  if (d.rsel !== undefined && t.closest("#regSel")) { cv.add.sel = d.rsel; renderRegTypes(); renderRegHits(); return; }
   if (d.regadd) { regAdd(d.regadd, false); return; }
   if (d.scan) { if (!view.drawer || view.drawer !== "addvin") { cv.add = cv.add || { q: "", type: "", mode: "kjeller", manual: false, img: "" }; } cv.add.found = null; cv.add.scanErr = ""; scanOpen(); return; }
   if (d.vfq) { cv.add.foundQty = Math.max(1, (cv.add.foundQty || 1) + +d.vfq); const o = document.querySelector(".vf-qty output b"); if (o) o.textContent = cv.add.foundQty; return; }
