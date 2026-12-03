@@ -2,8 +2,10 @@
 // Svarer med produktdetaljer (årgang, druer, lukt, smak, farge …). Svar mellomlagres i Netlify Blobs.
 //   GET /api/vmp?stores=1                    -> alle butikkene { stores: [{id, name, addr, lat, lon}] }
 //   GET /api/vmp?stock=<kode,kode…>&store=<butikk-id>  -> { store, at, stock: { <kode>: antall } }
+//   GET /api/vmp?pop=1                      -> Vinmonopolets bestselgere (topp 1000 vin på flaske + sterkvin), fra salgstallene deres
 //   GET /api/vmp?img=<kode>                  -> produktbildet (samme opprinnelse, så appen kan klippe det fritt)
 import { getStore } from "@netlify/blobs";
+import { inflateRawSync } from "node:zlib";
 
 const BASE = "https://www.vinmonopolet.no/vmpws";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; MortensKokebok/1.0)", Accept: "application/json" };
@@ -73,6 +75,68 @@ async function stockAt(code, st) {
 }
 async function pool(items, n, fn) { const out = []; let i = 0; await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]).catch(() => null); } })); return out; }
 
+// ---------- bestselgere: les xlsx-fila fra vinmonopolet.no/om-oss/salgstall ----------
+function unzip(buf) {
+  let e = buf.length - 22; while (e >= 0 && buf.readUInt32LE(e) !== 0x06054b50) e--;
+  if (e < 0) throw new Error("ikke zip");
+  const n = buf.readUInt16LE(e + 10); let p = buf.readUInt32LE(e + 16); const files = {};
+  for (let i = 0; i < n; i++) {
+    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), nl = buf.readUInt16LE(p + 28), xl = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32), off = buf.readUInt32LE(p + 42);
+    const name = buf.toString("utf8", p + 46, p + 46 + nl);
+    const lnl = buf.readUInt16LE(off + 26), lxl = buf.readUInt16LE(off + 28), data = buf.subarray(off + 30 + lnl + lxl, off + 30 + lnl + lxl + csize);
+    files[name] = () => (method === 8 ? inflateRawSync(data) : data).toString("utf8");
+    p += 46 + nl + xl + cl;
+  }
+  return files;
+}
+const xmlTxt = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n));
+function xlsxSheets(buf) {
+  const f = unzip(buf);
+  const ss = f["xl/sharedStrings.xml"] ? [...f["xl/sharedStrings.xml"]().matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => xmlTxt(m[1].replace(/<rPh[\s\S]*?<\/rPh>/g, ""))) : [];
+  const rels = Object.fromEntries([...f["xl/_rels/workbook.xml.rels"]().matchAll(/<Relationship [^>]*>/g)].map((m) => [/Id="([^"]+)"/.exec(m[0])[1], /Target="([^"]+)"/.exec(m[0])[1]]));
+  const out = {};
+  for (const m of f["xl/workbook.xml"]().matchAll(/<sheet [^>]*>/g)) {
+    const name = xmlTxt(/name="([^"]+)"/.exec(m[0])[1]), rid = /r:id="([^"]+)"/.exec(m[0])[1], t = rels[rid].replace(/^\/?(xl\/)?/, "xl/");
+    if (!f[t]) continue;
+    out[name] = [...f[t]().matchAll(/<row[^>]*>([\s\S]*?)<\/row>/g)].map((r) => {
+      const row = [];
+      for (const c of r[1].matchAll(/<c ([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const ref = /r="([A-Z]+)\d+"/.exec(c[1]); const col = ref ? ref[1].split("").reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1 : row.length;
+        const type = (/t="([^"]+)"/.exec(c[1]) || [])[1], v = c[2] ? (/<v>([\s\S]*?)<\/v>/.exec(c[2]) || [])[1] : null, is = c[2] ? /<is>([\s\S]*?)<\/is>/.exec(c[2]) : null;
+        row[col] = type === "s" ? ss[+v] : type === "inlineStr" && is ? xmlTxt(is[1]) : v != null ? (isNaN(+v) ? xmlTxt(v) : +v) : null;
+      }
+      return row;
+    });
+  }
+  return out;
+}
+const popNorm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\b(19|20)\d\d\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+async function bestsellers() {
+  const c = await store().get("pop", { type: "json" }).catch(() => null);
+  if (c && Date.now() - c.checked < DAY) return c.d;
+  let d = c ? c.d : null;
+  try {
+    const y = new Date().getFullYear();
+    for (const yr of [y, y - 1]) {
+      const r = await fetch(`https://www.vinmonopolet.no/om-oss/salgstall/${yr}`, { headers: { "User-Agent": UA["User-Agent"] } }); if (!r.ok) continue;
+      const html = await r.text();
+      const links = [...html.matchAll(/href="(https:\/\/cdn\.sanity\.io\/[^"]+\.xlsx)"[^>]*>([\s\S]{0,200}?)<\/a>/g)].map((m) => ({ url: m[1], t: xmlTxt(m[2]).replace(/\s+/g, " ").trim() })).filter((l) => /bestselgere/i.test(l.t));
+      if (!links.length) continue;
+      const pick = links[links.length - 1];
+      if (d && d.url === pick.url) break;
+      const x = await fetch(pick.url); if (!x.ok) break;
+      const sh = xlsxSheets(Buffer.from(await x.arrayBuffer())), items = {};
+      let label = "";
+      const take = (name, kind) => { const rows = sh[name] || []; const m = /(\d\.\s*(?:halvår|tertial|kvartal)\s*\d{4}|hele året\s*\d{4}|\d{4})/i.exec(String((rows[0] || [])[0] || "")); if (m && !label) label = m[1]; rows.forEach((r) => { if (typeof r[0] === "number" && r[1]) { const k = popNorm(r[1]); if (k && !items[k]) items[k] = [r[0], Math.round(+r[4] || 0), kind]; } }); };
+      take(Object.keys(sh).find((k) => /svakvin flaske/i.test(k)) || "", "v"); take(Object.keys(sh).find((k) => /^sterkvin/i.test(k)) || "", "s");
+      if (Object.keys(items).length > 50) d = { label: label || pick.t, url: pick.url, src: `https://www.vinmonopolet.no/om-oss/salgstall/${yr}`, at: new Date().toISOString(), items };
+      break;
+    }
+  } catch (e) {}
+  await store().setJSON("pop", { checked: Date.now(), d }).catch(() => {});
+  return d;
+}
+
 export default async (req, context) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
   if (req.method !== "GET") return json(405, { message: "Ikke tillatt" });
@@ -83,6 +147,7 @@ export default async (req, context) => {
   const u = new URL(req.url);
   try {
     if (u.searchParams.get("stores")) return json(200, { stores: await allStores() }, "public, max-age=86400");
+    if (u.searchParams.get("pop")) { const d = await bestsellers(); return d ? json(200, d, "public, max-age=21600") : json(404, { message: "Fant ikke bestselgerlista" }); }
     if (u.searchParams.get("img")) {
       const c = (u.searchParams.get("img") || "").replace(/\D/g, ""); if (!c) return json(400, { message: "Mangler varenummer" });
       const d = await details(c); if (!d || !d.imgUrl) return json(404, { message: "Fant ikke bildet" });
