@@ -47,6 +47,11 @@ async function update(hid, fn) {
   throw Object.assign(new Error("busy"), { status: 503 });
 }
 function auth(h, did, tok) { const d = h.devices && h.devices[did]; return !!(d && tok && d.th === sha(tok)); }
+// Hovedbruker = enheten som har vært med lengst (den som opprettet husstanden, så lenge den er med).
+const adminOf = (h) => Object.entries(h.devices || {}).sort((a, b) => (a[1].added || 0) - (b[1].added || 0))[0]?.[0] || "";
+// Hva de andre i husstanden kan gjøre. Alt er på til hovedbrukeren skrur noe av.
+const RIGHTS = ["wines", "wedit", "places", "recipes", "lists", "invite"];
+const cleanRights = (r) => Object.fromEntries(RIGHTS.filter((k) => r && r[k] === false).map((k) => [k, false]));
 const devList = (h) => Object.entries(h.devices || {}).map(([id, d]) => ({ id, name: d.name, added: d.added, seen: d.seen || d.added }));
 
 // Bilder sendt som data-URL legges i bildelageret og erstattes med en adresse.
@@ -127,7 +132,7 @@ export default async (req, context) => {
       const d = h.devices[b.did];
       if (!d.seen || Date.now() - d.seen > 10 * 60e3) await update(b.hid, (x) => { if (x.devices[b.did]) x.devices[b.did].seen = Date.now(); }).catch(() => {});
       const inv = h.invite && h.invite.exp > Date.now() ? h.invite : null;
-      return json(200, { rev: h.rev, entries, devices: devList(h), name: h.name, invite: inv });
+      return json(200, { rev: h.rev, entries, devices: devList(h), name: h.name, invite: inv, rights: cleanRights(h.rights), admin: adminOf(h) });
     }
     if (a === "push") {
       const inc = b.entries && typeof b.entries === "object" ? b.entries : {};
@@ -153,6 +158,15 @@ export default async (req, context) => {
       });
       return json(200, { rev: out.rev, applied, conflicts });
     }
+    const isAdmin = adminOf(cur.h) === b.did, rights = cleanRights(cur.h.rights);
+    if (a === "rights") {
+      if (!isAdmin) return json(403, { message: "Bare hovedbrukeren kan endre hva husstanden kan gjøre" });
+      const r = cleanRights(b.rights);
+      await update(b.hid, (h) => { h.rights = r; });
+      return json(200, { ok: true, rights: r });
+    }
+    if ((a === "invite" || (a === "remove" && str(b.target, 20) !== b.did)) && !isAdmin && rights.invite === false) return json(403, { message: "Bare hovedbrukeren kan invitere og fjerne enheter i denne husstanden" });
+    if (a === "remove" && !isAdmin && str(b.target, 20) === adminOf(cur.h)) return json(403, { message: "Hovedbrukerens enhet kan bare fjernes fra den enheten selv" });
     if (a === "invite") {
       const inv = await newCode(b.hid);
       await update(b.hid, (h) => { h.invite = inv; });

@@ -1001,6 +1001,58 @@ a.btn { color: inherit; text-decoration: none; }
 .locopt span { flex: 1; min-width: 0; } .locopt b { display: block; font-size: 14px; } .locopt small { display: block; color: var(--muted); font-size: 12px; } .locopt em { font-style: normal; color: var(--muted); font-size: 13px; white-space: nowrap; }
 .locfilter { margin-top: 8px; } .locfilter .chip b { color: var(--ember); margin-left: 6px; font-weight: 700; }
 .loctag { display: inline-block; margin-top: 5px; font-size: 11px; line-height: 1.3; color: #f0a9b9; background: rgba(230, 138, 160, .1); border: 1px solid rgba(230, 138, 160, .25); border-radius: 999px; padding: 2px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-head .hedit { margin-left: auto; }
+#drawer.editing .d-foot { display: none; }
+.wedit { display: grid; gap: 12px; }
+.wedit select, .wedit .input { width: 100%; min-width: 0; box-sizing: border-box; }
+.wedit .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.weimg { display: flex; gap: 16px; align-items: center; }
+.weimg .pv { width: 70px; height: 140px; display: grid; place-items: center; flex: none; }
+.weimg .pv img { max-height: 140px; max-width: 70px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.6)); }
+.weimg .acts { display: grid; gap: 8px; justify-items: start; }
+.here { border-radius: 16px; border: 1px solid rgba(234, 165, 96, .45); background: linear-gradient(135deg, rgba(234, 165, 96, .16), rgba(255, 236, 218, .03)); padding: 12px 14px; display: grid; gap: 6px; margin: 14px 0 4px; text-align: left; }
+.here .k { font: 600 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+.here b { font-size: 15px; font-weight: 600; }
+.here .o { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+.here .o.me { color: var(--ink); }
+.celbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 0 12px; flex-wrap: wrap; }
+.celbar .hint { font-size: 12.5px; color: #a9dca4; display: flex; gap: 7px; align-items: center; }
+.celbar .hint::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9fd39a; box-shadow: 0 0 8px #9fd39a; flex: none; }
+.vseg { display: inline-flex; gap: 3px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: rgba(255, 236, 218, .04); }
+.vseg button { border: 0; background: none; color: var(--muted); font: 500 12.5px var(--sans); padding: 5px 13px; border-radius: 999px; cursor: pointer; }
+.vseg button[aria-pressed="true"] { background: rgba(255, 236, 218, .13); color: var(--ink); }
+.chip .cn { color: var(--ember); font-weight: 650; margin-left: 2px; }
+.olist { display: grid; gap: 14px; }
+.olh { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 6px; }
+.olh b { font: 600 11px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+.olh small { color: var(--faint); font-size: 12px; }
+.ol { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: rgba(255, 240, 225, .03); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.ol button { display: grid; grid-template-columns: minmax(92px, auto) 1fr auto; gap: 10px; width: 100%; text-align: left; align-items: center; padding: 9px 13px; border: 0; border-top: 1px solid rgba(255, 224, 196, .07); background: none; color: var(--ink); font: 400 13.5px var(--sans); cursor: pointer; }
+.ol button:first-child { border-top: 0; }
+.ol button:hover { background: rgba(255, 236, 218, .05); }
+.ol .r { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.ol .v { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.ol .v .tdot { flex: none; }
+.ol .n { color: var(--muted); font-size: 12.5px; }
+.olacts { gap: 8px; }
+body.hhno-wines [data-addvin], body.hhno-wines [data-vqty], body.hhno-wines [data-vloc], body.hhno-wines [data-mapdrink], body.hhno-wines [data-mapmove], body.hhno-wines [data-wishmove], body.hhno-wines [data-wishdel], body.hhno-wines [data-regadd], body.hhno-wines [data-regwish], body.hhno-wines [data-buywish], body.hhno-wines label:has(#rcptFile), body.hhno-wines label:has(#restoreFile),
+body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data-vmpget], body.hhno-wedit .imgsw, body.hhno-recipes #btnNew { display: none !important; }
+.hhrights { display: grid; gap: 8px; text-align: left; }
+.hhrights h4 { margin: 4px 0 0; }
+.hhrt { box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255, 240, 225, .04); width: 100%; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.hhrt span { flex: 1; display: grid; gap: 1px; }
+.hhrt b { font-size: 14px; font-weight: 600; }
+.hhrt small { color: var(--faint); font-size: 12px; }
+.hhrt .sw { width: 44px; height: 26px; border-radius: 999px; background: rgba(159, 211, 154, .85); position: relative; flex: none; transition: background .2s; }
+.hhrt .sw::after { content: ""; position: absolute; top: 3px; left: 21px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .2s; }
+.hhrt[aria-pressed="false"] .sw { background: rgba(255, 236, 218, .15); }
+.hhrt[aria-pressed="false"] .sw::after { left: 3px; background: #bcab9a; }
+.hhrt.ro { cursor: default; }
+.hhrt.ro i { font-style: normal; color: #9fd39a; font-weight: 700; }
+.hhlock { border-radius: 14px; border: 1px dashed var(--line); padding: 10px 12px; display: grid; gap: 3px; text-align: left; }
+.hhlock b { font-size: 13px; }
+.hhlock p { margin: 0; font-size: 12.5px; color: var(--muted); }
+.hhcrown { font-size: 11px; color: var(--ember); border: 1px solid rgba(234, 165, 96, .4); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-weight: 500; white-space: nowrap; }
 /* lagerstatus + flytting */
 .stag { display: inline-block; margin: 5px 0 0 4px; font-size: 11px; line-height: 1.3; color: #a9dca4; background: rgba(159, 211, 154, .1); border: 1px solid rgba(159, 211, 154, .3); border-radius: 999px; padding: 2px 8px; white-space: nowrap; width: max-content; justify-self: start; align-self: start; }
 .stag.z { color: var(--muted); background: rgba(255, 240, 225, .04); border-color: var(--line); }
@@ -1410,6 +1462,19 @@ const todayIdx = () => (new Date().getDay() + 6) % 7;
 const isoDate = (d = new Date()) => d.toISOString().slice(0, 10);
 const nbDate = (iso) => { const [y, m, d] = iso.split("-"); return `${+d}.${+m}.${y.slice(2)}`; };
 
+/* ---------- søk: presist og forutsigbart ---------- */
+// Alle ordene må treffe. Tall må stemme helt («4» treffer ikke 14 eller 2024). Korte ord (1–3 tegn) må stå først i et ord,
+// lengre ord kan stå inni sammensatte ord («laks» finner «røkelaks»). Aksenter teller ikke (é = e), men æ, ø og å beholdes.
+const qn = (s) => String(s == null ? "" : s).toLowerCase().replace(/[éèêë]/g, "e").replace(/[àáâä]/g, "a").replace(/[íìî]/g, "i").replace(/[óòô]/g, "o").replace(/[úùûü]/g, "u").replace(/ç/g, "c").replace(/ñ/g, "n").replace(/[’'`]/g, "'");
+const qTerms = (q) => qn(q).split(/[\s,;]+/).map((t) => t.replace(/^[«"(]+|[»").:!?]+$/g, "")).filter(Boolean);
+const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const QW = "a-z0-9æøå";
+function qHit(hay, t) {
+  if (/^\d+$/.test(t)) return new RegExp(`(^|[^0-9])${t}([^0-9]|$)`).test(hay);
+  if (t.length < 4) return new RegExp(`(^|[^${QW}])${reEsc(t)}`).test(hay);
+  return hay.includes(t);
+}
+const qMatch = (hay, terms) => terms.every((t) => qHit(hay, t));
 const ill = (n, sz = 18) => `<svg class="ill" width="${sz}" height="${sz}" aria-hidden="true"><use href="#ic-${n}"/></svg>`;
 // Vinglass etter type: rødvin, hvitvin, rosé, musserende, dessertvin, sterkvin, sider
 const wineIc = (t) => { t = String(t || "").toLowerCase(); return "w-" + (/rød/.test(t) ? "red" : /rosé|rose/.test(t) ? "rose" : /muss|champ|perl|crémant|cremant|prosecco|cava/.test(t) ? "spark" : /sider|cider/.test(t) ? "cider" : /sterk|port|sherry|madeira/.test(t) ? "port" : /dessert|søt/.test(t) ? "sweet" : /hvit/.test(t) ? "white" : "red"); };
@@ -1472,7 +1537,7 @@ function rebuild() {
   BOOK = { sections: secs }; R = []; BY = {};
   secs.forEach((s) => s.recipes.forEach((r) => {
     r.min = minutes(r.tid); r.tips = r.tips || [];
-    r.hay = (r.title + " " + s.name + " " + r.ingredients.map((x) => x[1]).join(" ")).toLowerCase();
+    r.hay = qn(r.title + " " + s.name + " " + r.ingredients.map((x) => x[1]).join(" "));
     R.push(r); BY[r.id] = r;
   }));
 }
@@ -1920,7 +1985,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const NEWS_ID = WEBAPP ? "2026-12-03" : "2026-11-25";
+const NEWS_ID = WEBAPP ? "2026-12-03b" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
 const APPURL = WEBAPP ? location.origin + "/" : "https://claude.ai/artifact/87euqhuMEw6PK3QF8TCziv";
@@ -2019,10 +2084,10 @@ function renderStats() {
 /* ---------- nyheter: vises én gang for dem som brukte appen fra før ---------- */
 // «Nytt i appen» viser bare det som er nytt i siste oppdatering (NEWS_ID). Bytt ut listen ved neste oppdatering.
 const NEWS = WEBAPP ? [
-  ["cart", "Er vinen på lager?", "Velg ditt vinmonopol øverst i vinkjelleren – «Finn nærmeste butikk» eller søk. Da ser du hvor mange flasker butikken har av vinene dine, ønskene dine og forslagene til rettene."],
-  ["search", "Skann strekkoden", "Legg til vin ved å skanne strekkoden på flaska eller skrive inn tallene. Årgang, druer, farge, lukt og smak hentes fra Vinmonopolet."],
-  ["bottle", "Flaskebilder uten hvit bakgrunn", "Nye flaskebilder fra Vinmonopolet klippes fri automatisk. Liker du originalen bedre, trykker du «Bruk originalbildet» på vinkortet."],
-  ["fridge", "Jeg finner på noe", "Finner du ingen retter i kokeboka med det du har i kjøleskapet, kan jeg foreslå 2–3 retter laget av akkurat det du har."],
+  ["house", "Dere bestemmer i husstanden", "Alle i husstanden kan det samme. Den som opprettet husstanden kan skru av enkeltting for de andre – under «Om» → husstanden → «Hva kan husstanden gjøre?»."],
+  ["search", "Søket treffer presist", "Skriv «rad 4», «hylle 3» eller «rad 4 plass 6» i vinkjelleren – du får bare det som ligger der. Typefiltrene viser hvor mange flasker du har av hver sort."],
+  ["bottle", "Liste over hvor vinene ligger", "Trykk «Liste» i vinkjelleren for å se alle flaskene sted for sted og rad for rad. Skriv den ut eller del den."],
+  ["wineglass", "Endre eller slett en vin", "Trykk «Endre» øverst på vinkortet for å rette navn, årgang, pris eller bilde. Åpner du vinen fra en plass i kartet, ser du hvilken flaske du valgte – «1 av totalt 3»."],
 ] : [
   ["chefhat", "Jeg er alltid nederst på skjermen", "Trykk på meg når som helst – også midt i en oppskrift."],
   ["fridge", "Hva har du i kjøleskapet?", "Trykk «Hva har jeg?» over oppskriftene, så finner jeg retter du kan lage."],
@@ -2112,8 +2177,7 @@ function matches(r) {
   if (F.mine && !r.mine) return false;
   if (F.recent && !(S.cooked[r.id] || []).some((x) => Date.parse(x) >= Date.now() - 30 * 864e5)) return false;
   if (F.q) {
-    const words = F.q.toLowerCase().split(/[\s,]+/).filter(Boolean);
-    return words.every((w) => r.hay.includes(w));
+    return qMatch(r.hay, qTerms(F.q));
   }
   return true;
 }
@@ -2931,7 +2995,7 @@ const TOOLS0 = [
   { name: "lag_menykort", description: "Lag et menykort i appens menykort-bygger, i samme design som Mortens eget menykort. Bruk når brukeren vil ha meny/menykort til et selskap. Etterpå: skriv [[menykort]] i svaret, så får brukeren en knapp som åpner kortet.", inputSchema: { type: "object", properties: { overskrift: { type: "string", description: "F.eks. 'En kveld hos Kari & Ola'" }, dato: { type: "string", description: "YYYY-MM-DD" }, aperitiff: { type: "object", properties: { navn: { type: "string" }, beskrivelse: { type: "string" } } }, retter: { type: "array", items: { type: "object", properties: { type: { type: "string", description: "Forrett, Hovedrett, Dessert …" }, oppskrift_id: { type: "string" }, tittel: { type: "string" }, beskrivelse: { type: "string", description: "10–22 ord om tilbehør og smaker" }, vin: { type: "string" }, vin_beskrivelse: { type: "string", description: "drue · område · smak" }, vintype: { type: "string", enum: ["red", "white", "sweet"] } } } }, hilsen: { type: "string" } }, required: ["retter"] },
     execute: (a) => { mk = mkDefault(); if (a.overskrift) mk.title = a.overskrift; if (a.dato) mk.date = a.dato; if (a.hilsen) mk.greet = a.hilsen; if (a.aperitiff && a.aperitiff.navn) { mk.apName = a.aperitiff.navn; mk.apDesc = a.aperitiff.beskrivelse || ""; } mk.courses = (a.retter || []).slice(0, 6).map((r) => { const rr = BY[r.oppskrift_id]; return { label: r.type || "", rid: rr ? rr.id : "", title: r.tittel || (rr && rr.title) || "", desc: r.beskrivelse || mkAutoDesc(rr), wine: r.vin || "", wdesc: r.vin_beskrivelse || "", wtype: r.vintype || "" }; }); mkSave(); return "Menykortet er lagt inn med " + mk.courses.length + " retter. Skriv [[menykort]] i svaret så brukeren kan åpne det."; } },
   { name: "sok_oppskrifter", description: "Søk i kokeboka etter ord i tittel, ingredienser eller kapittel. Flere ord gir treff som inneholder flest av ordene. Returnerer opptil 12 treff med id, tittel, kapittel og tid.", inputSchema: { type: "object", properties: { sok: { type: "string", description: "Søkeord, f.eks. 'kylling ris' eller 'dessert'" } }, required: ["sok"] },
-    execute: ({ sok }) => { const w = String(sok || "").toLowerCase().split(/[\s,]+/).filter(Boolean); return R.map((r) => ({ r, s: w.filter((x) => r.hay.includes(x)).length })).filter((x) => x.s).sort((a, b) => b.s - a.s).slice(0, 12).map(({ r, s }) => ({ id: r.id, tittel: r.title, kapittel: r.chapter, tid: r.tid, treff: s })); } },
+    execute: ({ sok }) => { const w = String(sok || "").toLowerCase().split(/[\s,]+/).filter(Boolean); return R.map((r) => ({ r, s: w.map(qn).filter((x) => qHit(r.hay, x)).length })).filter((x) => x.s).sort((a, b) => b.s - a.s).slice(0, 12).map(({ r, s }) => ({ id: r.id, tittel: r.title, kapittel: r.chapter, tid: r.tid, treff: s })); } },
   { name: "hent_oppskrift", description: "Hent hele oppskriften (ingredienser, fremgangsmåte, tips) for en id som 'opp12'.", inputSchema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
     execute: ({ id }) => { const r = BY[id]; if (!r) throw new Error("Fant ingen oppskrift med id " + id); return recipeText(r); } },
   { name: "alle_oppskrifter", description: "Liste over alle oppskriftene i boka med id, tittel, kapittel og tid i minutter.", inputSchema: { type: "object", properties: {} },
@@ -2942,12 +3006,12 @@ const TOOLS0 = [
     execute: ({ sok }) => { const w = String(sok || "").toLowerCase().split(/[\s,]+/).filter(Boolean); return WINES.filter((x) => x.qty > 0 && (!w.length || w.some((t) => JSON.stringify(x).toLowerCase().includes(t)))).slice(0, 30).map((x) => ({ navn: x.name, årgang: x.vintage, type: x.type, distrikt: [x.country, x.district, x.sub].filter(Boolean).join(", "), druer: x.grapes, stil: x.style, passer_til: x.pairing, karakter: x.rating, kommentar: x.comment, antall: x.qty, pris: x.price, lukt: x.smell, smak: x.taste, produsent: x.producer })); } },
   { name: "sok_vinmonopolet", description: "Søk i hele Vinmonopolets vinsortiment (ca. 27 700 produkter) – også viner som verken Morten eller brukeren har. Søk på navn, land, område, drue, stil eller hva vinen passer til (f.eks. 'lam', 'Barolo', 'fisk', 'Champagne'). Filtrer på type og pris. Returnerer opptil 12 treff med pris, stil, «passer til», utvalg og lenke til Vinmonopolet. Basisutvalget finnes i de fleste butikker.", inputSchema: { type: "object", properties: { sok: { type: "string", description: "Søkeord, flere ord må alle passe" }, type: { type: "string", enum: ["Rødvin", "Hvitvin", "Rosévin", "Musserende", "Perlende", "Sterkvin"] }, min_pris: { type: "number" }, maks_pris: { type: "number" } } },
     execute: async ({ sok, type, min_pris, maks_pris }) => {
-      await loadReg(); const T = REGV.tabs, words = String(sok || "").toLowerCase().split(/[\s,]+/).filter(Boolean), basis = T.sel.indexOf("Basisutvalget");
+      await loadReg(); const T = REGV.tabs, words = qTerms(sok), basis = T.sel.indexOf("Basisutvalget");
       const hits = [];
       for (const x of REGV.rows) {
         if (!x[9] || !x[2]) continue; if (type && T.cat[x[4]] !== type) continue;
         if (min_pris && x[2] < min_pris) continue; if (maks_pris && x[2] > maks_pris) continue;
-        if (words.length && !words.every((w) => x.hay.includes(w))) continue;
+        if (words.length && !qMatch(x.hay, words)) continue;
         hits.push(x);
       }
       hits.sort((a, b) => (b[8] === basis) - (a[8] === basis) || (b[11] + b[12]) - (a[11] + a[12]));
@@ -3382,7 +3446,7 @@ let CEL = { wines: {}, wish: {}, places: {} };
 try { const raw = JSON.parse(localStorage.getItem(LSV) || "null"); if (raw && (raw.wines || raw.places)) CEL = { wines: raw.wines || {}, wish: raw.wish || {}, places: raw.places || {} }; } catch (e) {}
 const PNORM = { "Lam": "Lam og sau", "Aperitif": "Aperitiff" };
 const PCATS = ["Storfe", "Lam og sau", "Storvilt", "Småvilt", "Lyst kjøtt", "Svin", "Fisk", "Skalldyr", "Grønnsaker", "Ost", "Dessert", "Aperitiff"];
-const cv = { tab: "kjeller", q: "", type: "", food: "", add: { q: "", type: "", mode: "kjeller", manual: false, img: "", si: -1 } };
+const cv = { view: (() => { try { return localStorage.getItem("mk-kjellervisning") || "kort"; } catch (e) { return "kort"; } })(), tab: "kjeller", q: "", type: "", food: "", add: { q: "", type: "", mode: "kjeller", manual: false, img: "", si: -1 } };
 let REGV = null, REGP = null, REGM = null;
 function persistCel() { try { localStorage.setItem(LSV, JSON.stringify(CEL)); return true; } catch (e) { return false; } }
 async function celSave(kind, doc) {
@@ -3407,7 +3471,7 @@ function loadReg() {
   if (REGV) return Promise.resolve(REGV);
   if (REGP) return REGP;
   REGP = fetch("vinregister.json").then((r) => r.json()).then((m) => { REGM = m; return fetch(m.data); }).then((r) => r.json()).then((d) => {
-    d.rows.forEach((r) => { r.hay = (r[1] + " " + (d.tabs.country[r[5]] || "") + " " + (d.tabs.district[r[6]] || "") + " " + (d.tabs.sub[r[7]] || "") + " " + (d.tabs.cat[r[4]] || "") + " " + (r[15] >= 0 ? d.tabs.st[r[15]] : "") + " " + d.tabs.p.filter((_, b) => (r[16] >> b) & 1).join(" ")).toLowerCase(); });
+    d.rows.forEach((r) => { r.hay = qn(r[0] + " " + r[1] + " " + regGrapes(r, d.tabs) + " " + (d.tabs.country[r[5]] || "") + " " + (d.tabs.district[r[6]] || "") + " " + (d.tabs.sub[r[7]] || "") + " " + (d.tabs.cat[r[4]] || "") + " " + (r[15] >= 0 ? d.tabs.st[r[15]] : "") + " " + d.tabs.p.filter((_, b) => (r[16] >> b) & 1).join(" ")); });
     REGV = d; return d;
   }).catch((e) => { REGP = null; throw e; });
   return REGP;
@@ -3449,13 +3513,23 @@ function regToWine(r) {
 const MC = () => !!CAP.isOwner && !WEBAPP; // Claude-versjonen: Mortens kjeller kommer fra vinkjeller-appen. Webappen: alle (også Morten) har sin egen kjeller.
 const isOwnerCellar = () => MC();
 // Lagringssteder (vinskap, reoler …) settes opp av den som opprettet husstanden – og av enheter med eierkoden. De andre plasserer og tar ut flasker.
-function canPlaces() {
-  if (!WEBAPP || WEBOWNER) return true;
-  const g = window.MKHH && window.MKHH.get(); if (!g || !(g.devices || []).length) return true;
-  const first = g.devices.slice().sort((a, b) => (a.added || 0) - (b.added || 0))[0];
-  return !first || first.id === g.did;
+// ---------- rettigheter i husstanden ----------
+// Alle i husstanden kan det samme som hovedbrukeren (enheten som opprettet den). Hovedbrukeren kan skru av enkeltting for de andre.
+const HH_RIGHTS = [["wines", "Legge til og ta ut viner", "Kjøp, «drakk en», plassere flasker og ønskelista", "legge til og ta ut viner"],
+  ["wedit", "Endre og slette viner", "Navn, årgang, pris, bilde – og «Slett vinen»", "endre og slette viner"],
+  ["places", "Lage og endre lagringssteder", "Vinskap, reoler, kasser og kartene", "lage og endre lagringssteder"],
+  ["recipes", "Egne oppskrifter", "Legge til, endre og slette", "legge til og endre egne oppskrifter"],
+  ["lists", "Handleliste, ukemeny og menykort", "", "endre handlelisten, ukemenyen og menykortet"],
+  ["invite", "Invitere og fjerne enheter", "", "invitere og fjerne enheter"]];
+function canHH(k) {
+  if (!WEBAPP) return true;
+  const g = window.MKHH && window.MKHH.get(); if (!g || g.isAdmin) return true;
+  return !(g.rights && g.rights[k] === false);
 }
-const PLACES_NO = "Lagringsstedene settes opp av den som opprettet husstanden.";
+function hhAdminName() { const g = window.MKHH && window.MKHH.get(); const d = g && (g.devices || []).find((x) => x.id === g.admin); return d ? String(d.name || "").split(/\s+[–-]\s+/)[0] || "Hovedbrukeren" : "Hovedbrukeren"; }
+const hhNoMsg = (k) => { const r = HH_RIGHTS.find((x) => x[0] === k); return `I denne husstanden er det bare ${hhAdminName()} som kan ${r ? r[3] : "gjøre dette"}.`; };
+const canPlaces = () => canHH("places");
+const PLACES_NO_F = () => hhNoMsg("places");
 function myWines() { return Object.values(CEL.wines).sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))); }
 function cellarList() { return isOwnerCellar() ? WINES.map((w) => ({ ...w, _m: true })) : myWines(); }
 function recipesForPairing(pairing, n = 6) {
@@ -3684,6 +3758,59 @@ function renderCellar() {
     <div id="celBody"></div>`;
   renderCelBody();
 }
+// ---------- listevisning: alle flaskene sted for sted, rad for rad ----------
+function celListRows(shown, pl, loc) {
+  const by = new Map(), free = [];
+  shown.forEach((w) => {
+    (w.locs || []).forEach((l, li) => {
+      if (!(l.n > 0) || (pl && pl !== "__ingen" && l.s !== pl) || pl === "__ingen" || (loc.on && !locMatch(l, loc))) return;
+      if (!by.has(l.s)) by.set(l.s, []);
+      by.get(l.s).push({ w, l, li, n: loc.on && loc.slot != null ? 1 : +l.n || 0 });
+    });
+    const f = locFree(w); if (f > 0 && !loc.on && (!pl || pl === "__ingen")) free.push({ w, n: f });
+  });
+  const key = (x) => [isNaN(shelfNo(x.l.h)) ? 999 : shelfNo(x.l.h), x.l.bak ? 1 : 0, parseSlots(x.l.p)[0] || 0];
+  const groups = [...by.entries()].sort((a, b) => a[0].localeCompare(b[0], "nb")).map(([s, rows]) => ({ s, rows: rows.sort((a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.w.name.localeCompare(b.w.name, "nb"); }) }));
+  return { groups, free };
+}
+const wName = (w) => w.name + (w.vintage && !String(w.name).includes(String(w.vintage)) ? " " + w.vintage : "");
+function celListHtml(shown, pl, loc) {
+  const { groups, free } = celListRows(shown, pl, loc);
+  if (!groups.length && !free.length) return `<p class="muted">${shown.length ? "Ingen av vinene har plass her." : "Ingen viner passer søket."}</p>`;
+  const sum = (a) => a.reduce((t, x) => t + x.n, 0);
+  const g = groups.map(({ s, rows }) => `<div class="olg"><div class="olh"><b>${esc(s)}</b><small>${sum(rows)} fl.</small></div><div class="ol">${rows.map((x) => `<button type="button" data-vin="${esc(x.w.id)}" data-vli="${x.li}"><span class="r">${esc(locLabel(x.l))}</span><span class="v"><i class="tdot" style="background:${wineCol(x.w)}"></i>${esc(wName(x.w))}</span><span class="n">${x.n}</span></button>`).join("")}</div></div>`).join("");
+  const f = free.length ? `<div class="olg"><div class="olh"><b>Uten plass</b><small>${sum(free)} fl.</small></div><div class="ol">${free.map((x) => `<button type="button" data-vin="${esc(x.w.id)}"><span class="r">–</span><span class="v"><i class="tdot" style="background:${wineCol(x.w)}"></i>${esc(wName(x.w))}</span><span class="n">${x.n}</span></button>`).join("")}</div></div>` : "";
+  return `<div class="olist">${g}${f}<div class="row olacts"><button class="btn small" type="button" data-clprint="1">Skriv ut / lagre PDF</button><button class="btn small" type="button" data-clshare="1">Del som tekst</button></div></div>`;
+}
+function celListText(shown, pl, loc) {
+  const { groups, free } = celListRows(shown, pl, loc);
+  return groups.map(({ s, rows }) => s + "\n" + rows.map((x) => `  ${locLabel(x.l)}: ${wName(x.w)} (${x.n} fl.)`).join("\n")).concat(free.length ? ["Uten plass\n" + free.map((x) => `  ${wName(x.w)} (${x.n} fl.)`).join("\n")] : []).join("\n\n");
+}
+function celListPrint(shown, pl, loc) {
+  const { groups, free } = celListRows(shown, pl, loc);
+  const tbl = (title, rows, lab) => `<h2>${esc(title)} <small>${rows.reduce((t, x) => t + x.n, 0)} fl.</small></h2><table><tr><th>Plass</th><th>Vin</th><th>Type</th><th>Fl.</th></tr>${rows.map((x) => `<tr><td>${esc(lab(x))}</td><td>${esc(wName(x.w))}</td><td>${esc(x.w.type || "")}</td><td>${x.n}</td></tr>`).join("")}</table>`;
+  const html = `<!doctype html><html lang="nb"><head><meta charset="utf-8"><${"title"}>Vinkjelleren – plasseringer</${"title"}><style>body{font:12px/1.4 system-ui,sans-serif;color:#222;margin:24px}h1{font:600 20px Georgia,serif;margin:0 0 4px}p{margin:0 0 16px;color:#666}h2{font:600 14px Georgia,serif;margin:18px 0 6px}h2 small{font:400 12px system-ui;color:#777}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #ddd}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#777}td:last-child,th:last-child{text-align:right;width:40px}tr{break-inside:avoid}</style></head><body><h1>Vinkjelleren – plasseringer</h1><p>${esc(new Date().toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" }))}${cv.q.trim() ? " · søk: " + esc(cv.q.trim()) : ""}${cv.type ? " · " + esc(cv.type) : ""}</p>${groups.map((gr) => tbl(gr.s, gr.rows, (x) => locLabel(x.l))).join("")}${free.length ? tbl("Uten plass", free, () => "–") : ""}</body></html>`;
+  const f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0"; document.body.appendChild(f);
+  f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
+  setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast("Klarte ikke å åpne utskrift"); } setTimeout(() => f.remove(), 60000); }, 300);
+}
+// ---------- kjellersøk: forstår «rad 4», «hylle 3», «plass 6», «rad 4 plass 6» og «bak» ----------
+function celQuery(q) {
+  const t = qTerms(q), loc = { row: null, slot: null, back: false }, rest = [];
+  for (let i = 0; i < t.length; i++) {
+    const w = t[i], m = /^(rad|hylle|plass|nr)\.?(\d+)?$/.exec(w);
+    if (m && (m[2] || /^\d+$/.test(t[i + 1] || ""))) { const n = +(m[2] || t[++i]); if (m[1] === "plass" || m[1] === "nr") loc.slot = n; else loc.row = n; continue; }
+    if (w === "bak" || w === "bakerst") { loc.back = true; continue; }
+    rest.push(w);
+  }
+  loc.on = loc.row != null || loc.slot != null || loc.back;
+  loc.txt = [loc.row != null ? "rad " + loc.row : "", loc.slot != null ? "plass " + loc.slot : "", loc.back ? "bak" : ""].filter(Boolean).join(" ");
+  return { terms: rest, loc };
+}
+const locMatch = (l, loc) => (loc.row == null || shelfNo(l.h) === loc.row) && (loc.slot == null || locSlots(l).includes(loc.slot)) && (!loc.back || !!l.bak);
+const wineHay = (w) => qn([w.name, w.vmpName, w.producer, w.type, w.vintage, w.country, w.district, w.sub, w.grapes, w.style, w.note, w.comment, w.code, (w.locs || []).map((l) => l.s + " " + (l.note || "")).join(" ")].filter(Boolean).join(" "));
+// flasker av vinen i det valgte stedet (eller i hele kjelleren)
+const bottlesIn = (w, pl) => (!pl ? w.qty || 0 : pl === "__ingen" ? locFree(w) : (w.locs || []).filter((l) => l.s === pl).reduce((a, l) => a + (+l.n || 0), 0));
 function renderCelBody() {
   const el = $("#celBody"); if (!el) return;
   if (SHOP_ON() && !isOwnerCellar()) stockWant(myWines().map(vmpCodeOf).concat(Object.values(CEL.wish).map(vmpCodeOf)));
@@ -3695,12 +3822,21 @@ function renderCelBody() {
     const inPlace = (w) => !pl || (pl === "__ingen" ? (w.qty || 0) > 0 && locFree(w) > 0 : (w.locs || []).some((l) => l.s === pl && l.n > 0));
     const freeN = places.length ? list.reduce((a, w) => a + locFree(w), 0) : 0;
     const placeChips = places.length ? `<div class="chips noscroll locfilter"><button class="chip" type="button" data-cplace="" aria-pressed="${!pl}">Alle steder</button>${places.map((p) => `<button class="chip" type="button" data-cplace="${esc(p.s)}" aria-pressed="${pl === p.s}">${esc(p.s)}<b>${p.bottles}</b></button>`).join("")}${freeN ? `<button class="chip" type="button" data-cplace="__ingen" aria-pressed="${pl === "__ingen"}">Uten plass<b>${freeN}</b></button>` : ""}${owner || !canPlaces() ? "" : `<button class="chip" type="button" data-ladmin="1" aria-label="Administrer lagringssteder" title="Administrer lagringssteder">${icon("edit", 14)}</button>`}</div>` : "";
-    const shown = list.filter((w) => passF(w) && inPlace(w) && (!cv.type || w.type === cv.type) && (!q || q.split(/\s+/).filter(Boolean).every((word) => [w.name, w.country, w.district, w.sub, w.grapes, w.note, w.comment, locHay(w)].join(" ").toLowerCase().includes(word))))
-      .sort((a, b) => ((b.qty || 0) > 0) - ((a.qty || 0) > 0) || (b.rating || 0) - (a.rating || 0));
+    const cq = celQuery(cv.q), loc = cq.loc;
+    const hitLocs = (w) => (w.locs || []).filter((l) => l.n > 0 && (!pl || pl === "__ingen" || l.s === pl) && locMatch(l, loc));
+    const base = list.filter((w) => passF(w) && inPlace(w) && (!cq.terms.length || qMatch(wineHay(w), cq.terms)) && (!loc.on || (pl !== "__ingen" && hitLocs(w).length)));
+    const shown = base.filter((w) => !cv.type || w.type === cv.type).sort((a, b) => ((b.qty || 0) > 0) - ((a.qty || 0) > 0) || (b.rating || 0) - (a.rating || 0));
+    const nb = (w) => (loc.on ? hitLocs(w).reduce((a, l) => a + (loc.slot != null ? 1 : +l.n || 0), 0) : bottlesIn(w, pl));
+    const tcount = {}; base.forEach((w) => { tcount[w.type] = (tcount[w.type] || 0) + nb(w); });
+    const allN = base.reduce((a, w) => a + nb(w), 0), shownN = shown.reduce((a, w) => a + nb(w), 0);
+    const narrowed = cv.q.trim() || cv.type || pl || fActive() > 0;
+    const sumLine = narrowed ? `<span class="hint">${shown.length} ${shown.length === 1 ? "vin" : "viner"} · ${shownN} ${shownN === 1 ? "flaske" : "flasker"}${loc.on ? " på " + esc(loc.txt) : ""}${pl && pl !== "__ingen" ? " i " + esc(pl) : pl === "__ingen" ? " uten plass" : ""}</span>` : `<span class="hint">${shown.length} viner · ${shownN} flasker</span>`;
+    const lm = cv.view === "liste"; cv._last = { shown, pl, loc };
     el.innerHTML = list.length ? `<div class="cel-tools"><label class="search"><svg width="18" height="18"><use href="#i-search"/></svg><input id="celQ" type="search" placeholder="${places.length ? "Søk i kjelleren … f.eks. «hylle 3»" : "Søk i kjelleren …"}" value="${esc(cv.q)}" autocomplete="off"></label>${placeChips}
-        <div class="row" style="flex-wrap:nowrap;gap:8px;min-width:0"><div class="chips noscroll" style="flex:1;min-width:0"><button class="chip" type="button" data-ctype="" aria-pressed="${!cv.type}">Alle</button>${types.map((t) => `<button class="chip" type="button" data-ctype="${esc(t)}" aria-pressed="${cv.type === t}"><i class="tdot" style="background:${WCOL[t] || BCOL[t] || "#9a98a5"}"></i>${esc(t)}</button>`).join("")}</div><button class="chip" type="button" data-cfilter="1" aria-pressed="${cv.f.open || fActive() > 0}">Filter${fActive() ? ` <span class="badge" data-n="1">${fActive()}</span>` : ""}</button></div>${cv.f.open ? filterPanel(list) : ""}</div>
-      ${pl && pl !== "__ingen" && hasMap(placeByName(pl)) ? locMapCard(placeByName(pl)) : ""}
-      <div class="vgrid">${shown.map((w) => vcard(w, pl)).join("") || `<p class="muted">Ingen viner passer søket.</p>`}</div>`
+        <div class="row" style="flex-wrap:nowrap;gap:8px;min-width:0"><div class="chips noscroll" style="flex:1;min-width:0"><button class="chip" type="button" data-ctype="" aria-pressed="${!cv.type}">Alle<b class="cn">${allN}</b></button>${types.map((t) => `<button class="chip" type="button" data-ctype="${esc(t)}" aria-pressed="${cv.type === t}"><i class="tdot" style="background:${WCOL[t] || BCOL[t] || "#9a98a5"}"></i>${esc(t)}<b class="cn">${tcount[t] || 0}</b></button>`).join("")}</div><button class="chip" type="button" data-cfilter="1" aria-pressed="${cv.f.open || fActive() > 0}">Filter${fActive() ? ` <span class="badge" data-n="1">${fActive()}</span>` : ""}</button></div>${cv.f.open ? filterPanel(list) : ""}</div>
+      <div class="celbar">${sumLine}<div class="seg vseg" role="group" aria-label="Visning"><button type="button" data-cview="kort" aria-pressed="${!lm}">Kort</button><button type="button" data-cview="liste" aria-pressed="${lm}">Liste</button></div></div>
+      ${!lm && pl && pl !== "__ingen" && hasMap(placeByName(pl)) ? locMapCard(placeByName(pl)) : ""}
+      ${lm ? celListHtml(shown, pl, loc, hitLocs) : `<div class="vgrid">${shown.map((w) => vcard(w, pl, loc.on ? hitLocs(w) : null)).join("") || `<p class="muted">Ingen viner passer søket.</p>`}</div>`}`
       : `<div class="empty"><h3>Kjelleren din er tom</h3><p>Søk blant alle vinene til Vinmonopolet og legg dem til med ett trykk, eller registrer en vin selv med bilde av flasken.</p><button class="btn primary" type="button" data-addvin="kjeller">${icon("plus", 16)}Legg til din første vin</button></div>`;
     const qi = $("#celQ"); if (qi) qi.oninput = () => { cv.q = qi.value; const pos = qi.selectionStart; renderCelBody(); const n = $("#celQ"); n.focus(); n.setSelectionRange(pos, pos); };
   } else if (cv.tab === "statistikk") {
@@ -3726,9 +3862,9 @@ function renderCelBody() {
         : `<div class="empty"><h3>Ønskelista er tom</h3><p>Søk i vinregisteret og trykk «Ønske» på viner du vil prøve.</p></div>`}`;
   }
 }
-function vcard(w, pl) {
+function vcard(w, pl, hits) {
   const where = [w.country, w.district].filter(Boolean).join(" · ");
-  const ls = (w.locs || []).filter((l) => l.n > 0 && (!pl || pl === "__ingen" || l.s === pl));
+  const ls = hits || (w.locs || []).filter((l) => l.n > 0 && (!pl || pl === "__ingen" || l.s === pl));
   const ltag = pl === "__ingen" ? `<span class="loctag">${locFree(w)} fl. uten plass</span>` : ls.length ? `<span class="loctag">${esc(pl ? locLabel(ls[0]) : ls[0].s + " · " + locLabel(ls[0]))}${ls.length > 1 ? ` +${ls.length - 1}` : ""}</span>` : "";
   return `<button class="vcard ${(w.qty || 0) > 0 ? "" : "empty0"}" type="button" ${w._m ? `data-wine="${esc(w.id)}"` : `data-vin="${esc(w.id)}"`}>
     <span class="vb" style="--wc:${WCOL[w.type] || BCOL[w.type] || "#9a98a5"}">${bottleOf(w, 150)}</span><span class="qb">${(w.qty || 0) > 0 ? `${w.qty} fl.` : "Tom"}</span>
@@ -3737,8 +3873,65 @@ function vcard(w, pl) {
 }
 // ---------- egen vin: panel ----------
 const myv = { id: null };
+// «Du valgte»: åpnet fra en plass i kartet eller en linje i lista – vis at dette er én av flere flasker
+function wineHere(w) {
+  const f = myv.from; if (!f || !(w.qty > 0)) return "";
+  let li = -1, label = "", here = 0, place = null, slot = "";
+  if (f.slot) {
+    place = placeDocs().find((p) => p.id === f.place); const o = place && placeOcc(place).occ.get(f.slot);
+    if (!o || o.w.id !== w.id) return ""; li = o.li; slot = f.slot; here = 1;
+    const { r, c, back } = slotParse(f.slot); label = (place.kind === "kasse" ? "Plass " + c : PLACE_KINDS[place.kind].rowWord + " " + r + " · plass " + c) + (back ? " · bak" : "");
+  } else if (f.li != null && w.locs && w.locs[f.li]) { li = f.li; const l = w.locs[li]; here = l.n; label = locLabel(l); place = placeByName(l.s); }
+  else return "";
+  const l0 = w.locs[li], free = locFree(w);
+  const others = (w.locs || []).map((l, i) => ({ l, i })).filter((x) => x.l.n > 0);
+  return `<div class="here"><span class="k">Du valgte</span><b>${esc(label)} – ${here} av totalt ${w.qty} ${w.qty === 1 ? "flaske" : "flasker"}</b>
+    ${others.length > 1 || free ? others.map((x) => `<div class="o${x.i === li ? " me" : ""}"><span>${x.i === li ? "● " : ""}${esc(x.l.s !== l0.s ? x.l.s + " · " : "")}${esc(locLabel(x.l))}</span><span>${x.l.n} fl.</span></div>`).join("") + (free ? `<div class="o"><span>Uten fast plass</span><span>${free} fl.</span></div>` : "") : ""}
+    <div class="row" style="gap:8px;margin-top:4px">${canHH("wines") ? `<button class="btn small primary" type="button" data-heredrink="${slot ? "s" : "l"}">Drakk denne flasken</button>` : ""}${place && hasMap(place) ? `<button class="btn small" type="button" data-vmap="${esc(place.id)}">Vis i ${esc(PLACE_KINDS[place.kind].label.toLowerCase())}en</button>` : ""}</div></div>`;
+}
+async function hereDrink() {
+  const w = CEL.wines[myv.id], f = myv.from; if (!w || !f) return;
+  if (f.slot) { const pl = placeDocs().find((p) => p.id === f.place); if (pl) await mapDrink(pl, f.slot); }
+  else if (f.li != null && w.locs[f.li]) { const from = locTakeOne(w, f.li); w.qty = Math.max(0, (w.qty || 0) - 1); locClamp(w); (w.drunk = w.drunk || []).push({ d: new Date().toISOString().slice(0, 10), ...(from ? { s: from } : {}) }); await celSave("wines", w); toast(w.qty ? "Skål! Én flaske mindre" : "Skål! Det var den siste"); }
+  myv.from = null; renderMyWine(); if (view.page === "cellar") renderCellar();
+}
+// ---------- endre vinen ----------
+const WTYPE_LIST = ["Rødvin", "Hvitvin", "Rosévin", "Musserende", "Perlende", "Dessertvin", "Sterkvin", "Sider"];
+function renderWineEdit(w, d) {
+  const e = myv.ed || (myv.ed = { img: w.img || "" });
+  const f = (id, lab, v, extra = "") => `<label class="fld"><span>${lab}</span><input class="input" id="we_${id}" value="${esc(v == null ? "" : String(v))}" ${extra}></label>`;
+  const types = WTYPE_LIST.includes(w.type) || !w.type ? WTYPE_LIST : [w.type].concat(WTYPE_LIST);
+  d.innerHTML = `<div class="form wedit">
+    <div class="weimg"><span class="pv">${e.img ? `<img src="${esc(e.img)}" alt="">` : bottleOf({ ...w, img: "" }, 130)}</span><div class="acts"><label class="btn small">${icon("plus", 15)}Nytt bilde<input type="file" accept="image/*" id="weFile" hidden></label>${VMP_ON && vmpCodeOf(w) ? `<button class="btn small" type="button" data-weimg="vmp">Bruk Vinmonopolets bilde</button>` : ""}${e.img ? `<button class="btn small" type="button" data-weimg="none">Fjern bildet</button>` : ""}</div></div>
+    ${f("name", "Navn", w.name, 'maxlength="120"')}
+    <div class="two">${f("vintage", "Årgang", w.vintage, 'inputmode="numeric" maxlength="4" placeholder="F.eks. 2019"')}<label class="fld"><span>Type</span><select id="we_type">${types.map((t) => `<option ${t === w.type ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label></div>
+    <div class="two">${f("producer", "Produsent", w.producer)}${f("grapes", "Druer", w.grapes)}</div>
+    <div class="two">${f("country", "Land", w.country)}${f("district", "Distrikt", w.district)}</div>
+    <div class="two">${f("sub", "Område", w.sub)}${f("volume", "Volum", w.volume, 'placeholder="75 cl"')}</div>
+    <div class="two">${f("price", "Pris (kr)", w.price != null ? Math.round(w.price * 100) / 100 : "", 'inputmode="decimal"')}${f("code", "Varenummer", w.code || vmpCodeOf(w), 'inputmode="numeric" maxlength="10"')}</div>
+    <p class="muted" style="margin:0;font-size:12.5px">Antall flasker, plassering, karakter og notat endrer du på vinkortet.</p>
+    <p class="mkp-hint hhmsg err" id="weMsg"></p>
+    <div class="row" style="gap:8px"><button class="btn primary" type="button" data-wesave="1">${icon("check", 15)}Lagre endringene</button><button class="btn" type="button" data-wecancel="1">Avbryt</button></div>
+  </div>`;
+  const fi = $("#weFile"); if (fi) fi.onchange = async () => { const file = fi.files && fi.files[0]; if (!file) return; try { e.img = await vinPhoto(file, false); e.imgSet = true; renderMyWine(); } catch (x) { toast("Klarte ikke å lese bildet"); } };
+}
+async function wineEditSave() {
+  const w = CEL.wines[myv.id], e = myv.ed; if (!w || !e) return;
+  const v = (k) => ($("#we_" + k) ? $("#we_" + k).value.trim() : "");
+  const name = v("name"); if (!name) { $("#weMsg").textContent = "Vinen må ha et navn"; return; }
+  const yr = v("vintage"); if (yr && !/^(19|20)\d{2}$/.test(yr)) { $("#weMsg").textContent = "Årgang skrives med fire tall, f.eks. 2019"; return; }
+  const pr = v("price").replace(/\s/g, "").replace(",", "."); if (pr && !(+pr >= 0)) { $("#weMsg").textContent = "Pris må være et tall"; return; }
+  const code = v("code").replace(/\D/g, "");
+  Object.assign(w, { name, vintage: yr ? +yr : null, type: $("#we_type").value, producer: v("producer") || null, grapes: v("grapes") || null, country: v("country") || null, district: v("district") || null, sub: v("sub") || null, volume: v("volume") || null, price: pr ? +pr : null });
+  if (code !== (w.code || "")) { if (code) w.code = code; else delete w.code; if (code) w.url = "https://www.vinmonopolet.no/p/" + code; }
+  if (e.imgSet || e.img !== (w.img || "")) { w.img = e.img || ""; if (e.imgSet) { delete w.imgOrig; delete w.imgCut; delete w.imgCutUrl; w.imgOwn = true; } if (!w.img) delete w.si; }
+  myv.editing = false; myv.ed = null;
+  await celSave("wines", w); toast("Endringene er lagret"); renderMyWine(); if (view.page === "cellar") renderCellar();
+}
 function renderMyWine() {
   const w = CEL.wines[myv.id]; const d = $("#drawerBody"); if (!w || !d) return;
+  const dr = $("#drawer"); if (dr) { dr.classList.toggle("editing", !!myv.editing); const h = dr.querySelector(".d-head h3"); if (h) h.textContent = myv.editing ? "Endre vinen" : "Vinen din"; const eb = dr.querySelector(".hedit"); if (eb) eb.hidden = !!myv.editing; }
+  if (myv.editing) { renderWineEdit(w, d); return; }
   stockWant([vmpCodeOf(w)]);
   const col = WCOL[w.type] || BCOL[w.type] || "#9a98a5";
   const region = [w.country, w.district, w.sub].filter(Boolean).join(" · ");
@@ -3758,6 +3951,7 @@ function renderMyWine() {
       <div style="grid-column:1/-1"><div class="k">Smak</div><div class="taste">${TASTE.map((t) => `<button class="chip" type="button" data-vtaste="${esc(t)}" aria-pressed="${(w.smak || []).includes(t)}">${esc(t)}</button>`).join("")}</div></div>
       <div style="grid-column:1/-1"><div class="k">Notatet ditt</div><textarea class="note" id="vnote" placeholder="Hvordan smakte den? Hva drakk du den til?">${esc(w.note || "")}</textarea></div>
     </div>
+    ${wineHere(w)}
     ${stockBox(w)}
     ${needVmp ? `<div class="vmiss"><b>Mangler druer, lukt og smak</b><p class="muted">Vinen ble lagt inn før appen hentet alle detaljer.</p><button class="btn small primary" type="button" data-vmpget="${esc(w.id)}">Hent detaljer fra Vinmonopolet</button></div>` : ""}
     ${w.color || w.smell || w.taste ? `<div class="wd-note">${w.color ? `<div class="k">Farge</div><p>${esc(w.color)}</p>` : ""}${w.smell ? `<div class="k">Lukt</div><p>${esc(w.smell)}</p>` : ""}${w.taste ? `<div class="k">Smak</div><p>${esc(w.taste)}</p>` : ""}</div>` : ""}
@@ -3895,7 +4089,7 @@ function locMapCard(place) {
   if (MAPUI.move && MAPUI.place === place.id) pop = `<div class="mappop move"><span>Trykk på en ledig plass for å flytte flasken.</span><button class="btn small" type="button" data-mapcancel="1">Avbryt</button></div>`;
   else if (sel) { const { r, c, back } = slotParse(MAPUI.sel); const w = sel.w;
     pop = `<div class="mappop"><span class="pb">${bottleOf(w, 70)}</span><div class="pt"><b>${esc(w.name)}</b><small>${esc([w.type, w.vintage].filter(Boolean).join(" · "))} · ${esc((place.kind === "kasse" ? "plass " + c : word.toLowerCase() + " " + r + ", plass " + c) + (back ? " bak" : ""))}</small>
-      <div class="pa">${LOCRO() ? `<button class="btn small primary" type="button" data-wine="${esc(w.id)}">Åpne vinen</button>` : `<button class="btn small primary" type="button" data-mapdrink="${MAPUI.sel}">Drakk en</button><button class="btn small" type="button" data-mapmove="${MAPUI.sel}">Flytt</button><button class="btn small" type="button" data-vin="${esc(w.id)}">Åpne vinen</button>`}</div></div><button class="xbtn" type="button" data-mapcancel="1" aria-label="Lukk">${icon("x", 14)}</button></div>`; }
+      <div class="pa">${LOCRO() ? `<button class="btn small primary" type="button" data-wine="${esc(w.id)}">Åpne vinen</button>` : `<button class="btn small primary" type="button" data-mapdrink="${MAPUI.sel}">Drakk en</button><button class="btn small" type="button" data-mapmove="${MAPUI.sel}">Flytt</button><button class="btn small" type="button" data-vin="${esc(w.id)}" data-vslot="${MAPUI.sel}" data-vplace="${esc(place.id)}">Åpne vinen</button>`}</div></div><button class="xbtn" type="button" data-mapcancel="1" aria-label="Lukk">${icon("x", 14)}</button></div>`; }
   return `<div class="mapcard" id="mapCard" data-place="${esc(place.id)}"><div class="mapc-h"><span><b>${used}</b> av ${tot} plasser i bruk</span><span><b>${tot - used}</b> ledige</span></div>
     ${locMapHtml(place, { occ: o, hi: MAPUI.place === place.id ? MAPUI.hi : new Set() })}
     ${o.loose ? `<p class="muted mapnote">${o.loose} fl. ligger her uten plass i kartet${LOCRO() ? "" : " – åpne vinen og velg plass"}.</p>` : ""}
@@ -3944,7 +4138,7 @@ function locEdit(which, preset) {
   const places = () => locPlaces().map((p) => p.s);
   const curKeys = () => { if (!cur) return new Set(); const r = shelfNo(cur.h); return new Set(Number.isFinite(r) ? locSlots(cur).map((c) => slotKey(r, c, !!cur.bak)) : []); };
   const st = { s: preset || (cur ? cur.s : places()[0] || ""), h: cur ? cur.h || "" : "", p: cur ? cur.p || "" : "", n: cur ? cur.n : Math.min(max, Math.max(1, locFree(w))), note: cur ? cur.note || "" : "", pick: curKeys() };
-  if (!st.s && !places().length) { if (!canPlaces()) { toast(PLACES_NO); return; } locPlaceNew("", (name) => locEdit(which, name)); return; }
+  if (!st.s && !places().length) { if (!canPlaces()) { toast(PLACES_NO_F()); return; } locPlaceNew("", (name) => locEdit(which, name)); return; }
   const draw = () => {
     const pl = placeByName(st.s), map = hasMap(pl);
     const occ = map ? placeOcc(pl) : null, mine = map ? curKeys() : new Set();
@@ -4058,7 +4252,7 @@ function locPlaceNew(prefill, done, back, doc) {
   draw();
 }
 function locAdmin() {
-  if (!canPlaces()) { toast(PLACES_NO); return; }
+  if (!canPlaces()) { toast(PLACES_NO_F()); return; }
   const draw = () => {
     const places = locPlaces();
     locSheet(`<p class="kicker">Vinkjeller</p><h3>Lagringssteder</h3>
@@ -4244,10 +4438,10 @@ function renderRegTypes() {
 }
 function renderRegHits() {
   const el = $("#regHits"); if (!el || !REGV) return; const a = cv.add;
-  const words = a.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = qTerms(a.q);
   if (!words.length && a.type === "") { el.innerHTML = `<p class="muted">Skriv for å søke blant ${REGV.rows.length.toLocaleString("nb-NO")} viner.</p>`; return; }
   const hits = [];
-  for (const r of REGV.rows) { if (a.type !== "" && String(r[4]) !== String(a.type)) continue; if (words.every((w) => r.hay.includes(w))) { hits.push(r); if (hits.length >= 40) break; } }
+  for (const r of REGV.rows) { if (a.type !== "" && String(r[4]) !== String(a.type)) continue; if (qMatch(r.hay, words)) { hits.push(r); if (hits.length >= 40) break; } }
   const T = REGV.tabs;
   el.innerHTML = hits.length ? hits.map((r) => {
     const code = r[0], have = !!CEL.wines["vin_" + code], wished = !!CEL.wish["onske_" + code];
@@ -4587,7 +4781,7 @@ function openDrawer(kind) {
     : kind === "stats" ? `<button class="btn small primary" type="button" data-dclose="1">Lukk</button><button class="btn small" type="button" data-streload="1">Oppdater</button>`
     : kind === "inbox" ? `<button class="btn small primary" type="button" data-dclose="1">Lukk</button><button class="btn small" type="button" data-inreload="1">Oppdater</button>`
     : kind === "meny" ? `<button class="btn small primary" type="button" data-mkprev="1">${icon("check", 15)}Se menykortet</button><button class="btn small" type="button" data-mkreset="1">Start på nytt</button>`
-    : kind === "vin" ? `<a class="btn small primary" id="wvmp" href="https://www.vinmonopolet.no" target="_blank" rel="noopener">Se hos Vinmonopolet ↗</a><button class="btn small danger" type="button" data-vdel="1">Fjern fra kjelleren</button>`
+    : kind === "vin" ? `<a class="btn small primary" id="wvmp" href="https://www.vinmonopolet.no" target="_blank" rel="noopener">Se hos Vinmonopolet ↗</a><button class="btn small danger" type="button" data-vdel="1">Slett vinen</button>`
     : kind === "addvin" ? (cv.add.manual ? `<button class="btn small primary" type="button" data-vsave="1">${icon("check", 15)}Lagre</button><button class="btn small" type="button" data-vback="1">Tilbake til søket</button>` : `<button class="btn small" type="button" data-dclose="1">Ferdig</button>`)
     : kind === "wine" ? `<a class="btn small primary" id="wvmp" href="https://www.vinmonopolet.no" target="_blank" rel="noopener">Se hos Vinmonopolet ↗</a>${CAP.isOwner && !WEBAPP ? `<a class="btn small" href="${VINKJELLER}" target="_blank" rel="noopener">Åpne vinkjelleren ↗</a>` : ""}`
     : kind === "send" ? `${navigator.share ? `<button class="btn small primary" type="button" data-sshare="1">${icon("right", 15)}Del …</button>` : ""}<button class="btn small ${navigator.share ? "" : "primary"}" type="button" data-scopy="1">Kopier</button><a class="btn small" id="smail" href="#" target="_blank" rel="noopener">E-post</a><a class="btn small" id="ssms" href="#" target="_blank" rel="noopener">SMS</a>`
@@ -4595,12 +4789,13 @@ function openDrawer(kind) {
     : `<form class="addrow" style="margin:0;flex:1" id="chefForm"><input class="input" id="chefq" placeholder="Spør om mat, erstatninger, tilbehør …" autocomplete="off" aria-label="Spørsmål til Morten"><button class="btn small icon" type="button" data-chefmic="1" ${CAP.dict ? "" : "hidden"} aria-label="Snakk">${icon("mic", 16)}</button><button class="btn small primary" type="submit">Spør</button></form>`;
   const isChef = kind === "chef";
   const head = isChef ? `<span class="faceico">${faceSVG(58)}</span><div class="ht"><h3>Morten</h3><small>Digital Morten · svarer med AI · kjenner hele kokeboka og vinkjelleren</small></div><button class="xbtn ${chef.voice ? "on" : ""}" type="button" data-chefspeak="1" aria-pressed="${chef.voice}" aria-label="Les svarene høyt" title="Les svarene høyt" ${canSpeak() ? "" : "hidden"}>${icon("speak", 17)}</button>` : `<h3>${titles[kind]}</h3>`;
-  layer.insertAdjacentHTML("beforeend", `<div class="overlay ${isChef ? "clear" : ""}" data-dclose="1" style="z-index:49"></div><aside class="drawer ${isChef ? "chefpanel" : ""}" id="drawer" role="dialog" aria-modal="true" aria-label="${titles[kind]}"><div class="d-head">${head}<button class="xbtn" type="button" data-dclose="1" aria-label="Lukk">${icon("x", 18)}</button></div><div class="d-body" id="drawerBody"></div><div class="d-foot">${foot}</div></aside>`);
+  layer.insertAdjacentHTML("beforeend", `<div class="overlay ${isChef ? "clear" : ""}" data-dclose="1" style="z-index:49"></div><aside class="drawer ${isChef ? "chefpanel" : ""}" id="drawer" role="dialog" aria-modal="true" aria-label="${titles[kind]}"><div class="d-head">${head}${kind === "vin" ? `<button class="btn small hedit" type="button" data-vedit="1">${icon("edit", 15)}Endre</button>` : ""}<button class="xbtn" type="button" data-dclose="1" aria-label="Lukk">${icon("x", 18)}</button></div><div class="d-body" id="drawerBody"></div><div class="d-foot">${foot}</div></aside>`);
   document.body.classList.toggle("chef-on", isChef);
   lock(true);
   if (kind === "list") renderList(); else if (kind === "week") renderWeek(); else if (kind === "edit") renderEditor(); else if (kind === "send") renderSend(); else if (kind === "wine") renderWine(); else if (kind === "vin") renderMyWine(); else if (kind === "rcpt") renderReceipt(); else if (kind === "om") renderAbout(); else if (kind === "inbox") renderInbox(); else if (kind === "stats") renderStats(); else if (kind === "guide") renderGuide(); else if (kind === "fridge") renderFridge(); else if (kind === "weekly") renderWeekly(); else if (kind === "meny") renderMeny(); else if (kind === "addvin") renderAddVin(); else { renderChef(); setTimeout(() => $("#chefq")?.focus(), 50); }
 }
 function closeDrawer(silent) {
+  myv.editing = false; myv.ed = null;
   document.querySelectorAll("#drawer, .overlay[data-dclose]").forEach((e) => e.remove());
   if (view.drawer === "chef" && chef.ctl && chef.busy) chef.ctl.abort();
   if (voice.on && voice.target === "chef") CAP.dict?.stop().catch(() => {});
@@ -5071,12 +5266,21 @@ function hhOpen(screen, opts = {}) {
   }
   HHUI.screen = screen; HHUI.msg = ""; if (opts.code != null) HHUI.code = opts.code;
   hhRender();
-  if (screen === "home") { const g = HHX().get(); if (g && !g.invite) HHX().invite().catch(() => {}); HHX().sync(); }
+  if (screen === "home") { const g = HHX().get(); if (g && !g.invite && canHH("invite")) HHX().invite().catch(() => {}); HHX().sync(); }
   if (screen === "join" && HHUI.code) hhPeek();
 }
 function hhClose() { hhStopScan(); if (HHUI.el) HHUI.el.remove(); HHUI.el = null; lock(!!$("#drawer") || !!$("#sheet")); if (view.drawer === "om") renderAbout(); if (view.drawer === "list") renderList(); }
 const hhLine = (s) => `<p class="mkp-hint hhmsg ${HHUI.msg ? "err" : ""}">${esc(HHUI.msg || s || "")}</p>`;
 const HH_WHAT = "oppskrifter, egne oppskrifter, handleliste, ukemeny, menykort, favoritter, karakterer, notater og vinkjeller";
+function hhRightsHtml(g) {
+  const r = g.rights || {};
+  if (g.isAdmin) return `<div class="hhrights"><h4>Hva kan husstanden gjøre?</h4><p class="hhlead" style="margin:0">Alle i husstanden kan det samme som deg. Skru av det du vil beholde for deg selv – det gjelder de andre enhetene.</p>
+    ${HH_RIGHTS.map(([k, t, sub]) => `<button class="hhrt" type="button" data-hhright="${k}" aria-pressed="${r[k] !== false}"><span><b>${esc(t)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span><i class="sw"></i></button>`).join("")}</div>`;
+  const on = HH_RIGHTS.filter(([k]) => r[k] !== false), off = HH_RIGHTS.filter(([k]) => r[k] === false);
+  return `<div class="hhrights"><h4>Dette deler dere</h4><p class="hhlead" style="margin:0">${esc(hhAdminName())} er hovedbruker og bestemmer hva husstanden kan endre.</p>
+    ${on.map(([, t]) => `<div class="hhrt ro"><span><b>${esc(t)}</b></span><i>✓</i></div>`).join("")}
+    ${off.length ? `<div class="hhlock"><b>🔒 ${esc(off.map(([, t], i) => (i ? t.charAt(0).toLowerCase() + t.slice(1) : t)).join(off.length > 2 ? ", " : " og ").replace(/, ([^,]*)$/, " og $1"))}</b><p>Det er det bare ${esc(hhAdminName())} som endrer.${off.some(([k]) => k === "places") && r.wines !== false ? " Du kan fortsatt plassere og ta ut flasker." : ""}</p></div>` : ""}</div>`;
+}
 function hhRender() {
   const el = HHUI.el; if (!el) return;
   const x = HHX(), g = x.get(), s = HHUI.screen;
@@ -5111,9 +5315,10 @@ function hhRender() {
     const until = inv ? new Date(inv.exp).toLocaleString("nb-NO", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
     html = `<div class="rsh-card hh"><p class="kicker">Husstand</p><h3>${esc(g.name)}</h3>
       <p class="hhlead">Alle enhetene under ser akkurat det samme: ${HH_WHAT}.</p>
-      <div class="hhqr">${inv ? `<div class="q" id="hhQr" data-url="${esc(url)}"></div><div class="hhcodebig">${esc(inv.code)}</div><small>Åpne appen på den nye mobilen, trykk «Om» → «Kom i gang» → «Bli med», og skriv inn koden – eller skann QR-koden med kameraet. Gjelder til ${esc(until)}.</small>
-        <div class="hhrow"><button class="btn small primary" type="button" data-hhsend="1">${ill("send")}Send koden</button><button class="btn small" type="button" data-hhnew="1">Ny kode</button></div>` : `<span class="typing">Lager invitasjonskode …</span>`}</div>
-      <div class="hhdev"><h4>Enheter i husstanden</h4>${g.devices.map((d) => `<div class="hhd"><span class="av">${esc((d.name || "?").trim().charAt(0).toUpperCase())}</span><span class="nm"><b>${esc(d.name)}</b><small>${d.id === g.did ? "Denne enheten" : "Sist aktiv " + esc(hhAgo(d.seen))}</small></span>${d.id === g.did ? `<span class="ok">● ${esc(g.status === "ok" || g.status === "idle" ? "Synkronisert" : hhStatus(g))}</span>` : `<button class="xbtn" type="button" data-hhrm="${esc(d.id)}" aria-label="Fjern ${esc(d.name)}" title="Fjern fra husstanden">${icon("x", 15)}</button>`}</div>`).join("")}</div>
+      ${canHH("invite") ? `<div class="hhqr">${inv ? `<div class="q" id="hhQr" data-url="${esc(url)}"></div><div class="hhcodebig">${esc(inv.code)}</div><small>Åpne appen på den nye mobilen, trykk «Om» → «Kom i gang» → «Bli med», og skriv inn koden – eller skann QR-koden med kameraet. Gjelder til ${esc(until)}.</small>
+        <div class="hhrow"><button class="btn small primary" type="button" data-hhsend="1">${ill("send")}Send koden</button><button class="btn small" type="button" data-hhnew="1">Ny kode</button></div>` : `<span class="typing">Lager invitasjonskode …</span>`}</div>` : `<div class="hhlock"><b>🔒 Invitasjoner</b><p>Det er ${esc(hhAdminName())} som inviterer nye enheter i denne husstanden.</p></div>`}
+      ${hhRightsHtml(g)}
+      <div class="hhdev"><h4>Enheter i husstanden</h4>${g.devices.map((d) => `<div class="hhd"><span class="av">${esc((d.name || "?").trim().charAt(0).toUpperCase())}</span><span class="nm"><b>${esc(d.name)}${d.id === g.admin ? `<span class="hhcrown">Hovedbruker</span>` : ""}</b><small>${d.id === g.did ? "Denne enheten" : "Sist aktiv " + esc(hhAgo(d.seen))}</small></span>${d.id === g.did ? `<span class="ok">● ${esc(g.status === "ok" || g.status === "idle" ? "Synkronisert" : hhStatus(g))}</span>` : (canHH("invite") && (g.isAdmin || d.id !== g.admin) ? `<button class="xbtn" type="button" data-hhrm="${esc(d.id)}" aria-label="Fjern ${esc(d.name)}" title="Fjern fra husstanden">${icon("x", 15)}</button>` : "")}</div>`).join("")}</div>
       ${hhLine(hhStatus(g))}
       <div class="hhrow"><button class="btn small" type="button" data-hhsync="1">Synkroniser nå</button><button class="btn small" type="button" data-hhrename="1">Endre navn</button><button class="btn small" type="button" data-hhgo="guide">Slik fungerer det</button></div>
       <button class="btn small danger" type="button" data-hhleave="1">Forlat husstanden</button>
@@ -5215,14 +5420,16 @@ async function hhClick(e) {
     return;
   }
   if (d.hhrm) { const g = x.get(), dv = g && g.devices.find((z) => z.id === d.hhrm); if (!dv || !confirm(`Fjerne «${dv.name}» fra husstanden? Den mister tilgangen med en gang.`)) return; try { await x.remove(d.hhrm); toast(`«${dv.name}» er fjernet`); } catch (err) { toast(err.message); } hhRender(); return; }
+  if (d.hhright) { const g = x.get(); if (!g || !g.isAdmin) return; const r = { ...(g.rights || {}) }; if (r[d.hhright] === false) delete r[d.hhright]; else r[d.hhright] = false; t.setAttribute("aria-pressed", r[d.hhright] !== false); try { await x.setRights(r); hhRightsClass(); } catch (err) { toast(err.message || "Fikk ikke lagret"); hhRender(); } return; }
   if (d.hhrename) { const g = x.get(); const n = prompt("Nytt navn på husstanden", g ? g.name : ""); if (!n || !n.trim()) return; try { await x.rename(n.trim()); } catch (err) { toast(err.message); } hhRender(); return; }
   if (d.hhleave) { if (!confirm("Forlate husstanden? Du beholder en kopi av alt på denne enheten, men endringer deles ikke lenger.")) return; await x.leave(); toast("Du har forlatt husstanden"); hhOpen("start"); return; }
 }
 if (WEBAPP) {
   const hook = () => {
-    const x = HHX(); if (!x) return setTimeout(hook, 200);
+    const x = HHX(); if (!x) return setTimeout(hook, 200); hhRightsClass();
     try { localStorage.removeItem("mk-hh-eierkjeller"); } catch (e) {}
     x.on((ev) => {
+      if (ev.type === "rights") { hhRightsClass(); if (view.page === "cellar") renderCellar(); if (view.drawer === "vin") renderMyWine(); }
       if (ev.type === "data" && view.page === "cellar") renderCellar();
       if (ev.type === "data" && !ev.first) { const n = hhNames(ev.by || []); toast(n ? `Oppdatert fra ${n}` : "Oppdatert fra husstanden"); }
       if (ev.type === "gone") { toast(ev.message || "Denne enheten er ikke lenger med i husstanden"); }
@@ -5235,6 +5442,29 @@ if (WEBAPP) {
   hook();
 }
 
+/* ---------- husstandsrettigheter: stopper handlinger hovedbrukeren har skrudd av ---------- */
+const HH_NEED = {
+  wines: ["addvin", "vqty", "vloc", "mapdrink", "mapmove", "tpick", "wishmove", "wishdel", "regadd", "regwish", "buywish", "vfsave", "heredrink", "rcsave", "vsave", "eierimp"],
+  wedit: ["vedit", "vdel", "vmpget", "imgorig", "imgcut", "wesave"],
+  lists: ["addlist", "addweek", "lck", "lclean", "lclear", "extraadd", "extra", "wadd", "wrm", "wrand", "wclear", "week2list", "mkput", "mkplan", "mkshop", "fshop", "mkreset"],
+};
+const HH_IDS = { btnNew: "recipes", rcptFile: "wines", restoreFile: "wines" };
+function hhNeed(t) {
+  if (HH_IDS[t.id]) return HH_IDS[t.id];
+  const d = t.dataset || {};
+  if (d.edit !== undefined || d.edel !== undefined || d.esave !== undefined) return WEBOWNER ? "" : "recipes";
+  for (const [k, arr] of Object.entries(HH_NEED)) if (arr.some((x) => d[x] !== undefined)) return k;
+  return "";
+}
+function hhGuard(ev) {
+  if (!WEBAPP) return; const t = ev.target.closest && ev.target.closest("button, a, label, input, select"); if (!t) return;
+  const inp = t.tagName === "LABEL" ? t.querySelector("input") : null;
+  const k = hhNeed(t) || (inp ? hhNeed(inp) : "");
+  if (k && !canHH(k)) { ev.stopPropagation(); ev.preventDefault(); if (ev.type === "change" && t.type === "checkbox") t.checked = !t.checked; toast(hhNoMsg(k)); }
+}
+document.addEventListener("click", hhGuard, true);
+document.addEventListener("change", hhGuard, true);
+function hhRightsClass() { HH_RIGHTS.forEach(([k]) => document.body.classList.toggle("hhno-" + k, !canHH(k))); }
 /* ============================== hendelser ============================== */
 document.addEventListener("click", (ev) => {
   const t = ev.target.closest("button, [data-close], [data-dclose], .tchip"); if (!t) return;
@@ -5248,7 +5478,10 @@ document.addEventListener("click", (ev) => {
   if (d.ctype !== undefined && t.closest("#cellarPage")) { cv.type = d.ctype; renderCelBody(); return; }
   if (d.food) { cv.food = cv.food === d.food ? "" : d.food; renderCelBody(); return; }
   if (d.addvin) { cv.add = { q: "", type: "", mode: d.addvin, manual: false, img: "" }; openDrawer("addvin"); return; }
-  if (d.vin) { myv.id = d.vin; openDrawer("vin"); return; }
+  if (d.vin) { myv.id = d.vin; myv.from = d.vslot ? { place: d.vplace, slot: d.vslot } : d.vli != null ? { li: +d.vli } : null; openDrawer("vin"); return; }
+  if (d.cview) { cv.view = d.cview; try { localStorage.setItem("mk-kjellervisning", d.cview); } catch (e) {} renderCelBody(); return; }
+  if (d.clprint) { const l = cv._last; if (l) celListPrint(l.shown, l.pl, l.loc); return; }
+  if (d.clshare) { const l = cv._last; if (!l) return; const txt = "Vinkjelleren – plasseringer\n\n" + celListText(l.shown, l.pl, l.loc); if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else navigator.clipboard.writeText(txt).then(() => toast("Lista er kopiert")).catch(() => toast("Klarte ikke å kopiere")); return; }
   if (d.vrate) { const w = CEL.wines[myv.id]; if (w) { w.rating = w.rating === +d.vrate ? 0 : +d.vrate; celSave("wines", w); renderMyWine(); if (view.page === "cellar") renderCellar(); } return; }
   if (d.vqty) { vinQty(+d.vqty); return; }
   if (d.vloc != null) { locEdit(d.vloc); return; }
@@ -5258,12 +5491,17 @@ document.addEventListener("click", (ev) => {
   if (d.mapmove) { const pl = placeDocs().find((x) => x.id === t.closest("#mapCard").dataset.place); const f = pl && placeOcc(pl).occ.get(d.mapmove); if (f) { MAPUI.move = { w: f.w.id, li: f.li, c: slotParse(d.mapmove).c }; MAPUI.place = pl.id; renderCelBody(); } return; }
   if (d.mapcancel) { MAPUI.move = null; MAPUI.sel = ""; MAPUI.hi = new Set(); renderCelBody(); return; }
   if (d.cplace !== undefined) { cv.place = d.cplace; MAPUI.sel = ""; MAPUI.move = null; MAPUI.hi = new Set(); const pd = placeByName(d.cplace); if (pd) MAPUI.place = pd.id; renderCelBody(); return; }
-  if (d.ladmin) { if (canPlaces()) locAdmin(); else toast(PLACES_NO); return; }
+  if (d.ladmin) { if (canPlaces()) locAdmin(); else toast(PLACES_NO_F()); return; }
   if (d.shop) { shopPick(); return; }
   if (d.imgorig) { const w = CEL.wines[myv.id]; if (w && w.imgOrig) { w.imgCutUrl = w.imgCut ? w.img : w.imgCutUrl; w.img = w.imgOrig; w.imgCut = false; celSave("wines", w); renderMyWine(); if (view.page === "cellar") renderCelBody(); } return; }
   if (d.imgcut) { const w = CEL.wines[myv.id]; if (!w) return; if (w.imgCutUrl) { w.img = w.imgCutUrl; w.imgCut = true; delete w.imgCutUrl; celSave("wines", w); renderMyWine(); if (view.page === "cellar") renderCelBody(); } else bottleCut("wines", w.id, true); return; }
   if (d.eierimp) { eierImport(t); return; }
-  if (d.vdel) { if (t.dataset.armed) { celDel("wines", myv.id); closeDrawer(); toast("Vinen er fjernet"); if (view.page === "cellar") renderCellar(); } else { t.dataset.armed = "1"; t.textContent = "Trykk igjen for å fjerne"; } return; }
+  if (d.vdel) { const w = CEL.wines[myv.id]; if (!w) return; const hh = WEBAPP && window.MKHH && window.MKHH.get(); if (!confirm(`Slette «${w.name}» fra kjelleren?${hh ? " Den forsvinner også hos de andre i husstanden." : ""} Kjøp, plasseringer, karakter og notat slettes også.`)) return; celDel("wines", myv.id); closeDrawer(); toast("Vinen er slettet"); if (view.page === "cellar") renderCellar(); return; }
+  if (d.vedit) { const w = CEL.wines[myv.id]; if (!w) return; myv.editing = !myv.editing; myv.ed = null; renderMyWine(); const b = $("#drawerBody"); if (b) b.scrollTop = 0; return; }
+  if (d.wecancel) { myv.editing = false; myv.ed = null; renderMyWine(); return; }
+  if (d.wesave) { wineEditSave(); return; }
+  if (d.weimg) { const w = CEL.wines[myv.id], e = myv.ed; if (!w || !e) return; if (d.weimg === "none") { e.img = ""; e.imgSet = true; renderMyWine(); return; } t.disabled = true; t.textContent = "Henter …"; cutWhite("/api/vmp?img=" + encodeURIComponent(vmpCodeOf(w))).then((u) => { e.img = u; e.imgSet = true; renderMyWine(); }).catch(() => { e.img = "/api/vmp?img=" + vmpCodeOf(w); e.imgSet = true; renderMyWine(); }); return; }
+  if (d.heredrink) { hereDrink(); return; }
   if (d.rtype !== undefined && t.closest("#regTypes")) { cv.add.type = d.rtype; renderRegTypes(); renderRegHits(); return; }
   if (d.regadd) { regAdd(d.regadd, false); return; }
   if (d.scan) { if (!view.drawer || view.drawer !== "addvin") { cv.add = cv.add || { q: "", type: "", mode: "kjeller", manual: false, img: "" }; } cv.add.found = null; cv.add.scanErr = ""; scanOpen(); return; }

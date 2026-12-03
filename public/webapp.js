@@ -196,7 +196,9 @@
   }
   async function pull() {
     const res = await api("pull", { since: st.rev || 0 });
-    st.name = res.name; st.devices = res.devices || []; st.invite = res.invite || null;
+    const oldR = JSON.stringify([st.rights || {}, st.admin || ""]);
+    st.name = res.name; st.devices = res.devices || []; st.invite = res.invite || null; st.rights = res.rights || {}; st.admin = res.admin || "";
+    if (JSON.stringify([st.rights, st.admin]) !== oldR) { persist(); emit({ type: "rights" }); }
     const snap = snapshot(), touched = new Set(), by = new Set(); const first = !st.rev;
     for (const [p, e] of Object.entries(res.entries || {})) {
       const b = st.base[p];
@@ -266,7 +268,7 @@
     try { origSet.call(store, "kokebok-velkommen", "1"); origSet.call(store, "kokebok-oppsatt", "1"); } catch (e) {}
   }
   window.MKHH = {
-    get: () => (st ? { name: st.name, did: st.did, person: st.person, devices: st.devices || [], invite: st.invite && st.invite.exp > Date.now() ? st.invite : null, status: info.status, lastOk: info.lastOk, error: info.error } : null),
+    get: () => (st ? { name: st.name, did: st.did, person: st.person, devices: st.devices || [], rights: st.rights || {}, admin: st.admin || "", isAdmin: !st.admin || st.admin === st.did, invite: st.invite && st.invite.exp > Date.now() ? st.invite : null, status: info.status, lastOk: info.lastOk, error: info.error } : null),
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     devKind,
     async create(name, person) { const r = await api("create", { name, device: { name: devLabel(person) } }); start(r, person); await cycle("create"); await this.invite(); poll(); return this.get(); },
@@ -276,6 +278,7 @@
     async remove(did) { await api("remove", { target: did }); if (did === st.did) { gone(""); return; } await cycle("remove"); },
     async leave() { try { await api("remove", { target: st.did }); } catch (e) {} st = null; persist(); info.status = "off"; emit({ type: "status" }); },
     async rename(name) { await api("rename", { name }); await cycle("rename"); },
+    async setRights(rights) { const r = await api("rights", { rights }); st.rights = r.rights || {}; persist(); emit({ type: "rights" }); return st.rights; },
     sync: () => cycle("manual"),
     _merge3: merge3,
   };
