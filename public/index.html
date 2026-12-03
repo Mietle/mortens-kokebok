@@ -1094,6 +1094,14 @@ body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data
 .popline span { display: grid; gap: 2px; font-size: 13.5px; }
 .popline small { color: var(--faint); font-size: 12px; }
 .ptag { display: inline-block; margin: 5px 0 0 4px; font-size: 11px; color: var(--ember); border: 1px solid rgba(234, 165, 96, .4); border-radius: 999px; padding: 2px 8px; white-space: nowrap; width: max-content; }
+.sync.btnlike { cursor: pointer; }
+.cover .kicker { flex-wrap: wrap; }
+.kicker .sync.btnlike { display: inline-flex !important; }
+@media (max-width: 760px) { .kicker .sync.btnlike { flex-basis: 100%; margin: 6px 0 0; letter-spacing: .03em; font-size: 12px; } }
+.sync.warn i { background: #f0b37a; box-shadow: 0 0 10px #f0b37a; }
+.celsync { display: flex; align-items: center; gap: 7px; margin-top: 8px; background: none; border: 0; padding: 0; color: var(--faint); font: 400 12.5px var(--sans); cursor: pointer; text-align: left; }
+.celsync i { width: 7px; height: 7px; border-radius: 50%; background: var(--herb); box-shadow: 0 0 10px var(--herb); flex: none; }
+.celsync.warn i { background: #f0b37a; box-shadow: 0 0 10px #f0b37a; }
 /* lagerstatus + flytting */
 .stag { display: inline-block; margin: 5px 0 0 4px; font-size: 11px; line-height: 1.3; color: #a9dca4; background: rgba(159, 211, 154, .1); border: 1px solid rgba(159, 211, 154, .3); border-radius: 999px; padding: 2px 8px; white-space: nowrap; width: max-content; justify-self: start; align-self: start; }
 .stag.z { color: var(--muted); background: rgba(255, 240, 225, .04); border-color: var(--line); }
@@ -3130,9 +3138,13 @@ async function askChef(q) {
 /* ============================== Sommelieren ============================== */
 // Samme chatvindu som kokken, men med Morten som sommelier: kjenner kjelleren, ønskelista, Vinmonopolet og kokeboka.
 // Nivå og notatbok er personlige (lagres bare på denne enheten, deles ikke med husstanden).
-const SOMM_K = "mk-somm";
-let SOMM = (() => { try { return JSON.parse(localStorage.getItem(SOMM_K) || "null") || {}; } catch (e) { return {}; } })();
-const sommSave = () => { try { localStorage.setItem(SOMM_K, JSON.stringify(SOMM)); } catch (e) {} };
+// Lagres per person i «mk-personer» ({navn: {level, notes}}), som synkroniseres i husstanden. Samme navn på mobil og PC = samme notatbok.
+const PERS_K = "mk-personer";
+const meSlug = () => { const g = WEBAPP && window.MKHH && window.MKHH.get(); let n = g && g.person; if (!n) { try { n = localStorage.getItem("mk-navn") || ""; } catch (e) { n = ""; } } return String(n).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9æøå]+/g, "-").replace(/^-|-$/g, "") || "meg"; };
+const persAll = () => { try { return JSON.parse(localStorage.getItem(PERS_K) || "null") || {}; } catch (e) { return {}; } };
+function sommGet() { const a = persAll(), me = meSlug(); let v = a[me] || (me !== "meg" && a.meg); if (!v) { try { v = JSON.parse(localStorage.getItem("mk-somm") || "null"); } catch (e) {} } return v || {}; }
+function sommSave() { const a = persAll(), me = meSlug(); a[me] = { ...SOMM, at: Date.now() }; if (me !== "meg") delete a.meg; try { localStorage.setItem(PERS_K, JSON.stringify(a)); localStorage.removeItem("mk-somm"); } catch (e) {} }
+let SOMM = sommGet();
 const S_LV = {
   nybegynner: ["Nybegynner", "Hverdagsspråk, forklarer fagord", "Brukeren er NYBEGYNNER. Bruk hverdagsspråk og konkrete sammenligninger (f.eks. «snerpete som sterk te»). Forklar fagord kort første gang de brukes. Unngå lange druelister og årgangsprat."],
   interessert: ["Interessert", "Litt fagspråk med korte forklaringer", "Brukeren er INTERESSERT. Bruk vanlige vinord (fylde, syre, tanniner, eik) og forklar mindre kjente begreper kort i parentes."],
@@ -3975,7 +3987,7 @@ function renderCellar() {
   if (!tabs.some((t) => t[0] === cv.tab)) cv.tab = "kjeller";
   el.innerHTML = `<div class="cel-head">
       <div><div class="k">${owner ? "Fra vinkjeller-appen din" : "Bygg din egen samling"}</div><h2>${owner ? "Mortens" : "Min"} <em>vinkjeller</em></h2>
-      <p class="muted">${st.n ? `${st.n} ${st.n === 1 ? "vin" : "viner"} · ${st.bottles} ${st.bottles === 1 ? "flaske" : "flasker"}${st.value ? ` · verdi ${Math.round(st.value).toLocaleString("nb-NO")} kr` : ""}` : "Ingen viner ennå"}</p>${owner ? "" : shopPill()}</div>
+      <p class="muted">${st.n ? `${st.n} ${st.n === 1 ? "vin" : "viner"} · ${st.bottles} ${st.bottles === 1 ? "flaske" : "flasker"}${st.value ? ` · verdi ${Math.round(st.value).toLocaleString("nb-NO")} kr` : ""}` : "Ingen viner ennå"}</p>${owner ? "" : shopPill()}${celSyncHtml()}</div>
       <div class="row">${owner ? `<button class="btn primary" type="button" data-addvin="sok">${icon("search", 16)}Søk i Vinmonopolet</button>${WEBAPP ? "" : `<a class="btn" href="${VINKJELLER}" target="_blank" rel="noopener">${icon("wine", 16)}Åpne vinkjeller-appen ↗</a>`}` : `<button class="btn primary" type="button" data-addvin="kjeller">${icon("plus", 16)}Legg til vin</button>${CAP.sample && CAP.imgAI ? `<label class="btn">Les kvittering<input type="file" accept="image/*" id="rcptFile" hidden></label>` : ""}${canPlaces() ? `<button class="btn" type="button" data-ladmin="1">${ill("bottle", 18)}Lagringssteder</button>` : ""}<button class="btn" type="button" data-backup="1">Sikkerhetskopi</button><label class="btn">Hent kopi<input type="file" accept="application/json,.json" id="restoreFile" hidden></label>`}</div>
     </div>
     ${eierImportCard()}
@@ -5455,6 +5467,7 @@ document.addEventListener("click", (e) => {
 /* ============================== husstand (bare webappen) ============================== */
 // Selve synkroniseringen ligger i webapp.js (window.MKHH). Her er skjermene og innlesing av endringer.
 window.MKReloadLocal = () => {
+  try { SOMM = sommGet(); } catch (e) {}
   try { const raw = localStorage.getItem(LS); S = Object.assign(DEF(), raw ? JSON.parse(raw) : {}); } catch (e) {}
   try { MINE = JSON.parse(localStorage.getItem(LSM) || "{}") || {}; } catch (e) {}
   try { const raw = JSON.parse(localStorage.getItem(LSV) || "null"); CEL = raw && (raw.wines || raw.places) ? { wines: raw.wines || {}, wish: raw.wish || {}, places: raw.places || {} } : { wines: {}, wish: {}, places: {} }; } catch (e) {}
@@ -5472,7 +5485,16 @@ const HHUI = { el: null, screen: "", code: "", peek: null, peekFor: "", msg: "",
 const HHX = () => (WEBAPP && window.MKHH) || null;
 const hhNames = (ids) => { const g = HHX() && HHX().get(); if (!g) return ""; return [...new Set(ids.map((id) => { const d = g.devices.find((v) => v.id === id); if (!d) return ""; const n = hhSplitName(d.name); return n.person || n.kind; }).filter(Boolean))].join(", "); };
 const hhAgo = (t) => { if (!t) return ""; const s = (Date.now() - t) / 1000; return s < 60 ? "nå" : s < 3600 ? Math.round(s / 60) + " min siden" : s < 86400 ? Math.round(s / 3600) + " t siden" : new Date(t).toLocaleDateString("nb-NO", { day: "numeric", month: "short" }); };
-const hhStatus = (g) => g.status === "offline" ? "Uten nett – synkroniseres når du er på nett igjen" : g.status === "error" ? "Får ikke kontakt akkurat nå – prøver igjen" : g.status === "syncing" ? "Synkroniserer …" : "Synkronisert" + (g.lastOk ? " · " + hhAgo(g.lastOk) : "");
+const hhWhen = (t) => { const d = new Date(t), now = new Date(), tm = d.toLocaleTimeString("nb-NO", { hour: "2-digit", minute: "2-digit" }); if (d.toDateString() === now.toDateString()) return "i dag " + tm; const y = new Date(now); y.setDate(now.getDate() - 1); if (d.toDateString() === y.toDateString()) return "i går " + tm; return d.toLocaleDateString("nb-NO", { day: "numeric", month: "short" }) + " " + tm; };
+const hhStatus = (g) => g.status === "offline" ? "Uten nett – synkroniseres når du er på nett igjen" + (g.lastOk ? ` (sist ${hhWhen(g.lastOk)})` : "") : g.status === "error" ? "Får ikke kontakt akkurat nå – prøver igjen" + (g.lastOk ? ` (sist ${hhWhen(g.lastOk)})` : "") : g.status === "syncing" && !g.lastOk ? "Synkroniserer …" : "Synkronisert" + (g.lastOk ? " " + hhWhen(g.lastOk) : "");
+// synkstatus øverst på forsiden og i vinkjelleren
+function hhSyncShow() {
+  if (!WEBAPP) return; const x = HHX(), g = x && x.get(), el = $("#sync"); if (!el) return;
+  if (!g) { setSync(false, "Lagres på denne enheten"); el.onclick = null; el.classList.remove("btnlike", "warn"); }
+  else { setSync(g.status !== "offline" && g.status !== "error", hhStatus(g) + " · " + g.name); el.onclick = () => hhOpen("home"); el.classList.add("btnlike"); el.classList.toggle("warn", g.status === "offline" || g.status === "error"); }
+  const cs = $("#celSync"); if (cs) cs.outerHTML = celSyncHtml();
+}
+function celSyncHtml() { const x = WEBAPP && HHX(), g = x && x.get(); if (!g) return `<span id="celSync" hidden></span>`; const bad = g.status === "offline" || g.status === "error"; return `<button type="button" id="celSync" class="celsync${bad ? " warn" : ""}" data-hhopen="home"><i></i>${esc(hhStatus(g))} · ${esc(g.name)}</button>`; }
 function hhPill() {
   const x = HHX(); if (!x) return "";
   const g = x.get();
@@ -5657,9 +5679,10 @@ async function hhClick(e) {
 }
 if (WEBAPP) {
   const hook = () => {
-    const x = HHX(); if (!x) return setTimeout(hook, 200); hhRightsClass();
+    const x = HHX(); if (!x) return setTimeout(hook, 200); hhRightsClass(); hhSyncShow(); setInterval(hhSyncShow, 30000);
     try { localStorage.removeItem("mk-hh-eierkjeller"); } catch (e) {}
     x.on((ev) => {
+      hhSyncShow();
       if (ev.type === "rights") { hhRightsClass(); if (view.page === "cellar") renderCellar(); if (view.drawer === "vin") renderMyWine(); }
       if (ev.type === "data" && view.page === "cellar") renderCellar();
       if (ev.type === "data" && !ev.first) { const n = hhNames(ev.by || []); toast(n ? `Oppdatert fra ${n}` : "Oppdatert fra husstanden"); }

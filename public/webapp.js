@@ -100,6 +100,7 @@
     { k: "kokebok-sett", p: "seen", mode: "whole" },
     { k: "mk-listmode", p: "lm", mode: "raw" },
     { k: "mk-hh-eierkjeller", p: "ok", mode: "raw" },
+    { k: "mk-personer", p: "u", mode: "map" }, // personlige ting (Sommelierens nivå og notatbok), én bit per person
   ];
   const BYKEY = Object.fromEntries(KEYS.map((x) => [x.k, x]));
   const LWW = (p) => p.startsWith("m/") || p.startsWith("v/");
