@@ -2063,6 +2063,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
+const BUILD = "03.12.2026 17:26"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -5115,6 +5116,7 @@ function renderAbout() {
     <button class="btn small" type="button" data-news="1">${ill("toast")}Nytt i appen</button>
     <h3>Kom i gang</h3>
     ${installSteps()}
+    ${/^\d/.test(BUILD) ? `<p class="muted" style="font-size:12px">Versjon ${esc(BUILD)}</p>` : ""}
     <p class="muted">Appen teller anonymt hvor mye den brukes (antall besøk og hvilke oppskrifter som åpnes), uten navn eller e-post. Det du lagrer selv (egne oppskrifter, vinkjeller, notater) ligger på denne enheten – og hos husstanden hvis du er med i en. Uten husstand: bruk <b>Sikkerhetskopi</b> i vinkjelleren for å ta vare på det, og <b>Hent kopi</b> på en ny telefon eller PC.</p>
   </div>`;
     return;
