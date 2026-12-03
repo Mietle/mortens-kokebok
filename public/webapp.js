@@ -35,7 +35,7 @@
     let messages = await toMessages(input, opts.images);
     let text = "";
     for (let round = 0; round < 6; round++) {
-      const res = await call({ messages, tools: defs, tier: opts.modelTier || "default", system: opts.system || "" }, opts.signal);
+      const res = await call({ messages, tools: defs, tier: opts.modelTier || "default", system: opts.system || "", ...(opts.maxTokens ? { max: opts.maxTokens } : {}) }, opts.signal);
       const blocks = res.content || [];
       const said = blocks.filter((b) => b.type === "text").map((b) => b.text).join("");
       if (said) { text = text ? text + "\n\n" + said : said; if (opts.onText) try { opts.onText({ text, delta: said }); } catch (e) {} }

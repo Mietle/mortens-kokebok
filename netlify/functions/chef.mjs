@@ -36,7 +36,7 @@ export default async (req, context) => {
 
   const payload = {
     model: body.tier === "quick" ? MODEL_QUICK : MODEL,
-    max_tokens: 2500,
+    max_tokens: Math.min(4000, Math.max(500, +body.max || 2500)),
     messages,
     ...(typeof body.system === "string" && body.system ? { system: body.system.slice(0, 4000) } : {}),
     ...(tools.length ? { tools } : {}),
