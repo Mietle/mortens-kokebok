@@ -1119,6 +1119,7 @@ body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data
 .avhome b { color: var(--ink); }
 .hdimg { width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .55)); }
 .hdph { display: inline-grid; place-items: center; }
+.fr-load { padding: 14px 0 6px; color: var(--muted); font-size: 13.5px; }
 .vfscan { display: grid; gap: 8px; }
 .vfscan > .btn { justify-self: start; }
 .vfean { display: flex; gap: 8px; min-width: 0; max-width: 100%; }
@@ -2068,7 +2069,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "03.12.2026 17:37"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "04.12.2026 08:42"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -2839,28 +2840,39 @@ const PANTRY = /\b(salt|flaksalt|havsalt|pepper|kvernet pepper|vann|\w*olje|smø
 const PANTRY_KEEP = /ost|smørbrød|sukkererter|sukkerert|hvitløkspølse|smørdeig|olje fra|oljen fra/;
 const fridgeSave = () => { try { localStorage.setItem("mk-kjoleskap", JSON.stringify(FRIDGE.items)); } catch (e) {} };
 const stemNo = (w) => w.toLowerCase().replace(/(ene|ane|er|en|et|a|e)$/, "");
+const FR_MAIN = /kjøtt|deig|farse|kylling|høne|kalkun|svin|nakke|ribbe|lam|biff|entrecote|indrefil|ytrefil|okse|storfe|vilt|hjort|elg|rein|and|fisk|laks|ørret|torsk|sei|hyse|kveite|scampi|reke|skjell|krabbe|hummer|blekksp|egg|tofu|pølse|bacon|skinke|kjøttbol|chorizo|halloumi/;
 function fridgeMatches() {
   const have = FRIDGE.items.map((x) => { const st = stemNo(x.trim()); return st.length > 7 ? st.slice(0, 7) : st; }).filter((x) => x.length >= 3);
-  if (!have.length) return { can: [], almost: [] };
+  if (!have.length) return { can: [], almost: [], more: [] };
   const all = R.map((r) => {
     const ing = r.ingredients.filter(([k]) => k !== "H").map(([, t]) => unlink(t).toLowerCase());
     const need = ing.filter((t) => !PANTRY.test(t) || PANTRY_KEEP.test(t));
-    let hit = 0; const miss = [];
-    need.forEach((t) => { if (have.some((h) => t.includes(h))) hit++; else miss.push(t); });
-    return { r, hit, miss, need: need.length };
-  }).filter((x) => x.hit >= Math.min(2, have.length));
+    let hit = 0; const miss = [], got = new Set();
+    need.forEach((t) => { const hs = have.filter((h) => t.includes(h)); if (hs.length) { hit++; hs.forEach((h) => got.add(h)); } else miss.push(t); });
+    // hovedråvarer (kjøtt, fisk, egg …) teller mer enn tilbehør som fløte og løk
+    const score = [...got].reduce((a, h) => a + (FR_MAIN.test(h) ? 3 : 1), 0) - miss.length * 0.3;
+    return { r, hit, miss, need: need.length, score };
+  });
+  const all2 = all;
+  return fridgeTiers(all2, have);
+}
+function fridgeTiers(all2, have) {
+  const all = all2.filter((x) => x.hit >= Math.min(2, have.length));
   // Du kan lage: alt (eller minst 90 % av hovedråvarene). Nesten: mangler 1–2, og du har minst halvparten.
   const can = all.filter((x) => !x.miss.length || (x.need >= 10 && x.hit / x.need >= 0.9)).sort((a, b) => b.hit - a.hit || a.miss.length - b.miss.length).slice(0, 8);
   const canIds = new Set(can.map((x) => x.r.id));
   const almost = all.filter((x) => !canIds.has(x.r.id) && x.miss.length <= 2 && x.hit >= Math.max(1, Math.ceil(x.need / 2))).sort((a, b) => a.miss.length - b.miss.length || b.hit - a.hit).slice(0, 6);
-  return { can, almost };
+  // Med litt mer handling: retter som bruker noe av det du har (gjerne hovedråvaren), men trenger flere ting
+  const shown = new Set(can.concat(almost).map((x) => x.r.id));
+  const more = all2.filter((x) => !shown.has(x.r.id) && x.hit >= 1 && x.miss.length <= 9 && x.score > 0).sort((a, b) => b.score - a.score || a.miss.length - b.miss.length).slice(0, 5);
+  return { can, almost, more };
 }
 const shortIng = (t) => t.replace(/^[\d.,/½¼¾\s-]*(g|kg|dl|l|ss|ts|stk\.?|fedd|bunt|pk|boks|klype|neve|cl|ml)?\.?\s+/i, "").replace(/\(.*?\)/g, "").split(",")[0].trim();
 const FAI = { busy: false, list: null, key: "", open: 0, err: "" };
 const fridgeKey = () => FRIDGE.items.slice().sort().join("|");
 function fridgeRow({ r, miss }, almost) {
-  const m = miss.map(shortIng).filter(Boolean);
-  return `<div class="fr-row"><button class="fr-r" type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(r.title)}</b><small>${esc(r.tid || "")}</small>${miss.length ? `<em class="fr-miss">${miss.length === 1 ? "Mangler bare" : "Mangler"}: ${esc(m.slice(0, 3).join(", "))}</em>` : `<em class="fr-ok">✓ Du har alt</em>`}</span></button>${almost ? `<button class="btn small icon fr-add" type="button" data-fshop="${esc(m.join("|"))}" aria-label="Legg ${esc(m.join(", "))} på handlelisten" title="Legg på handlelisten">${icon("cart", 16)}<b>+</b></button>` : ""}</div>`;
+  const m = [...new Set(miss.map(shortIng).filter(Boolean).map((x) => x.replace(/^(hakket|revet|finhakket|skivet|knust|presset)\s+/i, "")))];
+  return `<div class="fr-row"><button class="fr-r" type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(r.title)}</b><small>${esc(r.tid || "")}</small>${miss.length ? `<em class="fr-miss">${m.length === 1 ? "Mangler bare" : "Mangler"}: ${esc(m.slice(0, 3).join(", "))}${m.length > 3 ? ` + ${m.length - 3} til` : ""}</em>` : `<em class="fr-ok">✓ Du har alt</em>`}</span></button>${almost ? `<button class="btn small icon fr-add" type="button" data-fshop="${esc(m.join("|"))}" aria-label="Legg ${esc(m.join(", "))} på handlelisten" title="Legg på handlelisten">${icon("cart", 16)}<b>+</b></button>` : ""}</div>`;
 }
 function fridgeAiHtml() {
   if (!CAP.sample) return "";
@@ -2871,17 +2883,19 @@ function fridgeAiHtml() {
       const w = x.wine;
       return `<div class="fr-card"><span class="k">${esc(x.kind || "")}</span><h4>${esc(x.title)}</h4>${x.desc ? `<p>${esc(x.desc)}</p>` : ""}
         <div class="fr-meta">${[x.tid, x.level, x.serves ? x.serves + " porsjoner" : ""].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        ${!x.steps ? (x.busy || !x.err ? `<div class="fr-load"><span class="typing">Morten skriver oppskriften …</span></div>` : `<p class="status err">${esc(x.err)}</p><button class="btn small" type="button" data-fadet="${i}">Prøv igjen</button>`)
+          + (x.missing && x.missing.length ? `<p class="muted" style="margin:6px 0 0">Mangler: ${esc(x.missing.join(", "))}</p>` : "") : `
         <div class="fr-ing">${(x.ingredients || []).map((g) => `<div class="${g.has ? "h" : "m"}"><i>${g.has ? "✓" : "+"}</i>${esc(g.text)}</div>`).join("")}${x.basics ? `<div class="b"><i>·</i>${esc(x.basics)}</div>` : ""}</div>
-        <ol class="fr-steps">${(x.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+        <ol class="fr-steps">${(x.steps || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
         ${w ? `<button class="fr-wine" type="button" ${w._m ? `data-wine="${esc(w.id)}"` : `data-vin="${esc(w.id)}"`}><span class="fw">${bottleOf(w, 46)}</span><span><b>Fra kjelleren din:</b> ${esc(w.name)}${x.wineWhy ? ` – ${esc(x.wineWhy)}` : ""}</span></button>` : x.wineTip ? `<p class="fr-wtip">${icon("wine", 14)} ${esc(x.wineTip)}</p>` : ""}
-        <div class="fr-acts"><button class="btn small primary" type="button" data-fasave="${i}">Lagre i Mine oppskrifter</button>${x.missing && x.missing.length ? `<button class="btn small" type="button" data-fshop="${esc(x.missing.join("|"))}">${icon("cart", 14)}Handleliste</button>` : ""}<button class="btn small" type="button" data-faask="${i}">Spør Morten videre</button></div></div>`;
+        <div class="fr-acts">${x.steps ? `<button class="btn small primary" type="button" data-fasave="${i}">Lagre i Mine oppskrifter</button>` : ""}${x.missing && x.missing.length ? `<button class="btn small" type="button" data-fshop="${esc(x.missing.join("|"))}">${icon("cart", 14)}Handleliste</button>` : ""}<button class="btn small" type="button" data-faask="${i}">Spør Morten videre</button></div></div>`;
     }).join("")}</div><div class="fr-acts" style="justify-content:center"><button class="btn small" type="button" data-fai="1">Nye forslag</button></div>`;
   }
   return "";
 }
 function renderFridge() {
   const d = $("#drawerBody"); if (!d) return;
-  const { can, almost } = fridgeMatches(), has = FRIDGE.items.length, aiShown = FAI.busy || (FAI.list && FAI.key === fridgeKey());
+  const { can, almost, more } = fridgeMatches(), has = FRIDGE.items.length, aiShown = FAI.busy || (FAI.list && FAI.key === fridgeKey());
   const ask = has && CAP.sample && !aiShown ? `<div class="fr-morten">${faceSVG(54)}<b>${can.length + almost.length ? "Vil du ha noe annet?" : "Ingen retter i boka passer helt"}</b><p class="muted">Jeg kan finne på 2–3 retter med akkurat det du har.</p><button class="btn primary" type="button" data-fai="1">${icon("chef", 16)}Morten, finn på noe med dette</button>${FAI.err ? `<p class="status err">${esc(FAI.err)}</p>` : ""}</div>` : "";
   d.innerHTML = `<div class="form fridge">
     <p class="muted" style="margin:0">Skriv${CAP.dict ? " eller si" : ""} hva du har, så finner jeg retter i boka. Salt, pepper, olje, smør, hvitløk, buljong, mel og vanlige krydder regner jeg med at du har.</p>
@@ -2891,39 +2905,54 @@ function renderFridge() {
     ${has && !can.length && !almost.length ? ask : ""}
     ${has && can.length ? `<h3 class="cel-h fr-h">Du kan lage <small>${can.length} ${can.length === 1 ? "rett" : "retter"}</small></h3><div class="fr-list">${can.map((x) => fridgeRow(x, false)).join("")}</div>` : ""}
     ${has && almost.length ? `<h3 class="cel-h fr-h">Nesten – handle litt <small>${almost.length} ${almost.length === 1 ? "rett" : "retter"}</small></h3><div class="fr-list">${almost.map((x) => fridgeRow(x, true)).join("")}</div>` : ""}
+    ${has && more.length ? `<h3 class="cel-h fr-h">Bruker noe av det du har <small>handle litt mer</small></h3><div class="fr-list">${more.map((x) => fridgeRow(x, true)).join("")}</div>` : ""}
     ${has && (can.length || almost.length) ? ask : ""}
     ${has ? fridgeAiHtml() : ""}
     ${has && !CAP.sample && !can.length && !almost.length ? `<p class="muted">Fant ingen retter i boka med det. Prøv et annet ord.</p>` : ""}
   </div>`;
   const f = $("#fridgeForm"); if (f) f.onsubmit = (e) => { e.preventDefault(); const v = $("#fridgeIn").value; addFridge(v); };
 }
+// Morten foreslår i to raske steg (så svaret aldri blir for stort eller tar for lang tid):
+// 1) tre korte idéer, 2) hele oppskriften for den du åpner.
+const fridgeCel = () => cellarList().filter((w) => (w.qty || 0) > 0).slice(0, 80).map((w) => `${w.id} | ${w.name} | ${w.type || ""} | ${[w.country, w.district].filter(Boolean).join(", ")} | ${(w.pairing || []).join(", ")}`).join("\n");
 async function fridgeAsk() {
   if (!CAP.sample || FAI.busy || !FRIDGE.items.length) return;
   FAI.busy = true; FAI.err = ""; renderFridge();
-  const cel = cellarList().filter((w) => (w.qty || 0) > 0).slice(0, 80).map((w) => `${w.id} | ${w.name} | ${w.type || ""} | ${[w.country, w.district].filter(Boolean).join(", ")} | ${(w.pairing || []).join(", ")}`).join("\n");
   const chaps = (BOOK && BOOK.sections || []).map((s) => `${s.id}=${s.name}`).join(", ");
   const before = FAI.key === fridgeKey() && FAI.list ? FAI.list.map((x) => x.title).join("; ") : "";
   try {
     const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk. Brukeren har dette i kjøleskapet: ${FRIDGE.items.join(", ")}.
-Foreslå 3 middagsretter som bruker mest mulig av dette. Regn med at brukeren har salt, pepper, olje, smør, hvitløk, buljong, mel, sukker og vanlige tørkede krydder. Hver rett kan mangle høyst 2 andre ting.
+Foreslå 3 middagsretter som bruker mest mulig av dette. Regn med at brukeren har salt, pepper, olje, smør, hvitløk, buljong, mel, sukker og vanlige tørkede krydder. Hver rett kan mangle høyst 2–3 andre ting.
 Rett 1: «Rask hverdagsrett» (under 40 minutter, enkel). Rett 2: «Litt mer forseggjort». Rett 3: «Noe annerledes» (et annet kjøkken eller en annen type rett).${before ? `\nIkke gjenta disse: ${before}.` : ""}
-Skriv på godt norsk bokmål, med norske mål (g, dl, ss, ts) og råvarer som er lette å få tak i. Fremgangsmåten skal ha 4–7 korte steg i riktig rekkefølge (forvarm ovnen først når den trengs).
-Vin: velg den som passer best fra brukerens vinkjeller under (bruk id), eller null hvis ingen passer – da kan du gi et kort generelt vinråd i wineTip.
-Vinkjeller (id | navn | type | område | passer til):
-${cel || "(tom)"}
+Skriv på godt norsk bokmål. Bare idéene nå – ingen ingredienslister eller fremgangsmåte.
 Kapitler i kokeboka: ${chaps}
-Svar bare med JSON: {"dishes":[{"kind":string,"title":string,"desc":string (1 setning),"tid":string (f.eks. «35 min»),"level":"Enkel"|"Middels"|"Krevende","serves":number,"chapterId":string,"ingredients":[{"text":string (mengde + vare),"has":boolean (true hvis det er noe brukeren har)}],"basics":string (basisvarene som brukes, kommaseparert),"missing":[string] (det brukeren må kjøpe, kort),"steps":[string],"wineId":string|null,"wineWhy":string (kort),"wineTip":string}]}`, { modelTier: "default", cache: false, ...(WEBAPP ? { maxTokens: 4000 } : {}) });
-    const list = (v && Array.isArray(v.dishes) ? v.dishes : []).slice(0, 3).map((x) => {
-      const wl = cellarList(); const w = x.wineId ? wl.find((y) => String(y.id) === String(x.wineId)) : null;
-      return { kind: String(x.kind || ""), title: String(x.title || "Forslag"), desc: String(x.desc || ""), tid: String(x.tid || ""), level: String(x.level || ""), serves: +x.serves || 4, chapterId: String(x.chapterId || ""),
-        ingredients: (Array.isArray(x.ingredients) ? x.ingredients : []).map((g) => ({ text: String((g && g.text) || g || ""), has: !!(g && g.has) })).filter((g) => g.text),
-        basics: String(x.basics || ""), missing: (Array.isArray(x.missing) ? x.missing : []).map(String).filter(Boolean).slice(0, 4), steps: (Array.isArray(x.steps) ? x.steps : []).map(String).filter(Boolean),
-        wine: w || null, wineWhy: String(x.wineWhy || ""), wineTip: w ? "" : String(x.wineTip || "") };
-    }).filter((x) => x.ingredients.length && x.steps.length);
+Svar bare med JSON: {"dishes":[{"kind":string,"title":string,"desc":string (1 setning som frister),"tid":string (f.eks. «35 min»),"level":"Enkel"|"Middels"|"Krevende","serves":number,"chapterId":string,"missing":[string] (det brukeren må kjøpe, kort)}]}`, { modelTier: "default", cache: false, ...(WEBAPP ? { maxTokens: 900 } : {}) });
+    const list = (v && Array.isArray(v.dishes) ? v.dishes : []).slice(0, 3).map((x) => ({ kind: String(x.kind || ""), title: String(x.title || "Forslag"), desc: String(x.desc || ""), tid: String(x.tid || ""), level: String(x.level || ""), serves: +x.serves || 4, chapterId: String(x.chapterId || ""),
+      missing: (Array.isArray(x.missing) ? x.missing : []).map(String).filter(Boolean).slice(0, 4), ingredients: null, steps: null, basics: "", wine: null, wineWhy: "", wineTip: "" })).filter((x) => x.title);
     if (!list.length) throw new Error("tomt");
     FAI.list = list; FAI.key = fridgeKey(); FAI.open = 0;
-  } catch (e) { FAI.err = e && e.code === "rate_limited" ? "Morten trenger en liten pause – prøv igjen om litt." : "Morten fikk ikke til forslag akkurat nå. Prøv igjen."; }
+  } catch (e) { FAI.err = e && e.code === "rate_limited" ? "Morten trenger en liten pause – prøv igjen om litt." : e && e.code === "network" ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : "Morten fikk ikke til forslag akkurat nå. Prøv igjen."; }
   FAI.busy = false; if (view.drawer === "fridge") renderFridge();
+  if (FAI.list && FAI.key === fridgeKey()) fridgeDetail(0);
+}
+async function fridgeDetail(i) {
+  const x = FAI.list && FAI.list[i]; if (!x || x.steps || x.busy) return;
+  x.busy = true; x.err = ""; if (view.drawer === "fridge") renderFridge();
+  try {
+    const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk. Skriv oppskriften på «${x.title}» (${x.desc}) for ${x.serves} porsjoner.
+Brukeren har: ${FRIDGE.items.join(", ")}. Regn med salt, pepper, olje, smør, hvitløk, buljong, mel, sukker og vanlige tørkede krydder. Han må kjøpe: ${x.missing.join(", ") || "ingenting"}.
+Godt norsk bokmål, norske mål (g, dl, ss, ts). 4–7 korte steg i riktig rekkefølge (forvarm ovnen først når den trengs).
+Vin: velg den som passer best fra vinkjelleren under (bruk id), eller null – da et kort generelt råd i wineTip.
+Vinkjeller (id | navn | type | område | passer til):
+${fridgeCel() || "(tom)"}
+Svar bare med JSON: {"ingredients":[{"text":string (mengde + vare),"has":boolean (true hvis brukeren har det)}],"basics":string (basisvarene som brukes, kommaseparert),"steps":[string],"wineId":string|null,"wineWhy":string (kort),"wineTip":string}`, { modelTier: "quick", cache: false, ...(WEBAPP ? { maxTokens: 1600 } : {}) });
+    const wl = cellarList(); const w = v && v.wineId ? wl.find((y) => String(y.id) === String(v.wineId)) : null;
+    x.ingredients = (v && Array.isArray(v.ingredients) ? v.ingredients : []).map((g) => ({ text: String((g && g.text) || g || ""), has: !!(g && g.has) })).filter((g) => g.text);
+    x.steps = (v && Array.isArray(v.steps) ? v.steps : []).map(String).filter(Boolean);
+    x.basics = String((v && v.basics) || ""); x.wine = w || null; x.wineWhy = String((v && v.wineWhy) || ""); x.wineTip = w ? "" : String((v && v.wineTip) || "");
+    if (!x.ingredients.length || !x.steps.length) { x.ingredients = null; x.steps = null; throw new Error("tomt"); }
+  } catch (e) { x.err = e && e.code === "rate_limited" ? "Morten trenger en liten pause – prøv igjen om litt." : "Fikk ikke hentet oppskriften. Prøv igjen."; }
+  x.busy = false; if (view.drawer === "fridge") renderFridge();
 }
 async function fridgeSaveDish(i) {
   const x = FAI.list && FAI.list[i]; if (!x) return;
@@ -6065,10 +6094,11 @@ document.addEventListener("click", (ev) => {
   if (d.frm) { FRIDGE.items.splice(+d.frm, 1); fridgeSave(); renderFridge(); return; }
   if (d.fclear) { FRIDGE.items = []; fridgeSave(); renderFridge(); return; }
   if (d.fai) { fridgeAsk(); return; }
-  if (d.faopen) { FAI.open = +d.faopen; renderFridge(); return; }
+  if (d.faopen) { FAI.open = +d.faopen; renderFridge(); fridgeDetail(FAI.open); return; }
+  if (d.fadet) { const x = FAI.list && FAI.list[+d.fadet]; if (x) { x.err = ""; fridgeDetail(+d.fadet); } return; }
   if (d.fasave) { fridgeSaveDish(+d.fasave); return; }
   if (d.fshop) { fridgeShop(d.fshop); return; }
-  if (d.faask) { const x = FAI.list && FAI.list[+d.faask]; if (!x) return; chef.ctx = null; chef.msgs = []; closeDrawer(); openDrawer("chef"); setTimeout(() => askChef(`Jeg har ${FRIDGE.items.join(", ")} i kjøleskapet, og du foreslo «${x.title}». Kan du hjelpe meg videre med den retten?`), 250); return; }
+  if (d.faask) { const x = FAI.list && FAI.list[+d.faask]; if (!x) return; if (chef.mode === "somm") chefMode("kokk"); chef.ctx = null; chef.msgs = []; closeDrawer(); openDrawer("chef"); setTimeout(() => askChef(`Jeg har ${FRIDGE.items.join(", ")} i kjøleskapet, og du foreslo «${x.title}». Kan du hjelpe meg videre med den retten?`), 250); return; }
   if (d.fmic) { if (CAP.dict) { voice.target = "fridge"; voice.base = ""; CAP.dict.start().catch(() => {}); toast("Si hva du har …"); } return; }
   if (d.tfood !== undefined) { TONIGHT.food = d.tfood; TONIGHT.n = 0; renderCelBody(); return; }
   if (d.tnext) { TONIGHT.n++; renderCelBody(); return; }
