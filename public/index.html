@@ -2069,7 +2069,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "04.12.2026 08:42"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "04.12.2026 08:48"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -2941,17 +2941,23 @@ async function fridgeDetail(i) {
   try {
     const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk. Skriv oppskriften på «${x.title}» (${x.desc}) for ${x.serves} porsjoner.
 Brukeren har: ${FRIDGE.items.join(", ")}. Regn med salt, pepper, olje, smør, hvitløk, buljong, mel, sukker og vanlige tørkede krydder. Han må kjøpe: ${x.missing.join(", ") || "ingenting"}.
-Godt norsk bokmål, norske mål (g, dl, ss, ts). 4–7 korte steg i riktig rekkefølge (forvarm ovnen først når den trengs).
+Godt norsk bokmål, norske mål (g, dl, ss, ts). Høyst 12 ingredienser og 4–7 korte steg i riktig rekkefølge (forvarm ovnen først når den trengs). Hold det kort.
 Vin: velg den som passer best fra vinkjelleren under (bruk id), eller null – da et kort generelt råd i wineTip.
 Vinkjeller (id | navn | type | område | passer til):
 ${fridgeCel() || "(tom)"}
-Svar bare med JSON: {"ingredients":[{"text":string (mengde + vare),"has":boolean (true hvis brukeren har det)}],"basics":string (basisvarene som brukes, kommaseparert),"steps":[string],"wineId":string|null,"wineWhy":string (kort),"wineTip":string}`, { modelTier: "quick", cache: false, ...(WEBAPP ? { maxTokens: 1600 } : {}) });
+Svar bare med JSON: {"ingredients":[{"text":string (mengde + vare),"has":boolean (true hvis brukeren har det)}],"basics":string (basisvarene som brukes, kommaseparert),"steps":[string],"wineId":string|null,"wineWhy":string (kort),"wineTip":string}`, { modelTier: x.tries ? "default" : "quick", cache: false, ...(WEBAPP ? { maxTokens: 2500 } : {}) });
     const wl = cellarList(); const w = v && v.wineId ? wl.find((y) => String(y.id) === String(v.wineId)) : null;
     x.ingredients = (v && Array.isArray(v.ingredients) ? v.ingredients : []).map((g) => ({ text: String((g && g.text) || g || ""), has: !!(g && g.has) })).filter((g) => g.text);
     x.steps = (v && Array.isArray(v.steps) ? v.steps : []).map(String).filter(Boolean);
     x.basics = String((v && v.basics) || ""); x.wine = w || null; x.wineWhy = String((v && v.wineWhy) || ""); x.wineTip = w ? "" : String((v && v.wineTip) || "");
     if (!x.ingredients.length || !x.steps.length) { x.ingredients = null; x.steps = null; throw new Error("tomt"); }
-  } catch (e) { x.err = e && e.code === "rate_limited" ? "Morten trenger en liten pause – prøv igjen om litt." : "Fikk ikke hentet oppskriften. Prøv igjen."; }
+  } catch (e) {
+    x.tries = (x.tries || 0) + 1;
+    const why = e && e.code === "rate_limited" ? "Morten trenger en liten pause – prøv igjen om litt." : e && e.code === "network" ? "Fikk ikke kontakt. Sjekk nettet og prøv igjen." : e && (e.code === "timeout" || e.code === "truncated") ? "Oppskriften ble for lang. Prøv igjen – da gjør jeg den kortere." : "Fikk ikke hentet oppskriften. Prøv igjen.";
+    // første feil: prøv én gang til med det andre modellnivået før vi gir opp
+    if (x.tries === 1 && !(e && (e.code === "rate_limited" || e.code === "network"))) { x.busy = false; return fridgeDetail(i); }
+    x.err = why;
+  }
   x.busy = false; if (view.drawer === "fridge") renderFridge();
 }
 async function fridgeSaveDish(i) {

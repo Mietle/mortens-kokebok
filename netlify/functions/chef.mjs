@@ -40,6 +40,7 @@ export default async (req, context) => {
     messages,
     ...(typeof body.system === "string" && body.system ? { system: body.system.slice(0, 4000) } : {}),
     ...(tools.length ? { tools } : {}),
+    ...(body.stream ? { stream: true } : {}),
   };
   let r;
   try {
@@ -49,6 +50,20 @@ export default async (req, context) => {
       body: JSON.stringify(payload),
     });
   } catch (e) { return json(502, { message: "Fikk ikke kontakt med Claude. Prøv igjen." }); }
+  // Strømming: svaret sendes videre bit for bit, så lange svar ikke stopper på tidsgrensen for vanlige svar
+  if (body.stream && r.ok && r.body) {
+    const [toClient, toStats] = r.body.tee();
+    (async () => { // forbruk til statistikken (bare antall tokens)
+      try {
+        const rd = toStats.getReader(), dec = new TextDecoder(); let buf = "", inT = 0, outT = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true });
+          for (const m of buf.matchAll(/"input_tokens":(\d+)/g)) inT = Math.max(inT, +m[1]); for (const m of buf.matchAll(/"output_tokens":(\d+)/g)) outT = Math.max(outT, +m[1]); buf = buf.slice(-200); }
+        const day = new Date().toISOString().slice(0, 10);
+        await getStore({ name: "stats" }).setJSON(`u/${day}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`, { in: inT, out: outT, model: payload.model });
+      } catch (e) {}
+    })();
+    return new Response(toClient, { status: 200, headers: { "content-type": "text/event-stream; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" } });
+  }
   const out = await r.json().catch(() => null);
   if (!r.ok || !out) {
     const msg = (out && out.error && out.error.message) || "";

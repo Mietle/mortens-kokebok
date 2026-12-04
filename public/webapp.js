@@ -19,11 +19,34 @@
     return msgs;
   }
 
-  async function call(body, signal) {
+  // Svarene strømmes (server-sent events fra Claude via /api/chef) og settes sammen her til samme form som et vanlig svar.
+  async function readStream(r, onDelta) {
+    const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "", stop = null; const blocks = [];
+    const handle = (ev) => {
+      if (ev.type === "content_block_start") { const b = ev.content_block || {}; blocks[ev.index] = b.type === "tool_use" ? { type: "tool_use", id: b.id, name: b.name, _json: "" } : { type: b.type || "text", text: b.text || "" }; }
+      else if (ev.type === "content_block_delta") { const b = blocks[ev.index]; const d = ev.delta || {}; if (!b) return; if (d.type === "text_delta") { b.text += d.text; if (onDelta) onDelta(d.text); } else if (d.type === "input_json_delta") b._json += d.partial_json || ""; }
+      else if (ev.type === "content_block_stop") { const b = blocks[ev.index]; if (b && b.type === "tool_use") { try { b.input = b._json ? JSON.parse(b._json) : {}; } catch (e) { b.input = {}; } delete b._json; } }
+      else if (ev.type === "message_delta") { if (ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason; }
+      else if (ev.type === "error") throw err("failed", "feil", /overload/i.test(JSON.stringify(ev)) ? "Morten er opptatt akkurat nå. Prøv igjen om litt." : "Noe gikk galt underveis. Prøv igjen.");
+    };
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf("\n\n")) >= 0) { const chunk = buf.slice(0, i); buf = buf.slice(i + 2); const line = chunk.split("\n").find((l) => l.startsWith("data:")); if (!line) continue; let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; } handle(ev); }
+    }
+    if (!stop) throw err("failed", "avbrutt", "Svaret ble avbrutt. Prøv igjen.");
+    return { content: blocks.filter(Boolean).map((b) => (b.type === "text" ? { type: "text", text: b.text } : b)), stop_reason: stop };
+  }
+
+  async function call(body, signal, onDelta) {
     let r;
-    try { r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal }); }
+    try { r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, stream: true }), signal }); }
     catch (e) { if (e && e.name === "AbortError") throw e; throw err("network", "Ingen nettforbindelse", "Fikk ikke kontakt. Sjekk nettet og prøv igjen."); }
+    if (r.ok && /event-stream/.test(r.headers.get("content-type") || "") && r.body) {
+      try { return await readStream(r, onDelta); } catch (e) { if (e && e.name === "AbortError") throw e; if (e && e.code) throw e; throw err("network", "brudd", "Forbindelsen ble brutt. Prøv igjen."); }
+    }
     let j = null; try { j = await r.json(); } catch (e) {}
+    if (!j && (r.status === 502 || r.status === 504)) throw err("timeout", "tidsavbrudd", "Svaret tok for lang tid. Prøv igjen.");
     if (r.status === 429) throw err("rate_limited", "rate", (j && j.message) || "Morten trenger en liten pause. Prøv igjen litt senere.");
     if (!r.ok || !j) throw err("failed", "feil", (j && j.message) || "Noe gikk galt. Prøv å spørre på nytt.");
     return j;
@@ -35,7 +58,9 @@
     let messages = await toMessages(input, opts.images);
     let text = "";
     for (let round = 0; round < 6; round++) {
-      const res = await call({ messages, tools: defs, tier: opts.modelTier || "default", system: opts.system || "", ...(opts.maxTokens ? { max: opts.maxTokens } : {}) }, opts.signal);
+      const prev = text; let live = "";
+      const onDelta = opts.onText ? (d) => { live += d; try { opts.onText({ text: prev ? prev + "\n\n" + live : live, delta: d }); } catch (e) {} } : null;
+      const res = await call({ messages, tools: defs, tier: opts.modelTier || "default", system: opts.system || "", ...(opts.maxTokens ? { max: opts.maxTokens } : {}) }, opts.signal, onDelta);
       const blocks = res.content || [];
       const said = blocks.filter((b) => b.type === "text").map((b) => b.text).join("");
       if (said) { text = text ? text + "\n\n" + said : said; if (opts.onText) try { opts.onText({ text, delta: said }); } catch (e) {} }
@@ -56,6 +81,7 @@
   sample.json = async (input, opts = {}) => {
     const system = "Svar KUN med gyldig JSON, uten forklaring og uten ```-blokker.";
     const r = await sample(input, { ...opts, tools: [], system });
+    if (r.truncated) throw err("truncated", "kuttet", "Svaret ble for langt. Prøv igjen.");
     const t = r.text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
     const m = t.match(/[\[{][\s\S]*[\]}]/);
     try { return JSON.parse(m ? m[0] : t); } catch (e) { throw err("bad_json", "Ugyldig svar", "Fikk et uventet svar. Prøv igjen."); }
