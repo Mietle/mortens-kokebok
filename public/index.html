@@ -222,6 +222,7 @@ body.page-cellar .kpis, body.page-cellar #shelves, body.page-cellar .filterbar, 
 .scan-view video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .scan-frame { position: absolute; left: 10%; right: 10%; top: 36%; height: 26%; border: 3px solid var(--ember); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .45); }
 .scan-frame i { position: absolute; left: 8px; right: 8px; top: 50%; height: 2px; background: #ff6a3d; box-shadow: 0 0 12px #ff6a3d; animation: scanline 1.6s ease-in-out infinite; }
+.scan-frame.qr { left: 50%; right: auto; width: min(64%, 300px); aspect-ratio: 1; height: auto; top: 50%; transform: translate(-50%, -50%); }
 @keyframes scanline { 0%, 100% { transform: translateY(-30px); } 50% { transform: translateY(30px); } }
 .vfound { gap: 12px; } .vf-top { display: flex; gap: 14px; align-items: center; } .vf-b { flex: none; width: 80px; display: grid; place-items: center; } .vf-b img, .vf-b svg { max-height: 150px; max-width: 80px; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, .5)); }
 .vf-top h3 { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 6px 0 2px; } .vf-top .muted { margin: 0; font-size: 13px; }
@@ -1180,6 +1181,10 @@ body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data
 .hhf { display: grid; gap: 6px; } .hhf span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .hhf .input { width: 100%; box-sizing: border-box; }
 .hhcode { font: 600 24px var(--sans) !important; letter-spacing: .18em; text-align: center; text-transform: uppercase; }
+.hhcode::placeholder { font-size: 17px; font-weight: 500; letter-spacing: .01em; text-transform: none; color: rgba(246, 236, 226, .55); }
+.hhcode:placeholder-shown { border-color: rgba(234, 165, 96, .55) !important; box-shadow: 0 0 0 3px rgba(234, 165, 96, .1); }
+.hhscanbtn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
+.hhv .or-line { margin: 2px 0; }
 .hhnote { font-size: 13.5px; color: var(--muted); background: rgba(234, 165, 96, .08); border: 1px solid rgba(234, 165, 96, .28); border-radius: 14px; padding: 10px 12px; line-height: 1.45; }
 .hhnote b { color: var(--ink, #f6ece2); }
 .hhmsg { text-align: left; min-height: 0; } .hhmsg:empty { display: none; } .hhmsg.err { color: #f2a3a3; }
@@ -2069,7 +2074,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "04.12.2026 08:48"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "10.12.2026 19:04"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -4876,33 +4881,33 @@ function scanStop() {
   if (SCAN.stream) { SCAN.stream.getTracks().forEach((t) => t.stop()); SCAN.stream = null; }
   if (SCAN.el) { SCAN.el.remove(); SCAN.el = null; lock(!!$("#drawer") || !!$("#sheet")); }
 }
-async function scanOpen(onEan) {
-  scanStop(); SCAN.done = false;
+async function scanOpen(onEan, opt = {}) {
+  scanStop(); SCAN.done = false; const QR = !!opt.qr;
   const el = document.createElement("div"); el.className = "mkprev scanv"; SCAN.el = el;
-  el.innerHTML = `<div class="scan-in"><p class="scan-t">Hold strekkoden inne i rammen</p><div class="scan-view"><video playsinline muted autoplay></video><div class="scan-frame"><i></i></div></div><p class="scan-s" id="scanS">Starter kameraet …</p><button class="btn" type="button" data-scanx="1">Avbryt</button></div>`;
+  el.innerHTML = `<div class="scan-in"><p class="scan-t">${QR ? "Hold QR-koden inne i rammen" : "Hold strekkoden inne i rammen"}</p><div class="scan-view"><video playsinline muted autoplay></video><div class="scan-frame${QR ? " qr" : ""}"><i></i></div></div><p class="scan-s" id="scanS">Starter kameraet …</p><button class="btn" type="button" data-scanx="1">Avbryt</button></div>`;
   el.addEventListener("click", (e) => { if (e.target.closest("[data-scanx]") || e.target === el) scanStop(); });
   document.body.appendChild(el); lock(true);
   const v = el.querySelector("video"), st = el.querySelector("#scanS");
-  const got = (code) => { if (SCAN.done) return; const ean = String(code || "").replace(/\D/g, ""); if (ean.length < 8) return; SCAN.done = true; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} scanStop(); (typeof onEan === "function" ? onEan : vmpFind)(ean); };
+  const got = (code) => { if (SCAN.done) return; if (QR) { const raw = String(code || ""), m = /husstand=([A-Za-z0-9%-]+)/.exec(raw) || /^\s*([A-Za-z]{2,}-?\d{3,})\s*$/.exec(raw); if (!m) { st.textContent = "Det var ikke en husstandskode – prøv igjen"; return; } SCAN.done = true; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} scanStop(); opt.onCode(decodeURIComponent(m[1]).toUpperCase()); return; } const ean = String(code || "").replace(/\D/g, ""); if (ean.length < 8) return; SCAN.done = true; try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} scanStop(); (typeof onEan === "function" ? onEan : vmpFind)(ean); };
   try {
     let det = null;
-    if ("BarcodeDetector" in window) { try { const f = await window.BarcodeDetector.getSupportedFormats(); if (f.includes("ean_13")) det = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"].filter((x) => f.includes(x)) }); } catch (e) {} }
+    if ("BarcodeDetector" in window) { try { const f = await window.BarcodeDetector.getSupportedFormats(); if (QR && f.includes("qr_code")) det = new window.BarcodeDetector({ formats: ["qr_code"] }); else if (!QR && f.includes("ean_13")) det = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"].filter((x) => f.includes(x)) }); } catch (e) {} }
     if (det) {
       SCAN.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false });
       if (!SCAN.el) { scanStop(); return; }
-      v.srcObject = SCAN.stream; await v.play().catch(() => {}); st.textContent = "Leter etter strekkode …";
+      v.srcObject = SCAN.stream; await v.play().catch(() => {}); st.textContent = QR ? "Leter etter QR-kode …" : "Leter etter strekkode …";
       const tick = async () => { if (!SCAN.el || SCAN.done) return; try { if (v.readyState >= 2) { const r = await det.detect(v); if (r && r[0]) return got(r[0].rawValue); } } catch (e) {} SCAN.timer = setTimeout(tick, 200); };
       tick();
     } else {
       if (!window.ZXing) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/zxing.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
       if (!SCAN.el) return;
-      const Z = window.ZXing, hints = new Map(); hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+      const Z = window.ZXing, hints = new Map(); hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, QR ? [Z.BarcodeFormat.QR_CODE] : [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
       SCAN.reader = new Z.BrowserMultiFormatReader(hints, 200);
-      st.textContent = "Leter etter strekkode …";
+      st.textContent = QR ? "Leter etter QR-kode …" : "Leter etter strekkode …";
       await SCAN.reader.decodeFromConstraints({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false }, v, (res) => { if (res) got(res.getText()); });
     }
   } catch (e) {
-    if (st) st.textContent = e && e.name === "NotAllowedError" ? "Appen fikk ikke bruke kameraet. Skriv inn tallene under strekkoden i stedet." : "Fikk ikke startet kameraet. Skriv inn tallene under strekkoden i stedet.";
+    if (st) st.textContent = (e && e.name === "NotAllowedError" ? "Appen fikk ikke bruke kameraet." : "Fikk ikke startet kameraet.") + (QR ? " Skriv inn koden i stedet." : " Skriv inn tallene under strekkoden i stedet.");
   }
 }
 async function vmpFind(ean) {
@@ -5850,19 +5855,19 @@ function hhRender() {
   } else if (s === "join") {
     const pk = HHUI.peek;
     html = `<form class="rsh-card hh" data-hhform="join"><p class="kicker">Bli med</p><h3>Bli med i en husstand</h3>
-      <p class="hhlead">Skriv inn koden du har fått${"BarcodeDetector" in window ? ", eller skann QR-koden" : ""}.</p>
-      ${"BarcodeDetector" in window ? `<div class="hhcam" id="hhCam">${HHUI.stream ? `<video id="hhVid" playsinline muted></video><i></i>` : `<button class="btn small" type="button" data-hhscan="1">Skann QR-kode med kameraet</button>`}</div>` : ""}
-      <label class="hhf"><span>Kode</span><input class="input hhcode" id="hhCode" maxlength="16" placeholder="LAKS-4821" value="${esc(HHUI.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></label>
+      <p class="hhlead">Skann QR-koden på den andre enheten, eller skriv inn koden som står under den.</p>
+      ${navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? `<button class="btn primary hhscanbtn" type="button" data-hhscan="1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Skann QR-koden</button><div class="or-line">eller skriv inn koden</div>` : ""}
+      <label class="hhf"><span>Kode</span><input class="input hhcode" id="hhCode" maxlength="16" placeholder="Trykk her og skriv koden" value="${esc(HHUI.code)}" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></label>
       <div id="hhPeek">${pk ? `<div class="hhnote"><b>${esc(pk.name)}</b> · ${pk.devices} ${pk.devices === 1 ? "enhet" : "enheter"}<br>Det du allerede har på denne enheten blir slått sammen med husstanden – ingenting slettes.</div>` : ""}</div>
       <label class="hhf"><span>Ditt navn</span><input class="input" id="hhPerson" maxlength="30" placeholder="F.eks. Ellen" value="${esc(person)}" autocomplete="given-name" required></label>
-      <button class="btn primary" type="submit" ${HHUI.busy || !pk ? "disabled" : ""}>${HHUI.busy ? "Kobler til …" : pk ? "Bli med i " + esc(pk.name) : "Bli med"}</button>
+      <button class="btn primary" type="submit" ${HHUI.busy || !pk ? "disabled" : ""}>${HHUI.busy ? "Kobler til …" : pk ? "Bli med i " + esc(pk.name) : "Skriv inn koden først"}</button>
       ${hhLine()}<button class="btn small" type="button" data-hhgo="${g ? "home" : "start"}">${icon("left", 15)}Tilbake</button></form>`;
   } else if (s === "home" && g) {
     const inv = g.invite, url = inv ? location.origin + "/#husstand=" + encodeURIComponent(inv.code) : "";
     const until = inv ? new Date(inv.exp).toLocaleString("nb-NO", { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
     html = `<div class="rsh-card hh"><p class="kicker">Husstand</p><h3>${esc(g.name)}</h3>
       <p class="hhlead">Alle enhetene under ser akkurat det samme: ${HH_WHAT}.</p>
-      ${canHH("invite") ? `<div class="hhqr">${inv ? `<div class="q" id="hhQr" data-url="${esc(url)}"></div><div class="hhcodebig">${esc(inv.code)}</div><small>Åpne appen på den nye mobilen, trykk «Om» → «Kom i gang» → «Bli med», og skriv inn koden – eller skann QR-koden med kameraet. Gjelder til ${esc(until)}.</small>
+      ${canHH("invite") ? `<div class="hhqr">${inv ? `<div class="q" id="hhQr" data-url="${esc(url)}"></div><div class="hhcodebig">${esc(inv.code)}</div><small>Åpne appen på den nye mobilen, trykk «Om» → «Kom i gang» → «Bli med i en husstand» → «Skann QR-koden» – eller skriv inn koden. Bruk skanneren i appen, ikke kamera-appen. Gjelder til ${esc(until)}.</small>
         <div class="hhrow"><button class="btn small primary" type="button" data-hhsend="1">${ill("send")}Send koden</button><button class="btn small" type="button" data-hhnew="1">Ny kode</button></div>` : `<span class="typing">Lager invitasjonskode …</span>`}</div>` : `<div class="hhlock"><b>🔒 Invitasjoner</b><p>Det er ${esc(hhAdminName())} som inviterer nye enheter i denne husstanden.</p></div>`}
       ${hhRightsHtml(g)}
       <div class="hhdev"><h4>Enheter i husstanden</h4>${g.devices.map((d) => { const n = hhSplitName(d.name); return `<div class="hhd"><span class="av">${esc((n.person || n.kind || "?").trim().charAt(0).toUpperCase())}</span><span class="nm"><b>${esc(n.person || "Uten navn")}${d.id === g.admin ? `<span class="hhcrown">Hovedbruker</span>` : ""}</b><small>${esc(n.kind)} · ${d.id === g.did ? `denne enheten · <button type="button" class="hhme" data-hhme="1">Endre mitt navn</button>` : "sist aktiv " + esc(hhAgo(d.seen))}</small></span>${d.id === g.did ? `<span class="ok">● ${esc(g.status === "ok" || g.status === "idle" ? "Synkronisert" : hhStatus(g))}</span>` : (canHH("invite") && (g.isAdmin || d.id !== g.admin) ? `<button class="xbtn" type="button" data-hhrm="${esc(d.id)}" aria-label="Fjern ${esc(d.name)}" title="Fjern fra husstanden">${icon("x", 15)}</button>` : "")}</div>`; }).join("")}</div>
@@ -5928,7 +5933,7 @@ async function hhPeek() {
   const m = HHUI.el.querySelector(".hhmsg"); if (m) { m.textContent = HHUI.msg; m.classList.toggle("err", !!HHUI.msg); }
   hhJoinBtn();
 }
-function hhJoinBtn() { const b = HHUI.el && HHUI.el.querySelector('[data-hhform="join"] button[type="submit"]'); if (!b) return; b.disabled = HHUI.busy || !HHUI.peek; b.textContent = HHUI.busy ? "Kobler til …" : HHUI.peek ? "Bli med i " + HHUI.peek.name : "Bli med"; }
+function hhJoinBtn() { const b = HHUI.el && HHUI.el.querySelector('[data-hhform="join"] button[type="submit"]'); if (!b) return; b.disabled = HHUI.busy || !HHUI.peek; b.textContent = HHUI.busy ? "Kobler til …" : HHUI.peek ? "Bli med i " + HHUI.peek.name : HHUI.code.replace(/[^A-Z0-9]/gi, "").length >= 6 ? "Sjekker koden …" : "Skriv inn koden først"; }
 async function hhSubmit(kind) {
   const x = HHX(); if (!x || HHUI.busy) return;
   const person = ($("#hhPerson") && $("#hhPerson").value.trim()) || "";
@@ -5958,7 +5963,7 @@ async function hhClick(e) {
   const t = e.target.closest("button"); if (!t) return; const d = t.dataset, x = HHX();
   if (d.hhclose) { hhClose(); return; }
   if (d.hhgo) { hhStopScan(); hhOpen(d.hhgo); return; }
-  if (d.hhscan) { hhStartScan(); return; }
+  if (d.hhscan) { scanOpen(null, { qr: true, onCode: (c) => { HHUI.code = c; hhRender(); hhPeek(); } }); return; }
   if (d.hhsync) { x.sync().then(() => hhRender()); return; }
   if (d.hhnew) { try { await x.invite(); } catch (err) { HHUI.msg = err.message; } hhRender(); return; }
   if (d.hhsend) {
