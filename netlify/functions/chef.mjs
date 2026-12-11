@@ -70,7 +70,8 @@ export default async (req, context) => {
     console.error("Anthropic-feil", r.status, msg);
     if (r.status === 429 || r.status === 529) return json(429, { message: "Morten er opptatt akkurat nå. Prøv igjen om litt." });
     if (/credit|billing|balance/i.test(msg)) return json(402, { message: "«Spør Morten» er tom for kreditt. Si fra til Morten." });
-    return json(502, { message: "Noe gikk galt hos Claude. Prøv igjen." });
+    const why = r.status === 400 ? "ugyldig forespørsel" : r.status === 401 || r.status === 403 ? "tilgang" : r.status === 404 ? "modell ikke funnet" : r.status === 413 ? "for stor" : "feil";
+    return json(502, { message: `Noe gikk galt hos Claude (${r.status} – ${why}). Prøv igjen.` });
   }
   try { // forbruk til statistikken (bare antall tokens, ikke innholdet)
     const u = out.usage || {}; const day = new Date().toISOString().slice(0, 10);

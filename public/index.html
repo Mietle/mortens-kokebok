@@ -2088,7 +2088,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "10.12.2026 19:45"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "11.12.2026 21:35"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}

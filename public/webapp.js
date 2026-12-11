@@ -23,8 +23,14 @@
   async function readStream(r, onDelta) {
     const rd = r.body.getReader(), dec = new TextDecoder(); let buf = "", stop = null; const blocks = [];
     const handle = (ev) => {
-      if (ev.type === "content_block_start") { const b = ev.content_block || {}; blocks[ev.index] = b.type === "tool_use" ? { type: "tool_use", id: b.id, name: b.name, _json: "" } : { type: b.type || "text", text: b.text || "" }; }
-      else if (ev.type === "content_block_delta") { const b = blocks[ev.index]; const d = ev.delta || {}; if (!b) return; if (d.type === "text_delta") { b.text += d.text; if (onDelta) onDelta(d.text); } else if (d.type === "input_json_delta") b._json += d.partial_json || ""; }
+      // blokkene tas vare på nøyaktig slik Claude sendte dem (også tankeblokker med signatur), så de kan sendes tilbake uendret etter et verktøykall
+      if (ev.type === "content_block_start") { const b = { ...(ev.content_block || { type: "text", text: "" }) }; if (b.type === "tool_use") { b._json = ""; b.input = {}; } blocks[ev.index] = b; }
+      else if (ev.type === "content_block_delta") { const b = blocks[ev.index]; const d = ev.delta || {}; if (!b) return;
+        if (d.type === "text_delta") { b.text = (b.text || "") + d.text; if (onDelta) onDelta(d.text); }
+        else if (d.type === "input_json_delta") b._json += d.partial_json || "";
+        else if (d.type === "thinking_delta") b.thinking = (b.thinking || "") + (d.thinking || "");
+        else if (d.type === "signature_delta") b.signature = (b.signature || "") + (d.signature || "");
+        else if (d.type === "citations_delta" && d.citation) (b.citations = b.citations || []).push(d.citation); }
       else if (ev.type === "content_block_stop") { const b = blocks[ev.index]; if (b && b.type === "tool_use") { try { b.input = b._json ? JSON.parse(b._json) : {}; } catch (e) { b.input = {}; } delete b._json; } }
       else if (ev.type === "message_delta") { if (ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason; }
       else if (ev.type === "error") throw err("failed", "feil", /overload/i.test(JSON.stringify(ev)) ? "Morten er opptatt akkurat nå. Prøv igjen om litt." : "Noe gikk galt underveis. Prøv igjen.");
@@ -35,7 +41,7 @@
       let i; while ((i = buf.indexOf("\n\n")) >= 0) { const chunk = buf.slice(0, i); buf = buf.slice(i + 2); const line = chunk.split("\n").find((l) => l.startsWith("data:")); if (!line) continue; let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; } handle(ev); }
     }
     if (!stop) throw err("failed", "avbrutt", "Svaret ble avbrutt. Prøv igjen.");
-    return { content: blocks.filter(Boolean).map((b) => (b.type === "text" ? { type: "text", text: b.text } : b)), stop_reason: stop };
+    return { content: blocks.filter(Boolean), stop_reason: stop };
   }
 
   async function call(body, signal, onDelta) {
@@ -66,7 +72,8 @@
       if (said) { text = text ? text + "\n\n" + said : said; if (opts.onText) try { opts.onText({ text, delta: said }); } catch (e) {} }
       const uses = blocks.filter((b) => b.type === "tool_use");
       if (res.stop_reason !== "tool_use" || !uses.length) return { text, truncated: res.stop_reason === "max_tokens" };
-      messages = messages.concat([{ role: "assistant", content: blocks }]);
+      // tomme tekstbiter (bare mellomrom) avvises av Claude hvis de sendes tilbake
+      messages = messages.concat([{ role: "assistant", content: blocks.filter((b) => !(b.type === "text" && !String(b.text || "").trim())) }]);
       const results = [];
       for (const u of uses) {
         const t = tools.find((x) => x.name === u.name);
