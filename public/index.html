@@ -1018,6 +1018,8 @@ a.btn { color: inherit; text-decoration: none; }
 .bwrow .t small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 .bwrow .bno { font-style: normal; color: #f0a9b9; }
 .unplaced { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 10px 12px 10px 14px; border-radius: 16px; border: 1px solid rgba(234, 165, 96, .4); background: rgba(234, 165, 96, .08); font-size: 13.5px; }
+.vupd { margin: 6px 0 0; display: grid; gap: 2px; font-size: 12.5px; color: var(--muted); }
+.vupd .linkbtn { justify-self: start; background: none; border: 0; padding: 4px 0; color: #eaa560; font: 600 14px var(--sans); cursor: pointer; }
 .loctag { display: inline-block; margin-top: 5px; font-size: 11px; line-height: 1.3; color: #f0a9b9; background: rgba(230, 138, 160, .1); border: 1px solid rgba(230, 138, 160, .25); border-radius: 999px; padding: 2px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .d-head .hedit { margin-left: auto; }
 #drawer.editing .d-foot { display: none; }
@@ -2088,7 +2090,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "11.12.2026 21:35"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "12.12.2026 11:31"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -3273,7 +3275,7 @@ function sWine(w) {
     lager: SHOP_ON() ? stockOf(w) : null });
 }
 function sWineFull(w) {
-  return sClean(Object.assign(sWine(w), { kode: vmpCodeOf(w), produsent: w.producer, farge: w.color, lukt: w.smell, smak_vmp: w.taste, stil: w.style, alkohol: w.alcohol, sukker: w.sugar, syre: w.acid,
+  return sClean(Object.assign(sWine(w), { kode: vmpCodeOf(w), produsent: w.producer, farge: w.color, lukt: w.smell, smak_vmp: w.taste, stil: w.style, alkohol: w.alcohol, sukker: w.sugar, syre: w.acid, metode: w.method, lagring: w.storage, lukking: w.cork,
     kjopt: (w.buys || []).map((b) => `${b.d || ""} ${b.n || 1} fl.${b.p ? " " + Math.round(b.p) + " kr" : ""}`.trim()).slice(-6),
     drukket_datoer: (w.drunk || []).map((b) => b.d).filter(Boolean).slice(-6) }));
 }
@@ -4440,7 +4442,7 @@ function renderMyWine() {
   if (VMP_ON && !POP) popLoad().then((x) => { if (x && popOf(w) && view.drawer === "vin" && myv.id === w.id) renderMyWine(); });
   const col = WCOL[w.type] || BCOL[w.type] || "#9a98a5";
   const region = [w.country, w.district, w.sub].filter(Boolean).join(" · ");
-  const facts = [["Produsent", w.producer], ["Druer", w.grapes], ["Stil", w.style], ["Utvalg", vmpCodeOf(w) ? selOf(vmpCodeOf(w)) : ""], ["Alkohol", w.alcohol], ["Sukker", w.sugar], ["Syre", w.acid], ["Lagring", w.storage], ["Korken", w.cork], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
+  const facts = [["Produsent", w.producer], ["Druer", w.grapes], ["Stil", w.style], ["Utvalg", vmpCodeOf(w) ? selOf(vmpCodeOf(w)) : ""], ["Alkohol", w.alcohol], ["Sukker", w.sugar], ["Syre", w.acid], ["Lagring", w.storage], ["Metode", w.method], ["Korken", w.cork], ["Volum", w.volume], ["Pris", w.price ? Math.round(w.price) + " kr" : ""]].filter(([, v]) => v);
   const recs = recipesForPairing(w.pairing, 6);
   const lacks = !w.smell || !w.taste || !w.grapes, wcode = vmpCodeOf(w);
   const needVmp = VMP_ON && lacks, tried = !!(wcode && w.detailsAt && w.vmpTried);
@@ -4469,6 +4471,7 @@ function renderMyWine() {
     ${(w.pairing || []).length ? `<div class="wd-note"><div class="k">Passer til</div><div class="row" style="gap:6px">${w.pairing.map((p) => `<span class="chip" style="height:30px;cursor:default">${esc(p)}</span>`).join("")}</div></div>` : ""}
     ${recs.length ? `<div class="wd-note"><div class="k">Lag dette til fra kokeboka</div><div class="wd-recs">${recs.map((r) => `<button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span>${esc(r.title)}</span></button>`).join("")}</div></div>` : ""}
     ${facts.length ? `<dl class="wd-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>` : ""}
+    ${VMP_ON && wcode && !needVmp && !w.method && !w.vmpMeth ? `<p class="vupd"><button class="linkbtn" type="button" data-vmpget="${esc(w.id)}">↻ Oppdater fra Vinmonopolet</button><span>Henter metode (f.eks. fatlagring) og andre nye opplysninger. Notatene og karakteren din røres ikke.</span></p>` : ""}
     ${log.length ? `<div class="wd-note"><div class="k">Logg</div>${log.map((l) => `<div class="vlog"><span>${l.k}</span><span>${nbDate(l.d)}</span><span>${l.n ? l.n + " fl." : ""}${l.p ? " · " + Math.round(l.p) + " kr" : ""}</span></div>`).join("")}</div>` : ""}
   </div>`;
   const vm = $("#wvmp"); if (vm) { vm.href = w.url || "https://www.vinmonopolet.no"; vm.hidden = !w.url; }
@@ -4963,7 +4966,7 @@ async function vmpEnrich(kind, id, quiet) {
     ["type", "country", "district", "vintage"].forEach((k) => { if (!w[k] && x[k]) w[k] = x[k]; });
     if (!(w.pairing || []).length && x.pairing.length) w.pairing = x.pairing;
     if (!w.img && (w.si == null || w.si < 0) && x.img) w.img = x.img;
-    w.code = code; w.detailsAt = x.detailsAt; w.vmpTried = true;
+    w.code = code; w.detailsAt = x.detailsAt; w.vmpTried = true; w.vmpMeth = true;
     await celSave(kind, w);
     if (view.drawer === "vin" && myv.id === id) renderMyWine();
     if (view.page === "cellar") renderCellar();
