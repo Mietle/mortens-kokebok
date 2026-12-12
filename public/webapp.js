@@ -66,7 +66,7 @@
     for (let round = 0; round < 6; round++) {
       const prev = text; let live = "";
       const onDelta = opts.onText ? (d) => { live += d; try { opts.onText({ text: prev ? prev + "\n\n" + live : live, delta: d }); } catch (e) {} } : null;
-      const res = await call({ messages, tools: defs, tier: opts.modelTier || "default", system: opts.system || "", ...(opts.maxTokens ? { max: opts.maxTokens } : {}) }, opts.signal, onDelta);
+      const res = await call({ messages, tools: defs, tier: opts.modelTier || "default", system: opts.system || "", ...(opts.maxTokens ? { max: opts.maxTokens } : {}), ...(opts.purpose === "learn" ? { purpose: "learn" } : {}) }, opts.signal, onDelta);
       const blocks = res.content || [];
       const said = blocks.filter((b) => b.type === "text").map((b) => b.text).join("");
       if (said) { text = text ? text + "\n\n" + said : said; if (opts.onText) try { opts.onText({ text, delta: said }); } catch (e) {} }

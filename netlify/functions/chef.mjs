@@ -4,10 +4,11 @@ import { getStore } from "@netlify/blobs";
 // Det viktigste taket settes som månedsgrense (spend limit) i Anthropic Console.
 
 const LIMIT_PER_HOUR = Number(process.env.CHEF_LIMIT_PER_HOUR || 40);
+const LEARN_PER_HOUR = Number(process.env.CHEF_LEARN_PER_HOUR || 30);
 const MODEL = process.env.CHEF_MODEL || "claude-sonnet-5-5";
 const MODEL_QUICK = process.env.CHEF_MODEL_QUICK || "claude-haiku-5-5";
 const MAX_BODY = 5_500_000;
-const hits = new Map();
+const hits = new Map(), learnHits = new Map();
 
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -21,15 +22,18 @@ export default async (req, context) => {
   const host = req.headers.get("host") || "";
   if (origin && !origin.endsWith("//" + host)) return json(403, { message: "Ikke tillatt" });
 
-  const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "ukjent";
-  const now = Date.now(), hour = 3600_000;
-  const list = (hits.get(ip) || []).filter((t) => now - t < hour);
-  if (list.length >= LIMIT_PER_HOUR) return json(429, { message: "Morten har svart på mange spørsmål den siste timen. Prøv igjen litt senere." });
-  list.push(now); hits.set(ip, list);
-
   const raw = await req.text();
   if (raw.length > MAX_BODY) return json(413, { message: "Bildet eller teksten er for stor." });
   let body; try { body = JSON.parse(raw); } catch (e) { return json(400, { message: "Ugyldig forespørsel" }); }
+
+  // læring i bakgrunnen («Morten lærer») har egen, mindre kvote og bruker alltid den raske modellen – så den aldri spiser av brukerens spørsmål
+  const learn = body.purpose === "learn";
+  if (learn) { body.tier = "quick"; body.max = Math.min(+body.max || 400, 500); body.tools = []; body.stream = false; }
+  const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "ukjent";
+  const now = Date.now(), hour = 3600_000, bucket = learn ? learnHits : hits, lim = learn ? LEARN_PER_HOUR : LIMIT_PER_HOUR;
+  const list = (bucket.get(ip) || []).filter((t) => now - t < hour);
+  if (list.length >= lim) return json(429, { message: learn ? "Læringskvoten er brukt opp for denne timen." : "Morten har svart på mange spørsmål den siste timen. Prøv igjen litt senere." });
+  list.push(now); bucket.set(ip, list);
   const messages = Array.isArray(body.messages) ? body.messages.slice(-40) : null;
   if (!messages || !messages.length) return json(400, { message: "Mangler spørsmål" });
   const tools = Array.isArray(body.tools) ? body.tools.slice(0, 12) : [];

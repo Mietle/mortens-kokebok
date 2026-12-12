@@ -1020,6 +1020,22 @@ a.btn { color: inherit; text-decoration: none; }
 .unplaced { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 10px 12px 10px 14px; border-radius: 16px; border: 1px solid rgba(234, 165, 96, .4); background: rgba(234, 165, 96, .08); font-size: 13.5px; }
 .vupd { margin: 6px 0 0; display: grid; gap: 2px; font-size: 12.5px; color: var(--muted); }
 .vupd .linkbtn { justify-self: start; background: none; border: 0; padding: 4px 0; color: #eaa560; font: 600 14px var(--sans); cursor: pointer; }
+.learned { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 7px 10px; border-radius: 12px; background: rgba(234, 165, 96, .08); border: 1px solid rgba(234, 165, 96, .28); font-size: 12.5px; color: #e8cdb2; }
+.learned span { flex: 1; }
+.learned button { background: none; border: 0; color: #eaa560; font: 600 12.5px var(--sans); cursor: pointer; padding: 2px 4px; }
+.lrntag { font-style: normal; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font-size: 10px; letter-spacing: .06em; color: #eaa560; border: 1px solid rgba(234, 165, 96, .45); }
+.lrnsw { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: rgba(255, 236, 218, .05); border: 1px solid var(--line); cursor: pointer; }
+.lrnsw input { position: absolute; opacity: 0; pointer-events: none; }
+.lrnsw .sw { width: 46px; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, .14); position: relative; transition: background .2s; }
+.lrnsw .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #f6ece2; transition: transform .2s; }
+.lrnsw input:checked + .sw { background: linear-gradient(100deg, #eaa560, #e68aa0); }
+.lrnsw input:checked + .sw::after { transform: translateX(18px); }
+.lrnsw b { display: block; font-size: 14.5px; } .lrnsw small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.lrnsw > span:last-child { grid-column: 2; }
+.snadd { display: flex; gap: 8px; } .snadd input { flex: 1; min-width: 0; }
+.tpchips .chip { display: inline-flex; align-items: center; gap: 6px; } .tpchips .chip b { font-size: 11px; opacity: .7; } .tpchips .chip button { background: none; border: 0; color: inherit; opacity: .6; font-size: 15px; padding: 0 0 0 2px; cursor: pointer; }
+.st-tp li { grid-template-columns: 22px minmax(0,1fr) auto auto; gap: 10px; align-items: center; } .st-tp .tp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .st-tp small { color: var(--muted); font-size: 11.5px; }
+.tpmiss { font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; color: #f0a9b9; border: 1px solid rgba(230, 138, 160, .45); }
 .loctag { display: inline-block; margin-top: 5px; font-size: 11px; line-height: 1.3; color: #f0a9b9; background: rgba(230, 138, 160, .1); border: 1px solid rgba(230, 138, 160, .25); border-radius: 999px; padding: 2px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .d-head .hedit { margin-left: auto; }
 #drawer.editing .d-foot { display: none; }
@@ -2090,7 +2106,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "12.12.2026 11:31"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "12.12.2026 20:43"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -2157,6 +2173,13 @@ const STATS = (() => {
   return { hit(kind, id) { const d = fresh(); if (kind === "r" && id) d.r[id] = (d.r[id] || 0) + 1; if (kind === "c") d.c++; save(); } };
 })();
 const STATV = { data: null, err: "" };
+const STOPW = new Set(["vin", "til", "med", "uten", "for", "og", "i", "på", "av", "som", "en", "et", "mat", "middag", "oppskrift", "oppskrifter", "rask", "enkel", "hva", "lage"]);
+function topicInBook(t) {
+  const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const words = norm(t).split(/[^a-z0-9æøå]+/).filter((w) => w.length >= 4 && !STOPW.has(w)).map((w) => w.slice(0, Math.max(4, w.length - 2)));
+  if (!words.length) return true;
+  return R.some((r) => { const hay = norm(r.title + " " + (r.tags || []).join(" ") + " " + (r.chapter || "")); return words.every((w) => hay.includes(w)); });
+}
 async function loadStats() {
   STATV.err = "";
   try {
@@ -2183,6 +2206,9 @@ function renderStats() {
     <h3>«Spør Morten» siste 30 dager</h3>
     <div class="st-grid">${tile(nf(c.questions), "spørsmål")}${tile(nf(Math.round(((c.tokIn || 0) + (c.tokOut || 0)) / 1000)) + "k", "tokens brukt", `${nf(c.calls)} kall til Claude`)}${c.usd != null ? tile("$" + c.usd.toFixed(2), "beregnet kostnad", perQ != null ? `ca. $${perQ.toFixed(3)} per spørsmål` : "") : ""}</div>
     ${c.usd == null ? `<p class="muted st-note">Nøyaktig kostnad ser du i Claude Console under <b>Spending &amp; usage</b>.</p>` : ""}
+    <h3>Hva brukerne spør om</h3>
+    ${(S.topics || []).length ? `<ol class="st-top st-tp">${S.topics.map((x) => { const hit = topicInBook(x.t); return `<li><span class="tp">${esc(x.t)}${hit ? "" : `<em class="tpmiss">ikke i kokeboka</em>`}</span><small>${x.s && x.k ? `${nf(x.k)} kokk · ${nf(x.s)} somm.` : x.s ? "sommelier" : "kokk"}</small><span>${nf(x.n)}</span></li>`; }).join("")}</ol>
+      <p class="muted st-note">Temaer fra spørsmål de siste 30 dagene, telt anonymt (bare korte stikkord – aldri selve spørsmålene). «Ikke i kokeboka» betyr at ingen oppskrift ser ut til å dekke temaet – kanskje en idé til en ny?</p>` : `<p class="muted">Ingen data ennå. Temaene dukker opp når brukerne spør Morten eller Sommelieren.</p>`}
     <h3>Mest brukte oppskrifter</h3>
     ${S.top.length ? `<ol class="st-top">${S.top.map((x) => { const r = BY[x.id]; return `<li><button type="button" data-open="${esc(x.id)}" ${r ? "" : "disabled"}>${esc(r ? r.title : x.id)}</button><span>${nf(x.n)}</span></li>`; }).join("")}</ol>` : `<p class="muted">Ingen data ennå.</p>`}
     <p class="muted st-note">Tallene er anonyme: hver telefon eller PC får en tilfeldig id, og ingen navn eller e-post lagres. Dine egne besøk i eier-modus telles ikke.</p></div>`;
@@ -3186,10 +3212,10 @@ function renderChef() {
   const seg = `<div class="seg chefseg" role="tablist"><button type="button" data-chefmode="kokk" aria-pressed="${chef.mode !== "somm"}">${faceSVG(22, "mini")}Kokken</button><button type="button" data-chefmode="somm" aria-pressed="${chef.mode === "somm"}">${faceSVG(22, "mini", "img/sommelier.webp")}Sommelieren</button></div>`;
   if (chef.mode === "somm" && CAP.sample) {
     const fw = chef.focus && CEL.wines[chef.focus], sg = sommSuggs();
-    d.innerHTML = `${seg}${voiceRow()}<div class="sbar"><button type="button" data-sommbook="1">Nivå: <b>${S_LV[sLevel()][0]}</b> · Notatboka: ${sNotes().length}</button>${chef.msgs.length ? `<button type="button" data-sommnew="1">Ny samtale</button>` : ""}</div>
+    d.innerHTML = `${seg}${voiceRow()}<div class="sbar"><button type="button" data-sommbook="1">Nivå: <b>${S_LV[sLevel()][0]}</b> · Dette vet jeg om deg: ${sNotes().length + topTopics(40).length}</button>${chef.msgs.length ? `<button type="button" data-sommnew="1">Ny samtale</button>` : ""}</div>
       ${fw ? `<div class="ctxbar">Spør om: <b>${esc(wName(fw))}</b><button class="xbtn" type="button" data-sommnofocus="1" aria-label="Fjern vinen">${icon("x", 13)}</button></div>` : ""}
       ${chef.msgs.length ? "" : `<p class="chef-intro">${fw ? `Hva lurer du på om ${esc(fw.name)}?` : `Hei! Jeg er sommelieren din. Jeg kjenner ${myWines().length ? `de ${myWines().length} vinene du har hjemme` : "kjelleren din"}, ønskelista, hele Vinmonopolets utvalg og alle rettene i kokeboka. Spør meg hva du skal åpne, hva du bør kjøpe – eller la oss smake sammen.`}</p><div class="sugg">${sg.map((x) => `<button class="chip" type="button" data-sugg="${esc(x)}">${esc(x)}</button>`).join("")}</div>`}
-      <div class="chat" id="chat">${chef.msgs.map((m, i) => `<div class="msg ${m.role === "user" ? "u" : "a"} ${m.pending ? "typing" : ""}">${m.role === "user" ? esc(m.show || m.content) : mdLite(m.content) + sActsHtml(m, i)}</div>`).join("")}</div>`;
+      <div class="chat" id="chat">${chef.msgs.map((m, i) => `<div class="msg ${m.role === "user" ? "u" : "a"} ${m.pending ? "typing" : ""}">${m.role === "user" ? esc(m.show || m.content) : mdLite(m.content) + sActsHtml(m, i) + learnedHtml(m)}</div>`).join("")}</div>`;
     d.scrollTop = d.scrollHeight; return;
   }
   if (!CAP.sample) { d.innerHTML = `<div class="nochef"><p class="lead3">Vil du spørre meg om mat og vin? Da trenger du en <b>gratis Claude-konto</b>. Det tar 1 minutt:</p>
@@ -3201,9 +3227,9 @@ function renderChef() {
   const ctx = chef.ctx ? BY[chef.ctx] : null;
   const sug = ctx ? ["Hva kan jeg erstatte i denne?", "Hva passer som tilbehør?", "Hvilken drikke passer til?", "Kan noe lages dagen før?"]
     : ["Hva kan jeg lage med kylling og ris?", "Foreslå en treretters meny til lørdag", "Hva går raskt en hverdag?", "Hva kan erstatte crème fraîche?"];
-  d.innerHTML = `${CAP.sample ? seg : ""}${voiceRow()}${ctx ? `<div class="ctxbar">Spør om: <b>${esc(ctx.title)}</b><button class="xbtn" type="button" data-chefnoctx="1" aria-label="Fjern kontekst">${icon("x", 13)}</button></div>` : ""}
+  d.innerHTML = `${CAP.sample ? seg : ""}${voiceRow()}${CAP.sample ? `<div class="sbar"><button type="button" data-sommbook="1">Dette vet Morten om deg: <b>${sNotes().length + topTopics(40).length}</b></button>${chef.msgs.length ? `<button type="button" data-chefnew="1">Ny samtale</button>` : ""}</div>` : ""}${ctx ? `<div class="ctxbar">Spør om: <b>${esc(ctx.title)}</b><button class="xbtn" type="button" data-chefnoctx="1" aria-label="Fjern kontekst">${icon("x", 13)}</button></div>` : ""}
     ${chef.msgs.length ? "" : `<p class="chef-intro">Hei! Jeg kan alle oppskriftene mine og vet hva som står i vinkjelleren. Spør om hva du kan lage av det du har, erstatninger, tilbehør, drikke eller teknikk.</p><div class="sugg">${sug.map((s) => `<button class="chip" type="button" data-sugg="${esc(s)}">${esc(s)}</button>`).join("")}</div>`}
-    <div class="chat" id="chat">${chef.msgs.map((m, i) => `<div class="msg ${m.role === "user" ? "u" : "a"} ${m.pending ? "typing" : ""}">${m.role === "user" ? esc(m.show || m.content) : mdLite(m.content)}</div>`).join("")}</div>`;
+    <div class="chat" id="chat">${chef.msgs.map((m, i) => `<div class="msg ${m.role === "user" ? "u" : "a"} ${m.pending ? "typing" : ""}">${m.role === "user" ? esc(m.show || m.content) : mdLite(m.content) + learnedHtml(m)}</div>`).join("")}</div>`;
   d.scrollTop = d.scrollHeight;
 }
 async function askChef(q) {
@@ -3212,7 +3238,8 @@ async function askChef(q) {
   let content = q;
   const somm = chef.mode === "somm";
   if (somm) { await loadReg().catch(() => {}); await popLoad(); }
-  if (!chef.msgs.length) content = somm ? SOMM_INSTR() + `\n\nSpørsmål: ${q}` : INSTR() + (ctx ? `\n\nSpørsmålet gjelder denne oppskriften:\n${recipeText(ctx)}` : "") + `\n\nSpørsmål: ${q}`;
+  trendLoad();
+  if (!chef.msgs.length) content = somm ? SOMM_INSTR() + TREND_TXT() + `\n\nSpørsmål: ${q}` : INSTR() + PROFILE_TXT() + TREND_TXT() + (ctx ? `\n\nSpørsmålet gjelder denne oppskriften:\n${recipeText(ctx)}` : "") + `\n\nSpørsmål: ${q}`;
   chef.msgs.push({ role: "user", content, show: q }); STATS.hit("c");
   const ans = { role: "assistant", content: "", pending: true }; chef.msgs.push(ans); chef.busy = true; FACE.thinking = true; stopSpeak(); renderChef();
   chef.ctl = new AbortController();
@@ -3220,6 +3247,7 @@ async function askChef(q) {
     const input = chef.msgs.filter((m) => m !== ans).map((m) => ({ role: m.role, content: m.content }));
     const res = await CAP.sample(input, { tools: somm ? SOMM_TOOLS() : TOOLS, cache: false, signal: chef.ctl.signal, onText: ({ text }) => { FACE.thinking = false; ans.content = text; const c = $("#chat"); if (c && c.lastElementChild) { c.lastElementChild.innerHTML = mdLite(text) + (somm ? sActsHtml(ans, chef.msgs.indexOf(ans)) : ""); $("#drawerBody").scrollTop = 1e9; } } });
     ans.content = res.text || ans.content;
+    learnQueue(q, ans.content, chef.mode, ans);
   } catch (e) {
     ans.content = e && e.code === "not_granted" ? (somm ? "Sommelieren" : "Morten") + " fikk ikke lov til å svare. Du kan tillate det under artefaktens tillatelser." : e && e.code === "rate_limited" ? "Morten trenger en liten pause. Prøv igjen om et øyeblikk." : (e && e.text) || "Noe gikk galt. Prøv å spørre på nytt.";
   }
@@ -3293,7 +3321,7 @@ Feltforklaring kjeller: fl = flasker hjemme (0 = tom, kan ikke åpnes), kar = br
 ${POP ? `Bestselger: plass på Vinmonopolets bestselgerliste ${POP.label || ""} (liter solgt i hele landet; topp 1000 vin på flaske og topp 25 sterkvin). Det viser hva som er populært i Norge over tid.` : ""}
 NIVÅ: ${S_LV[sLevel()][2]} Tilpass alle svar til nivået.
 NOTATBOKA (det brukeren har godkjent at du husker – bruk det aktivt):
-${notes.length ? notes.map((n) => "- " + n.t).join("\n") : "(tom ennå)"}
+${notes.length ? notes.map((n) => "- " + n.t).join("\n") : "(tom ennå)"}${topTopics(8).length ? "\nSpør ofte om: " + topTopics(8).map(([t, v]) => t + (v.n > 1 ? ` (${v.n})` : "")).join(", ") : ""}
 Når brukeren forteller noe varig om smak, preferanser, mat, budsjett eller vaner, bruk foresla_notat for å spørre om du kan huske det. Høyst ett forslag per svar, ikke noe som allerede står i notatboka.
 SMAK SAMMEN: Starter meldingen med «Smak sammen», er du smaketrener. Spør først hvilken vin (foreslå gjerne en åpen eller en fra kjelleren). Led så brukeren ETT steg om gangen, og vent på svar mellom stegene: 1) farge og utseende, 2) lukt uten å svinge, så etter å ha svingt, 3) smak: sødme, syre, tanniner, fylde, 4) ettersmak og lengde, 5) oppsummering med et forslag til smaksnotat (bruk lagre_smaksnotat hvis det er en kjellervin). Skriv «Steg X av 5 · …» først, og gi svarknapper med [[valg: …]].
 Verktøy: vin_detaljer (lukt, smak, kjøp, plass for én kjellervin), sok_vinmonopolet, lagerstatus, oppskrifter_til_vin, sok_oppskrifter, hent_oppskrift, foresla_onskeliste (knapp der brukeren selv legger en vin i ønskelista), foresla_notat, lagre_smaksnotat. Ingenting lagres før brukeren trykker på knappen.
@@ -3355,20 +3383,96 @@ async function sActRun(k, yes) {
   if (a.t === "taste") { const w = CEL.wines[a.id]; if (!w) return; if (!canHH("wines")) { toast(hhNoMsg("wines")); return; } const d = new Date().toLocaleDateString("nb-NO", { day: "numeric", month: "short" }); w.note = (w.note ? w.note.trim() + "\n" : "") + `${d}: ${a.tekst}`; await celSave("wines", w); a.done = "✓ Smaksnotatet er lagret på vinen"; }
   renderChef();
 }
+// ---------- Morten lærer: preferanser og temaer fra spørsmålene (per person, kan slås av) ----------
+// Etter hvert svar analyserer en rask modell spørsmålet i bakgrunnen: varige preferanser lagres i notatboka (merket «lært»),
+// temaer telles lokalt og – bare som korte, generelle stikkord uten personopplysninger – anonymt på serveren.
+const learnOn = () => SOMM.learn !== false;
+const sTopics = () => (SOMM.topics && typeof SOMM.topics === "object" ? SOMM.topics : {});
+const topTopics = (n) => Object.entries(sTopics()).sort((a, b) => b[1].n - a[1].n || String(b[1].at).localeCompare(String(a[1].at))).slice(0, n);
+const PROFILE_TXT = () => {
+  const notes = sNotes(), tt = topTopics(8);
+  if (!notes.length && !tt.length) return "";
+  return `\nDETTE VET DU OM BRUKEREN (bruk det når det er relevant, uten å ramse det opp eller si at du «husker»):\n${notes.map((n) => "- " + n.t).join("\n")}${tt.length ? `\n- Spør ofte om: ${tt.map(([t, v]) => t + (v.n > 1 ? ` (${v.n})` : "")).join(", ")}` : ""}`;
+};
+let TREND = (() => { try { const c = JSON.parse(localStorage.getItem("mk-trend") || "null"); return c && Date.now() - c.t < 6 * 36e5 ? c.d : null; } catch (e) { return null; } })();
+function trendLoad() {
+  if (!WEBAPP || TREND) return;
+  fetch("/api/stats", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "trend" }) }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && Array.isArray(j.top)) { TREND = j.top; try { localStorage.setItem("mk-trend", JSON.stringify({ t: Date.now(), d: TREND })); } catch (e) {} } }).catch(() => {});
+}
+const TREND_TXT = () => (TREND && TREND.length ? `\nPopulært blant brukerne av appen akkurat nå: ${TREND.slice(0, 6).map((x) => x.t).join(", ")}. Nevn det bare hvis det passer naturlig.` : "");
+const LEARN = { q: [], timer: 0, busy: false };
+function learnQueue(q, a, mode, ans) {
+  if (!learnOn() || !CAP.sample || !CAP.sample.json) return;
+  LEARN.q.push({ q: String(q).slice(0, 600), a: plainAnswer(a || "").slice(0, 500), mode, ans }); LEARN.q = LEARN.q.slice(-4);
+  clearTimeout(LEARN.timer); LEARN.timer = setTimeout(learnRun, 2500);
+}
+const tNorm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9æøåéèüö \-]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+async function learnRun() {
+  if (LEARN.busy || !LEARN.q.length || !learnOn()) return;
+  const batch = LEARN.q.splice(0); LEARN.busy = true;
+  try {
+    const notes = sNotes().map((n) => n.t);
+    const prompt = `Du hjelper en mat- og vinassistent å bli bedre kjent med brukeren sin. Under er siste spørsmål brukeren stilte (med kort utdrag av svaret).
+
+Finn:
+1. «preferanser»: VARIGE ting om brukeren som gjør fremtidige svar bedre – smak (liker/liker ikke), mat de ikke spiser, budsjett, hvor mange de lager mat til, utstyr, ferdighetsnivå, vaner. Bare det brukeren selv sier eller tydelig viser. IKKE engangsplaner («skal lage pinnekjøtt lørdag»), ikke ting assistenten foreslo, ikke gjetninger. Skriv kort, i tredjeperson («Liker ikke koriander», «Foretrekker rødvin under 250 kr»). Maks 2. Ofte er svaret ingen.
+2. «temaer»: 1–3 korte, generelle stikkord på norsk (1–4 ord, små bokstaver) for hva spørsmålet handler om, f.eks. «pinnekjøtt», «vin til lam», «glutenfri bakst». Ingen navn, steder eller personlige detaljer.
+
+Står allerede i notatboka (ikke gjenta eller omformuler disse):
+${notes.length ? notes.map((t) => "- " + t).join("\n") : "(tom)"}
+
+${batch.map((x, i) => `Spørsmål ${i + 1} (til ${x.mode === "somm" ? "sommelieren" : "kokken"}): ${x.q}\nUtdrag av svaret: ${x.a}`).join("\n\n")}
+
+Svar som JSON: {"preferanser": ["..."], "temaer": ["..."]}`;
+    const j = await CAP.sample.json(prompt, { modelTier: "quick", maxTokens: 400, cache: false, purpose: "learn" });
+    if (!learnOn()) return;
+    const day = new Date().toISOString().slice(0, 10), low = new Set(sNotes().map((n) => n.t.toLowerCase()));
+    const prefs = (Array.isArray(j && j.preferanser) ? j.preferanser : []).map((t) => String(t || "").trim().slice(0, 140)).filter((t) => t.length > 3 && !low.has(t.toLowerCase())).slice(0, 2);
+    const topics = [...new Set((Array.isArray(j && j.temaer) ? j.temaer : []).map(tNorm).filter((t) => t.length > 1))].slice(0, 3);
+    if (prefs.length) {
+      let all = sNotes().concat(prefs.map((t) => ({ t, at: day, src: "auto" })));
+      while (all.length > 40) { const i = all.findIndex((n) => n.src === "auto"); all.splice(i >= 0 ? i : 0, 1); }
+      SOMM.notes = all;
+      const last = batch[batch.length - 1].ans; if (last) { last.learned = (last.learned || []).concat(prefs); }
+    }
+    if (topics.length) {
+      const T = { ...sTopics() }; topics.forEach((t) => { T[t] = { n: ((T[t] && T[t].n) || 0) + 1, at: day }; });
+      SOMM.topics = Object.fromEntries(Object.entries(T).sort((a, b) => b[1].n - a[1].n || String(b[1].at).localeCompare(String(a[1].at))).slice(0, 40));
+      if (WEBAPP) fetch("/api/stats", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "topics", topics, m: batch[batch.length - 1].mode === "somm" ? "s" : "k" }) }).catch(() => {});
+    }
+    if (prefs.length || topics.length) { sommSave(); if (view.drawer === "chef") renderChef(); }
+  } catch (e) { /* læring er ikke kritisk – feiler stille */ }
+  finally { LEARN.busy = false; if (LEARN.q.length) LEARN.timer = setTimeout(learnRun, 2500); }
+}
+const learnedHtml = (m) => (m && m.learned && m.learned.length ? `<div class="learned">${ill("sparkle", 15)}<span>Morten husker: ${m.learned.map((t) => "«" + esc(t) + "»").join(", ")}</span><button type="button" data-sommbook="1">Endre</button></div>` : "");
 // ---------- nivå og notatbok ----------
 function sommBook() {
   const draw = () => {
-    const notes = sNotes();
-    locSheet(`<p class="kicker">Sommelieren</p><h3>Ditt nivå og din notatbok</h3>
-      <p class="hhlead">Gjelder bare deg, på denne enheten. De andre i husstanden har sin egen.</p>
+    const notes = sNotes(), tt = topTopics(12), on = learnOn();
+    locSheet(`<p class="kicker">Spør Morten · Sommelieren</p><h3>Dette vet Morten om deg</h3>
+      <p class="hhlead">Morten og Sommelieren bruker dette for å gi svar som passer deg. Det lagres på enhetene dine og deles i husstanden under navnet ditt.</p>
+      <label class="lrnsw"><input type="checkbox" data-learnsw="1" ${on ? "checked" : ""}><span class="sw"></span><span><b>La Morten lære av spørsmålene mine</b><small>${on ? "Preferanser og temaer fanges opp automatisk. Du ser alt her og kan slette det." : "Av – Morten lærer ikke noe nytt. Det som står under brukes fortsatt."}</small></span></label>
+      <h4 style="margin:4px 0 0">Preferanser</h4>
+      ${notes.length ? `<div class="snotes">${notes.map((n, i) => `<div><span>${esc(n.t)}${n.src === "auto" ? `<em class="lrntag">lært</em>` : ""}</span><button class="xbtn" type="button" data-snrm="${i}" aria-label="Glem dette">${icon("x", 13)}</button></div>`).join("")}</div>` : `<p class="muted" style="margin:0;font-size:13px">Ingenting ennå. Fortell Morten hva du liker – for eksempel «jeg liker ikke koriander» eller «vi er fire til middag» – så husker han det.</p>`}
+      <form class="snadd" data-snadd="1"><input class="input" id="snNew" maxlength="140" placeholder="Legg til selv, f.eks. «Liker ikke mye eik»" autocomplete="off"><button class="btn small" type="submit">Legg til</button></form>
+      <h4 style="margin:6px 0 0">Du spør ofte om</h4>
+      ${tt.length ? `<div class="chips tpchips">${tt.map(([t, v]) => `<span class="chip">${esc(t)}${v.n > 1 ? `<b>${v.n}</b>` : ""}<button type="button" data-tprm="${esc(t)}" aria-label="Fjern ${esc(t)}">×</button></span>`).join("")}</div>` : `<p class="muted" style="margin:0;font-size:13px">Temaene du spør om dukker opp her.</p>`}
+      <h4 style="margin:6px 0 0">Sommelierens språknivå</h4>
       <div class="slvl">${Object.entries(S_LV).map(([k, [t, d]]) => `<button type="button" data-slv="${k}" aria-pressed="${sLevel() === k}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>
-      <h4 style="margin:6px 0 0">Det Sommelieren husker om deg</h4>
-      ${notes.length ? `<div class="snotes">${notes.map((n, i) => `<div><span>${esc(n.t)}</span><button class="xbtn" type="button" data-snrm="${i}" aria-label="Glem dette">${icon("x", 13)}</button></div>`).join("")}</div>` : `<p class="muted" style="margin:0;font-size:13px">Notatboka er tom. Fortell Sommelieren hva du liker – for eksempel «jeg liker ikke mye eik» – så spør den om den kan huske det.</p>`}
-      <button class="btn small primary" type="button" data-lclose="1">Ferdig</button>`, (d) => {
+      <p class="muted" style="font-size:12px;margin:2px 0 0">${WEBAPP ? "For å se hva som er populært, telles korte temaer (som «pinnekjøtt») anonymt – aldri spørsmålene, navnet ditt eller preferansene dine. Slår du av læringen, sendes ingenting." : "Alt lagres bare her."}</p>
+      ${notes.length || tt.length ? `<button class="btn small" type="button" data-lrnclear="1">Slett alt Morten har lært</button>` : ""}
+      <button class="btn small primary" type="button" data-lclose="1">Ferdig</button>`, (d, t) => {
       if (d.lclose) { locClose(); if (view.drawer === "chef") renderChef(); return; }
+      if (d.learnsw) { SOMM.learn = !!t.checked; sommSave(); draw(); return; }
       if (d.slv) { SOMM.level = d.slv; sommSave(); draw(); return; }
       if (d.snrm != null) { SOMM.notes = sNotes().filter((_, i) => i !== +d.snrm); sommSave(); draw(); return; }
+      if (d.tprm) { const T = { ...sTopics() }; delete T[d.tprm]; SOMM.topics = T; sommSave(); draw(); return; }
+      if (d.lrnclear) { SOMM.notes = sNotes().filter((n) => n.src !== "auto"); SOMM.topics = {}; sommSave(); toast("Det Morten har lært er slettet"); draw(); return; }
     }, "sommbook");
+    const f = LOCUI.el && LOCUI.el.querySelector("[data-snadd]");
+    if (f) f.onsubmit = (e) => { e.preventDefault(); const v = String($("#snNew").value || "").trim().slice(0, 140); if (!v) return; if (!sNotes().some((n) => n.t.toLowerCase() === v.toLowerCase())) { SOMM.notes = sNotes().concat([{ t: v, at: new Date().toISOString().slice(0, 10), src: "meg" }]).slice(-40); sommSave(); } draw(); };
+    const sw = LOCUI.el && LOCUI.el.querySelector("[data-learnsw]");
+    if (sw) sw.onchange = () => { SOMM.learn = !!sw.checked; sommSave(); draw(); };
   };
   draw();
 }
@@ -6339,6 +6443,7 @@ document.addEventListener("click", (ev) => {
   if (d.sugg) { askChef(d.sugg); return; }
   if (d.chefmode) { if (chef.busy) return; chefMode(d.chefmode); renderChef(); return; }
   if (d.sommbook) { sommBook(); return; }
+  if (d.chefnew) { chef.msgs = []; renderChef(); return; }
   if (d.sommnew) { chef.msgs = []; chef.focus = null; renderChef(); return; }
   if (d.sommnofocus) { chef.focus = null; chef.msgs = []; renderChef(); return; }
   if (d.sact) { sActRun(d.sact, true); return; }

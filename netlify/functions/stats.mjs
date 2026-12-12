@@ -1,6 +1,8 @@
 // Anonym bruksstatistikk for Mortens Kokebok (bare Morten kan lese den).
 //  POST /api/stats {dev, first, day:{d,o,r,c,s}}      -> lagrer én oppsummering per enhet per dag
 //  POST /api/stats {action:"read", token}             -> tall for de siste 30 dagene
+//  POST /api/stats {action:"topics", topics:[..], m}  -> teller korte, anonyme temaer brukerne spør om («pinnekjøtt»)
+//  POST /api/stats {action:"trend"}                   -> de mest spurte temaene siste 30 dager (offentlig, bare temaer med flere treff)
 // Ingen navn, e-post eller IP lagres – bare en tilfeldig enhets-id som lages på telefonen.
 import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
@@ -23,6 +25,14 @@ async function readAll(s, prefix) {
   return out;
 }
 
+const TOPIC = /^[a-z0-9æøåéèüö][a-z0-9æøåéèüö \-]{1,39}$/;
+const topicHits = new Map(); let trendCache = null;
+async function topicTotals(s, days) {
+  const from = daysAgo(days), tot = {};
+  for (const { key, v } of await readAll(s, "t/")) { if (key.slice(2) < from) continue; Object.entries(v).forEach(([t, x]) => { const y = tot[t] || { k: 0, s: 0 }; y.k += x.k || 0; y.s += x.s || 0; tot[t] = y; }); }
+  return tot;
+}
+
 export default async (req) => {
   if (req.method !== "POST") return json(405, { message: "Ikke tillatt" });
   const origin = req.headers.get("origin") || "", host = req.headers.get("host") || "";
@@ -31,6 +41,25 @@ export default async (req) => {
   if (raw.length > 20000) return json(413, { message: "For stor" });
   let b; try { b = JSON.parse(raw); } catch (e) { return json(400, { message: "Ugyldig" }); }
   const s = store();
+
+  if (b.action === "topics") {
+    const ip = req.headers.get("x-nf-client-connection-ip") || "ukjent", now = Date.now();
+    const l = (topicHits.get(ip) || []).filter((t) => now - t < 3600_000); if (l.length >= 40) return json(200, { ok: true }); l.push(now); topicHits.set(ip, l);
+    const ts = [...new Set((Array.isArray(b.topics) ? b.topics : []).map((t) => String(t || "").toLowerCase().replace(/\s+/g, " ").trim()).filter((t) => TOPIC.test(t)))].slice(0, 3);
+    if (!ts.length) return json(200, { ok: true });
+    const m = b.m === "s" ? "s" : "k", key = `t/${daysAgo(0)}`;
+    const cur = (await s.get(key, { type: "json" }).catch(() => null)) || {};
+    ts.forEach((t) => { const x = cur[t] || { k: 0, s: 0 }; x[m]++; cur[t] = x; });
+    const keep = Object.entries(cur).sort((a, c) => (c[1].k + c[1].s) - (a[1].k + a[1].s)).slice(0, 400);
+    await s.setJSON(key, Object.fromEntries(keep));
+    return json(200, { ok: true });
+  }
+  if (b.action === "trend") {
+    if (trendCache && Date.now() - trendCache.at < 3600_000) return json(200, trendCache.d);
+    const tot = await topicTotals(s, 29);
+    const top = Object.entries(tot).map(([t, x]) => ({ t, n: x.k + x.s })).filter((x) => x.n >= 3).sort((a, c) => c.n - a.n).slice(0, 8).map(({ t }) => ({ t }));
+    trendCache = { at: Date.now(), d: { top } }; return json(200, trendCache.d);
+  }
 
   if (b.action !== "read") {
     const dev = String(b.dev || ""), d = b.day || {};
@@ -46,6 +75,7 @@ export default async (req) => {
   const rows = (await readAll(s, "d/")).map(({ key, v }) => { const [, day, dev] = key.split("/"); return { day, dev, ...v }; });
   // rydd: slett data eldre enn 120 dager
   const old = rows.filter((x) => x.day < daysAgo(120)); await Promise.all(old.slice(0, 200).map((x) => s.delete(`d/${x.day}/${x.dev}`).catch(() => {})));
+  const oldT = (await s.list({ prefix: "t/" })).blobs.filter((x) => x.key.slice(2) < daysAgo(120)); await Promise.all(oldT.slice(0, 50).map((x) => s.delete(x.key).catch(() => {})));
   const recent = rows.filter((x) => x.day >= from);
   const days = []; for (let i = 29; i >= 0; i--) days.push({ d: daysAgo(i), users: 0, opens: 0, chef: 0 });
   const byDay = Object.fromEntries(days.map((x) => [x.d, x]));
@@ -65,6 +95,7 @@ export default async (req) => {
     days, users7: u7.size, users30: u30.size, usersAll: allDevs.size, new30: news.size, home30: home.size,
     opens30: days.reduce((a, x) => a + x.opens, 0),
     top: Object.entries(recipes).sort((a, c) => c[1] - a[1]).slice(0, 10).map(([id, n]) => ({ id, n })),
+    topics: Object.entries(await topicTotals(s, 29)).map(([t, x]) => ({ t, k: x.k, s: x.s, n: x.k + x.s })).sort((a, c) => c.n - a.n).slice(0, 30),
     chef: { questions: days.reduce((a, x) => a + x.chef, 0), calls: usage.length, tokIn, tokOut, usd: pin || pout ? Math.round(((tokIn * pin + tokOut * pout) / 1e6) * 100) / 100 : null },
   });
 };
