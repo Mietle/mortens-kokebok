@@ -302,7 +302,7 @@
     try { origSet.call(store, "kokebok-velkommen", "1"); origSet.call(store, "kokebok-oppsatt", "1"); } catch (e) {}
   }
   window.MKHH = {
-    get: () => (st ? { name: st.name, did: st.did, person: st.person, devices: st.devices || [], rights: st.rights || {}, admin: st.admin || "", isAdmin: !st.admin || st.admin === st.did, invite: st.invite && st.invite.exp > Date.now() ? st.invite : null, status: info.status, lastOk: info.lastOk, error: info.error } : null),
+    get: () => (st ? { hid: st.hid, name: st.name, did: st.did, person: st.person, devices: st.devices || [], rights: st.rights || {}, admin: st.admin || "", isAdmin: !st.admin || st.admin === st.did, invite: st.invite && st.invite.exp > Date.now() ? st.invite : null, status: info.status, lastOk: info.lastOk, error: info.error } : null),
     on: (f) => { listeners.add(f); return () => listeners.delete(f); },
     devKind,
     async create(name, person) { const r = await api("create", { name, device: { name: devLabel(person) } }); start(r, person); await cycle("create"); await this.invite(); poll(); return this.get(); },

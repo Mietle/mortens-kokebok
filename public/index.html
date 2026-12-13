@@ -1036,6 +1036,13 @@ a.btn { color: inherit; text-decoration: none; }
 .tpchips .chip { display: inline-flex; align-items: center; gap: 6px; } .tpchips .chip b { font-size: 11px; opacity: .7; } .tpchips .chip button { background: none; border: 0; color: inherit; opacity: .6; font-size: 15px; padding: 0 0 0 2px; cursor: pointer; }
 .st-tp li { grid-template-columns: 22px minmax(0,1fr) auto auto; gap: 10px; align-items: center; } .st-tp .tp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .st-tp small { color: var(--muted); font-size: 11.5px; }
 .tpmiss { font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; color: #f0a9b9; border: 1px solid rgba(230, 138, 160, .45); }
+.fban { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, rgba(234, 165, 96, .16), rgba(230, 138, 160, .1)); border: 1px solid rgba(234, 165, 96, .45); backdrop-filter: blur(14px); box-shadow: 0 18px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); max-width: 640px; }
+.fban b { font-family: var(--display, Fraunces, serif); font-weight: 500; font-size: 21px; } .fban p { margin: 4px 0 10px; font-size: 14px; color: #e8d6c4; line-height: 1.45; }
+.fban-b { display: flex; gap: 8px; flex-wrap: wrap; }
+.fmed { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #ffd9a0, #c9822e 60%, #7a4313); box-shadow: 0 0 0 3px rgba(234, 165, 96, .25), 0 8px 22px rgba(234, 165, 96, .35); color: #3a1f08; }
+.fcard { display: grid; gap: 10px; padding: 14px 16px; border-radius: 20px; background: linear-gradient(135deg, rgba(234, 165, 96, .12), rgba(255, 255, 255, .03)); border: 1px solid rgba(234, 165, 96, .38); margin-bottom: 14px; }
+.fcard-h { display: flex; gap: 12px; align-items: center; } .fcard-h b { display: block; font-size: 16px; } .fcard-h small { color: var(--muted); font-size: 12.5px; } .fcard .fmed { width: 40px; height: 40px; }
+.st-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .st-kpis div { padding: 10px 12px; border-radius: 14px; background: rgba(255, 236, 218, .05); border: 1px solid var(--line); } .st-kpis b { display: block; font-size: 22px; font-family: var(--display, Fraunces, serif); font-weight: 500; } .st-kpis span { font-size: 12px; color: var(--muted); }
 .loctag { display: inline-block; margin-top: 5px; font-size: 11px; line-height: 1.3; color: #f0a9b9; background: rgba(230, 138, 160, .1); border: 1px solid rgba(230, 138, 160, .25); border-radius: 999px; padding: 2px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .d-head .hedit { margin-left: auto; }
 #drawer.editing .d-foot { display: none; }
@@ -1387,6 +1394,7 @@ button.kpi:hover .go, button.kpi[aria-pressed="true"] .go { opacity: 1; color: v
         <button class="btn" id="btnNew" type="button"><svg width="18" height="18"><use href="#i-plus"/></svg>Ny oppskrift</button>
         <button class="btn pub" id="btnPub" type="button" hidden><svg width="18" height="18"><use href="#i-globe"/></svg><span>Publiser for alle</span> <span class="badge" id="pubBadge" data-n="0">0</span></button>
       </div>
+      <div id="founderBan"></div>
     </div>
     <button class="scrollcue" id="scrollcue" type="button" aria-label="Bla ned til oppskriftene"></button>
   </header>
@@ -1607,6 +1615,62 @@ function toast(msg) {
 }
 
 /* ============================== data ============================== */
+/* ---------- grunnleggere: de som bruker appen før betalt Premium, får Premium gratis for alltid ---------- */
+// Grunnlegger-delen er ferdig og testet, men slått av til Morten har bestemt seg for betalt Premium: sett FOUNDER_ON = true og legg tilbake netlify/functions/founder.mjs (ligger i webapp/parkert/).
+const FOUNDER_ON = false;
+const FOUNDER = { st: (() => { try { return JSON.parse(localStorage.getItem("mk-founder") || "null"); } catch (e) { return null; } })(), busy: false };
+const fSave = () => { try { localStorage.setItem("mk-founder", JSON.stringify(FOUNDER.st)); } catch (e) {} };
+const isFounder = () => FOUNDER_ON && !!(FOUNDER.st && FOUNDER.st.ok);
+function founderDev() { let d = null; try { d = localStorage.getItem("mk-dev"); if (!d) { d = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20); localStorage.setItem("mk-dev", d); } } catch (e) {} return d; }
+async function founderMark() {
+  if (!FOUNDER_ON || !WEBAPP || navigator.webdriver && !window.__mkTest) return;
+  const hh = window.MKHH && window.MKHH.get && window.MKHH.get(), hid = (hh && hh.hid) || "";
+  const st = FOUNDER.st || {};
+  if (st.ok && Date.now() - (st.t || 0) < 7 * 864e5 && (st.hid || "") === hid) { founderBan(); return; }
+  try {
+    const r = await fetch("/api/founder", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "mark", dev: founderDev(), ...(hid ? { hid } : {}) }) });
+    const j = await r.json();
+    if (j && j.founder) { FOUNDER.st = { ...st, ok: true, since: j.since, t: Date.now(), hid }; fSave(); }
+    else if (j && j.founder === false && !st.ok) { FOUNDER.st = { ok: false, t: Date.now() }; fSave(); }
+  } catch (e) {}
+  founderBan();
+}
+function founderBan() {
+  const el = $("#founderBan"); if (!el) return;
+  const st = FOUNDER.st || {}, snooze = st.snooze && Date.now() < st.snooze;
+  if (!isFounder() || st.email || snooze) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="fban"><span class="fmed" aria-hidden="true">${ill("star", 30)}</span><div><b>Du er grunnlegger</b><p>Du var med fra starten – derfor får du alt i appen gratis for alltid, også når det kommer betalt Premium. Legg inn e-posten din, så følger det deg til nye mobiler.</p>
+    <div class="fban-b"><button class="btn small primary" type="button" data-founder="1">Sikre med e-post</button><button class="btn small" type="button" data-fsnooze="1">Senere</button></div></div></div>`;
+}
+function founderCard() {
+  if (!WEBAPP || !isFounder()) return "";
+  const st = FOUNDER.st;
+  return `<div class="fcard"><div class="fcard-h"><span class="fmed" aria-hidden="true">${ill("star", 26)}</span><div><b>Grunnlegger – gratis for alltid</b><small>Med siden ${esc(fmtDay(st.since))}</small></div></div>
+    ${st.email ? `<p class="muted" style="margin:0;font-size:13px">Sikret med ${esc(st.email)}. Logger du inn med denne e-posten på en ny mobil senere, følger grunnlegger-statusen med.</p>` : `<p class="muted" style="margin:0;font-size:13px">Når appen får betalt Premium, beholder du alt gratis. Legg inn e-posten din, så følger det deg også hvis du bytter mobil.</p><button class="btn small primary" type="button" data-founder="1">Sikre med e-post</button>`}</div>`;
+}
+const fmtDay = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return d || ""; } };
+const maskEmail = (e) => { const [u, d] = String(e).split("@"); return (u.length <= 2 ? u[0] + "*" : u.slice(0, 2) + "*".repeat(Math.min(6, u.length - 2))) + "@" + d; };
+function founderClaim() {
+  const draw = (err, busy) => locSheet(`<p class="kicker">Grunnlegger</p><h3>Sikre grunnlegger-statusen</h3>
+    <p class="hhlead">Skriv e-posten du vil logge inn med senere. Da får du Premium gratis for alltid, også på nye mobiler og PC-er.</p>
+    <form data-fform="1" class="hhform"><input class="input" id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="navn@eksempel.no" required>
+      ${err ? `<p class="hherr">${esc(err)}</p>` : ""}
+      <button class="btn primary" type="submit" ${busy ? "disabled" : ""}>${busy ? "Lagrer …" : "Sikre med e-post"}</button></form>
+    <p class="muted" style="font-size:12px;margin:0">Vi lagrer ikke e-postadressen din i klartekst – bare et kryptografisk fingeravtrykk, så appen kan kjenne deg igjen når du logger inn. Vi sender deg ingen e-post nå.</p>
+    <button class="btn small" type="button" data-lclose="1">Avbryt</button>`, (d) => { if (d.lclose) locClose(); }, "founder");
+  draw();
+  const bind = () => { const f = LOCUI.el && LOCUI.el.querySelector("[data-fform]"); if (!f) return; f.onsubmit = async (e) => {
+    e.preventDefault(); const email = String($("#fEmail").value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { draw("Sjekk at e-postadressen er riktig."); bind(); return; }
+    draw("", true); bind(); $("#fEmail").value = email;
+    try {
+      const r = await fetch("/api/founder", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "claim", dev: founderDev(), email }) });
+      const j = await r.json(); if (!r.ok || !j.ok) throw new Error(j.message || "Fikk ikke lagret");
+      FOUNDER.st = { ...FOUNDER.st, email: maskEmail(email) }; fSave(); locClose(); founderBan(); if (view.drawer === "about") renderAbout(); toast("Grunnlegger-statusen er sikret");
+    } catch (err) { draw(String(err.message || "Noe gikk galt – prøv igjen.")); bind(); }
+  }; };
+  bind();
+}
 /* ---------- språk: norsk / engelsk (oppskrifter og AI-svar) ---------- */
 // Trinn 2 (engelske oppskrifter, språkbryter) er bygget, men slått av til vi ser engelskspråklige brukere: sett TR_ON = true og legg tilbake netlify/functions/tr.mjs (ligger i webapp/parkert/).
 const TR_ON = false;
@@ -2155,8 +2219,8 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "13.12.2026 12:23"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
-const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
+const BUILD = "13.12.2026 13:25"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const NEWS_ID = WEBAPP ? "2026-12-13" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
 const APPURL = WEBAPP ? location.origin + "/" : "https://claude.ai/artifact/87euqhuMEw6PK3QF8TCziv";
@@ -2235,6 +2299,7 @@ async function loadStats() {
     if (!EIERTOK()) { const k = prompt("Skriv inn eierkoden din én gang til"); if (!k || !(await eierUnlock(k))) throw { text: "Feil eller manglende eierkode" }; }
     const r = await fetch("/api/stats", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "read", token: EIERTOK() }) });
     const j = await r.json().catch(() => null); if (!r.ok || !j) throw { text: (j && j.message) || "Fikk ikke hentet statistikken." }; STATV.data = j;
+    if (FOUNDER_ON) try { const f = await (await fetch("/api/founder", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "count", token: EIERTOK() }) })).json(); if (f && f.devices != null) STATV.data.founder = f; } catch (e) {}
   } catch (e) { STATV.err = (e && e.text) || "Fikk ikke hentet statistikken."; }
   if (view.drawer === "stats") renderStats();
 }
@@ -2255,6 +2320,10 @@ function renderStats() {
     <h3>«Spør Morten» siste 30 dager</h3>
     <div class="st-grid">${tile(nf(c.questions), "spørsmål")}${tile(nf(Math.round(((c.tokIn || 0) + (c.tokOut || 0)) / 1000)) + "k", "tokens brukt", `${nf(c.calls)} kall til Claude`)}${c.usd != null ? tile("$" + c.usd.toFixed(2), "beregnet kostnad", perQ != null ? `ca. $${perQ.toFixed(3)} per spørsmål` : "") : ""}</div>
     ${c.usd == null ? `<p class="muted st-note">Nøyaktig kostnad ser du i Claude Console under <b>Spending &amp; usage</b>.</p>` : ""}
+    ${S.founder ? `<h3>Grunnleggere – gratis for alltid</h3>
+    <div class="st-kpis"><div><b>${nf(S.founder.devices)}</b><span>enheter</span></div><div><b>${nf(S.founder.households)}</b><span>husstander</span></div><div><b>${nf(S.founder.emails)}</b><span>sikret med e-post</span></div></div>
+    <p class="muted st-note">${S.founder.cutoff ? `Fristen er ${esc(fmtDay(S.founder.cutoff.slice(0, 10)))} – etter den blir nye brukere ikke grunnleggere.` : "Ingen frist er satt ennå, så alle som bruker appen nå blir grunnleggere. Fristen settes som FOUNDER_CUTOFF i Netlify når betalt Premium lanseres."}</p>
+    <button class="btn small" type="button" data-fseed="1">Sikre alle tidligere brukere (fra statistikken)</button>` : ""}
     <h3>Hva brukerne spør om</h3>
     ${(S.topics || []).length ? `<ol class="st-top st-tp">${S.topics.map((x) => { const hit = topicInBook(x.t); return `<li><span class="tp">${esc(x.t)}${hit ? "" : `<em class="tpmiss">ikke i kokeboka</em>`}</span><small>${x.s && x.k ? `${nf(x.k)} kokk · ${nf(x.s)} somm.` : x.s ? "sommelier" : "kokk"}</small><span>${nf(x.n)}</span></li>`; }).join("")}</ol>
       <p class="muted st-note">Temaer fra spørsmål de siste 30 dagene, telt anonymt (bare korte stikkord – aldri selve spørsmålene). «Ikke i kokeboka» betyr at ingen oppskrift ser ut til å dekke temaet – kanskje en idé til en ny?</p>` : `<p class="muted">Ingen data ennå. Temaene dukker opp når brukerne spør Morten eller Sommelieren.</p>`}
@@ -2265,8 +2334,11 @@ function renderStats() {
 /* ---------- nyheter: vises én gang for dem som brukte appen fra før ---------- */
 // «Nytt i appen» viser bare det som er nytt i siste oppdatering (NEWS_ID). Bytt ut listen ved neste oppdatering.
 const NEWS = WEBAPP ? [
-  ["wineglass", "Anbefal en vin – løp & kjøp", "Trykk «Anbefal en vin» i vinkjelleren. Velg anledning, mat, pris, type og utvalg, så får du tre viner som står på hylla i ditt vinmonopol nå – med åpningstid og hvorfor de passer."],
-  ["search", "Filtrer på utvalg", "Søk hos Vinmonopolet kan nå filtreres på Basis, Tillegg, Bestilling, Spesial og Test. Utvalget vises også på vinkortet."],
+  ["bottle", "Plasser flaskene med en gang", "Etter kvittering eller skanning foreslår appen ledige plasser i vinskapet eller reolen – flasker av samme vin samlet. Er det fullt, kan du legge til en hylle øverst eller lage et nytt lagringssted."],
+  ["star", "Nyeste først og «Uten karakter»", "Vinkjelleren viser nye kjøp øverst med et «Ny»-merke. Filteret har fått «Uten karakter», og du kan sortere på karakter, navn eller drikk snart."],
+  ["sparkle", "Morten lærer hva du liker", "Kokken og Sommelieren husker preferansene dine – som «liker ikke koriander». Se og styr alt under «Dette vet Morten om deg» i chatten."],
+  ["search", "Metode fra Vinmonopolet", "Vinkortet viser nå hvordan vinen er laget og lagret, f.eks. «15 md. på brukte fat». Sommelieren vet det også."],
+  ["house", "Husstand på iPhone", "«Skann QR-koden» virker nå på iPhone når du skal legge til en ny mobil i husstanden."],
 ] : [
   ["chefhat", "Jeg er alltid nederst på skjermen", "Trykk på meg når som helst – også midt i en oppskrift."],
   ["fridge", "Hva har du i kjøleskapet?", "Trykk «Hva har jeg?» over oppskriftene, så finner jeg retter du kan lage."],
@@ -5410,7 +5482,8 @@ async function readReceipt(file) {
       let r = null;
       if (REGV && it.code) r = REGV.rows.find((x) => x[0] === String(it.code).replace(/\D/g, ""));
       if (REGV && !r && it.name) { const ws = it.name.toLowerCase().split(/[\s,]+/).filter((w) => w.length > 2).slice(0, 4); r = ws.length ? REGV.rows.find((x) => ws.every((w) => x.hay.includes(w))) : null; }
-      return { on: true, name: it.name, qty: Math.max(1, +it.qty || 1), price: it.price || (r && r[2]) || null, reg: r ? r[0] : null, date: v.date || null };
+      const code = String(it.code || "").replace(/\D/g, ""); // varenummeret fra kvitteringen beholdes selv om vinen ikke finnes i registeret
+      return { on: true, name: it.name, qty: Math.max(1, +it.qty || 1), price: it.price || (r && r[2]) || null, reg: r ? r[0] : null, code: /^\d{4,8}$/.test(code) ? code : null, date: v.date || null };
     });
     rc.msg = rc.rows.length ? `Fant ${rc.rows.length} ${rc.rows.length === 1 ? "vin" : "viner"}. Se over og legg dem i kjelleren.` : "Fant ingen viner på kvitteringen. Prøv et skarpere bilde.";
   } catch (e) { rc.msg = e && e.code === "not_granted" ? "Claude fikk ikke lov. Du kan tillate det under artefaktens tillatelser." : "Klarte ikke å lese kvitteringen. Prøv igjen med et skarpere bilde."; }
@@ -5424,18 +5497,21 @@ function renderReceipt() {
   </div>`;
 }
 async function saveReceipt() {
-  const now = new Date().toISOString(); let n = 0; const savedIds = [];
+  const now = new Date().toISOString(); let n = 0; const savedIds = [], enrich = [];
   for (const x of rc.rows.filter((r) => r.on)) {
     const d = x.date || now.slice(0, 10);
     const r = x.reg && REGV ? REGV.rows.find((y) => y[0] === x.reg) : null;
-    const base = r ? regToWine(r) : { name: x.name, type: null, price: x.price };
-    const id = r ? "vin_" + r[0] : "vin_k" + Date.now().toString(36) + n;
+    const base = r ? regToWine(r) : { name: x.name, type: null, price: x.price, ...(x.code ? { code: x.code } : {}) };
+    const id = r ? "vin_" + r[0] : x.code ? "vin_" + x.code : "vin_k" + Date.now().toString(36) + n;
+    if (!r && x.code) enrich.push(id);
     const ex = CEL.wines[id];
     const w = ex ? { ...ex, qty: (ex.qty || 0) + x.qty, buys: (ex.buys || []).concat([{ d, n: x.qty, p: x.price }]) } : { ...base, id, price: x.price || base.price, qty: x.qty, rating: 0, note: "", buys: [{ d, n: x.qty, p: x.price }], drunk: [], createdAt: now };
     await celSave("wines", w); n++; savedIds.push(id);
   }
   closeDrawer(); toast(n ? `${n} ${n === 1 ? "vin" : "viner"} lagt i kjelleren` : "Ingenting ble lagt til"); if (view.page === "cellar") renderCellar();
   if (n && savedIds.length && placeDocs().length) setTimeout(() => locBatch(savedIds), 350);
+  // viner som ikke fantes i registeret, men har varenummer: hent bilde, druer, smak osv. fra Vinmonopolet i bakgrunnen
+  if (VMP_ON && enrich.length) (async () => { for (const id of enrich) { await vmpEnrich("wines", id, true).catch(() => {}); } if (view.page === "cellar") renderCellar(); })();
 }
 /* ---------- om appen ---------- */
 function installSteps() {
@@ -5479,6 +5555,7 @@ function renderAbout() {
   if (WEBAPP) {
     const feats = rows.map(([a]) => a).filter((a) => !/kommentarer/i.test(a));
     d.innerHTML = `<div class="about">
+    ${founderCard()}
     ${hhCard()}
     <p class="lead2">Mortens oppskrifter, en vinkjeller du bygger selv, og vinforslag fra kjelleren din og Vinmonopolet. Hjemmelaget – fra mitt kjøkken til ditt.</p>
     <h3>Dette får du</h3>
@@ -6405,6 +6482,9 @@ document.addEventListener("click", (ev) => {
   if (d.sendm) { send.id = d.sendm; openDrawer("send"); return; }
   if (d.buywish) { const code = d.buywish; loadReg().then(() => regAdd(code, true)).then(() => { const el = document.getElementById("buySug"); if (el) fillBuy(el.dataset.rid); }); return; }
   if (d.news) { closeDrawer(); setTimeout(() => showNews(true), 50); return; }
+  if (d.founder) { founderClaim(); return; }
+  if (d.fseed) { t.disabled = true; (async () => { try { const j = await (await fetch("/api/founder", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "seed", token: EIERTOK() }) })).json(); toast(j.ok ? (j.added ? `${j.added} nye grunnleggere sikret` : "Alle er allerede sikret") : (j.message || "Feilet")); loadStats(); } catch (e) { toast("Feilet"); } })(); return; }
+  if (d.fsnooze) { FOUNDER.st = { ...FOUNDER.st, snooze: Date.now() + 14 * 864e5 }; fSave(); founderBan(); return; }
   if (d.bnchef) { $("#chefFab").click(); return; }
   if (d.bnlist) { $("#btnList").click(); return; }
   if (d.scopy) { copySend(); return; }
@@ -6651,6 +6731,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFra
 window.addEventListener("pointermove", (e) => { FACE.gx = ((e.clientX / innerWidth) - .5) * 3.2; FACE.gy = ((e.clientY / innerHeight) - .5) * 2.6; }, { passive: true });
 
 /* ============================== oppstart ============================== */
+setTimeout(founderMark, 2500); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") founderMark(); });
 Promise.all([fetch("recipes.json").then((r) => r.json()), fetch("wines.json").then((r) => r.json()).catch(() => ({ wines: [] }))]).then(([b, w]) => {
   BASE = pickBase(b); WINES = WEBAPP ? [] : w.wines || []; WINES_AT = w.at || ""; WPLACES = WEBAPP ? [] : w.places || [];
   rebuild(); renderCover(); renderAll(); route();
