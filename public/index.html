@@ -1607,6 +1607,54 @@ function toast(msg) {
 }
 
 /* ============================== data ============================== */
+/* ---------- språk: norsk / engelsk (oppskrifter og AI-svar) ---------- */
+// Trinn 2 (engelske oppskrifter, språkbryter) er bygget, men slått av til vi ser engelskspråklige brukere: sett TR_ON = true og legg tilbake netlify/functions/tr.mjs (ligger i webapp/parkert/).
+const TR_ON = false;
+let LANG = !TR_ON ? "no" : (() => { try { const v = localStorage.getItem("mk-lang"); if (v === "no" || v === "en") return v; } catch (e) {} return /^(nb|nn|no)\b/i.test(navigator.language || "no") ? "no" : "en"; })();
+const EN = () => LANG === "en";
+const LANG_LINE = () => (EN() ? "\nSPRÅK: Brukeren har valgt engelsk. Svar på naturlig engelsk (norske rettnavn kan stå med en kort forklaring i parentes). Bruk de engelske oppskriftsnavnene når du nevner retter." : "\nSPRÅK: Svar på samme språk som brukeren skriver på – norsk som standard, engelsk hvis brukeren skriver engelsk.");
+const CHAP_EN = { kat1: "Asian & fried", kat2: "Fish & seafood", kat3: "Meat & poultry", kat4: "Soups", kat5: "Sides", kat6: "Bread & baking", kat7: "Sauces, dressings & dips", kat8: "Desserts & sweets" };
+const chapName = (s) => (EN() && CHAP_EN[s.id || s.chapterId]) || s.name || s.chapter || "";
+let TR = {}; // id -> engelsk oversettelse {h, title, ingredients, steps, tips, tid, porsjoner}
+try { TR = { ...JSON.parse(localStorage.getItem("mk-tr-mine") || "{}"), ...JSON.parse(localStorage.getItem("mk-tr") || "{}") }; } catch (e) { TR = {}; }
+const trPairs = (a) => (a || []).map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x.k, x.t]));
+function trHash(r) { const s = JSON.stringify({ title: String(r.title || ""), ingredients: trPairs(r.ingredients), steps: trPairs(r.steps), tips: (r.tips || []).map(String), tid: String(r.tid || ""), porsjoner: String(r.porsjoner || "") }); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const trOf = (r) => { if (!EN() || !r) return null; const t = TR[r.id]; return t && Array.isArray(t.ingredients) && t.ingredients.length === (r.ingredients || []).length && Array.isArray(t.steps) && t.steps.length === (r.steps || []).length ? t : null; };
+const rTitle = (r) => { const t = trOf(r); return t ? t.title : r.title; };
+const rv = (r) => { const t = trOf(r); return t ? { ...r, title: t.title, ingredients: t.ingredients, steps: t.steps, tips: t.tips || [], tid: t.tid || r.tid, porsjoner: t.porsjoner || r.porsjoner, chapter: chapName(r) } : EN() ? { ...r, chapter: chapName(r) } : r; };
+const TRP = { busy: {}, tried: {}, err: {} };
+function trSave() { try { const pub = {}, mine = {}; Object.entries(TR).forEach(([k, v]) => { (BY[k] && BY[k].mine ? mine : pub)[k] = v; }); localStorage.setItem("mk-tr", JSON.stringify(pub)); localStorage.setItem("mk-tr-mine", JSON.stringify(mine)); } catch (e) {} }
+function trHay() { if (!EN()) return; R.forEach((r) => { const t = trOf(r); if (t && !r._trh) { r.hay += " " + qn(t.title + " " + t.ingredients.map((x) => x[1]).join(" ")); r._trh = 1; } }); }
+async function trLoadAll() {
+  if (!EN() || !WEBAPP) { trHay(); return; }
+  try { const j = await (await fetch("/api/tr")).json(); if (j && j.tr) { Object.assign(TR, j.tr); trSave(); trHay(); if (typeof renderShelves === "function") renderShelves(); } } catch (e) {}
+}
+const TR_PROMPT = (r) => `Translate this Norwegian home-cooking recipe into natural, friendly English for an international reader living in Norway.
+Rules: return the SAME JSON structure – "ingredients" and "steps" must have exactly the same number of entries, each [type, text] with the type ("H" sub-heading, "I" ingredient, "S" step) unchanged. Keep link tokens like [[opp4]] exactly. Keep metric units; ss → tbsp, ts → tsp, dl → ml (2 dl → 200 ml), fedd → cloves. Keep the quantity first in each ingredient. Norwegian dishes/products without a good English name: keep the word and explain once in parentheses, e.g. "rømme (Norwegian sour cream)". Translate "tid" and "porsjoner" too.
+Input: ${JSON.stringify({ title: r.title, ingredients: trPairs(r.ingredients), steps: trPairs(r.steps), tips: r.tips || [], tid: r.tid || "", porsjoner: r.porsjoner || "" })}
+Answer with JSON only: {"title": "...", "ingredients": [[...]], "steps": [[...]], "tips": ["..."], "tid": "...", "porsjoner": "..."}`;
+async function trEnsure(r, opt = {}) {
+  if (!EN() || !r || TRP.busy[r.id]) return;
+  const t = TR[r.id], h = trHash(r);
+  if (t && trOf(r) && (t.h === h || TRP.tried[r.id]) && !opt.force) return;
+  if (TRP.tried[r.id] && !opt.force && !opt.retry) return;
+  TRP.busy[r.id] = true; TRP.tried[r.id] = true; delete TRP.err[r.id];
+  const done = () => { TRP.busy[r.id] = false; if (view.kind === "recipe" && view.id === r.id) refreshRecipe(); };
+  try {
+    let out = null;
+    if (WEBAPP && !r.mine) {
+      const res = await fetch("/api/tr", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: r.id, ...(opt.token ? { token: opt.token } : {}), ...(opt.force ? { force: true } : {}) }) });
+      const j = JSON.parse((await res.text()).trim() || "{}");
+      if (j.tr) out = j.tr; else throw new Error(j.error || j.message || "Oversettelsen feilet");
+    } else if (CAP.sample && CAP.sample.json) {
+      const v = await CAP.sample.json(TR_PROMPT(r), { modelTier: "quick", maxTokens: 8000, cache: false });
+      if (v && Array.isArray(v.ingredients) && v.ingredients.length === r.ingredients.length && Array.isArray(v.steps) && v.steps.length === r.steps.length) out = { h, title: String(v.title || r.title), ingredients: v.ingredients, steps: v.steps, tips: v.tips || [], tid: v.tid || r.tid, porsjoner: v.porsjoner || r.porsjoner };
+      else throw new Error("Oversettelsen hadde feil form");
+    } else return done();
+    TR[r.id] = out; r._trh = 0; trSave(); trHay();
+  } catch (e) { TRP.err[r.id] = String((e && e.message) || e); }
+  done();
+}
 let BOOK = null, R = [], BY = {};
 let BASE = null, CUSTOM = {}, WINES = [], WINES_AT = "", WPLACES = [];
 // «Mine oppskrifter»: hver persons egne oppskrifter. Alltid lagret på enheten, og i tillegg i personens private
@@ -1661,6 +1709,7 @@ function rebuild() {
     r.hay = qn(r.title + " " + s.name + " " + r.ingredients.map((x) => x[1]).join(" "));
     R.push(r); BY[r.id] = r;
   }));
+  trHay();
 }
 
 /* ============================== publiser for alle ============================== */
@@ -1956,7 +2005,7 @@ function renderWine() {
     ${notes.map(([k, v]) => `<div class="wd-note"><div class="k">${k}</div><p>${esc(v)}</p></div>`).join("")}
     ${(w.scales || []).length ? `<div class="wd-scales">${w.scales.map((x) => `<div class="sc"><span>${esc(x.k)}</span><i><b style="width:${Math.min(100, x.v / 12 * 100)}%"></b></i><em>${x.v}/12</em></div>`).join("")}</div>` : ""}
     ${(w.pairing || []).length ? `<div class="wd-note"><div class="k">Passer til</div><div class="row" style="gap:6px">${w.pairing.map((p) => `<span class="chip" style="height:30px;cursor:default">${esc(p)}</span>`).join("")}</div></div>` : ""}
-    ${(() => { const rs = recipesForPairing(w.pairing, 6); return rs.length ? `<div class="wd-note"><div class="k">Lag dette til fra kokeboka</div><div class="wd-recs">${rs.map((r) => `<button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span>${esc(r.title)}</span></button>`).join("")}</div></div>` : ""; })()}
+    ${(() => { const rs = recipesForPairing(w.pairing, 6); return rs.length ? `<div class="wd-note"><div class="k">Lag dette til fra kokeboka</div><div class="wd-recs">${rs.map((r) => `<button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span>${esc(rTitle(r))}</span></button>`).join("")}</div></div>` : ""; })()}
     ${facts.length ? `<dl class="wd-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>` : ""}
     <p class="wnote" style="text-align:center">Hentet fra ${o.c}${WINES_AT ? " " + nbDate(WINES_AT) : ""}. Smaksnotater, skalaer og fakta er fra Vinmonopolet.</p>
   </div>`;
@@ -2106,7 +2155,7 @@ async function initSync() {
 
 /* ============================== kapabiliteter ============================== */
 const WEBAPP = !!window.MK_WEBAPP;
-const BUILD = "12.12.2026 20:43"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
+const BUILD = "13.12.2026 12:23"; // settes av byggeskriptet – vises under «Om», så vi ser hvilken versjon en bruker har
 const NEWS_ID = WEBAPP ? "2026-12-03d" : "2026-11-25";
 const WAS_USER = (() => { try { return !!(localStorage.getItem("kokebok-velkommen") || localStorage.getItem("kokebok-vinkjeller") || localStorage.getItem("mortens-kokebok-mine")); } catch (e) { return false; } })();
 try { if (!WAS_USER && !localStorage.getItem("mk-nytt")) localStorage.setItem("mk-nytt", NEWS_ID); } catch (e) {}
@@ -2328,7 +2377,7 @@ function card(r) {
       <div class="card-img"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <div class="ch">${esc(r.chapter)}${r.mine ? ` · <span class="mn">Min oppskrift</span>` : ""}</div>
-        <h3>${esc(r.title)}</h3>
+        <h3>${esc(rTitle(r))}</h3>
         <div class="meta"><span>${icon("clock", 14)}${esc(r.tid)}</span><span>${icon("plate", 14)}${esc(r.porsjoner)}</span>${rt ? `<span class="stars-mini" aria-label="${rt} av 5 stjerner">${"★".repeat(rt)}</span>` : ""}</div>
       </div>
     </button>
@@ -2345,7 +2394,7 @@ function renderResults() {
   if (F.sort === "kapittel" && !F.q) {
     el.innerHTML = BOOK.sections.map((s, i) => {
       const items = list.filter((r) => r.chapterId === s.id); if (!items.length) return "";
-      return `<section class="chapban">${(() => { const c = BY[s.cover] || items[0]; return `<img src="${imgSrc(c)}" style="${fpos(c)}" alt="" loading="lazy">`; })()}<div class="cb-in"><span class="k">Kapittel ${i + 1}</span><h2>${esc(s.name)}</h2><span class="count">${items.length} ${items.length === 1 ? "oppskrift" : "oppskrifter"}</span></div></section><div class="grid">${items.map(card).join("")}</div>`;
+      return `<section class="chapban">${(() => { const c = BY[s.cover] || items[0]; return `<img src="${imgSrc(c)}" style="${fpos(c)}" alt="" loading="lazy">`; })()}<div class="cb-in"><span class="k">Kapittel ${i + 1}</span><h2>${esc(chapName(s))}</h2><span class="count">${items.length} ${items.length === 1 ? "oppskrift" : "oppskrifter"}</span></div></section><div class="grid">${items.map(card).join("")}</div>`;
     }).join("");
   } else {
     el.innerHTML = `<div class="chapter"><h2>${F.q ? `Treff på «${esc(F.q)}»` : "Oppskrifter"}</h2><span class="count">${list.length}</span><span class="rule"></span></div><div class="grid">${list.map(card).join("")}</div>`;
@@ -2364,7 +2413,7 @@ function renderChips() {
     (R.some((r) => r.mine) ? chip("mine", icon("edit", 15) + "Mine oppskrifter", F.mine, `<span class="c">${R.filter((r) => r.mine).length}</span>`) : "") +
     `<span class="sep"></span>` +
     chip("ch:alle", "Alle kapitler", F.chap === "alle", `<span class="c">${R.length}</span>`) +
-    BOOK.sections.map((s) => chip("ch:" + s.id, esc(s.name), F.chap === s.id, `<span class="c">${n(s.id)}</span>`)).join("");
+    BOOK.sections.map((s) => chip("ch:" + s.id, esc(chapName(s)), F.chap === s.id, `<span class="c">${n(s.id)}</span>`)).join("");
 }
 function renderKpis() {
   const cookedTotal = Object.values(S.cooked).reduce((a, d) => a + d.length, 0);
@@ -2384,11 +2433,11 @@ function renderInsights() {
   const counts = R.map((r) => ({ r, n: (S.cooked[r.id] || []).length })).filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 5);
   const recent = R.flatMap((r) => (S.cooked[r.id] || []).map((d) => ({ r, d }))).sort((a, b) => b.d.localeCompare(a.d)).slice(0, 5);
   const maxCh = Math.max(...BOOK.sections.map((s) => s.recipes.length));
-  const rankItem = (r, v, sub) => `<li><button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" alt="" loading="lazy"><span class="t">${esc(r.title)}<small>${esc(sub)}</small></span><span class="v">${v}</span></button></li>`;
+  const rankItem = (r, v, sub) => `<li><button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" alt="" loading="lazy"><span class="t">${esc(rTitle(r))}<small>${esc(sub)}</small></span><span class="v">${v}</span></button></li>`;
   $("#insights").innerHTML = `
     <div class="panel"><h3>Kapitlene</h3><p class="sub">Antall oppskrifter, og hvor mange du har laget</p><div class="bars">${BOOK.sections.map((s) => {
       const tot = s.recipes.length, made = s.recipes.filter((r) => (S.cooked[r.id] || []).length).length;
-      return `<div class="bar"><span>${esc(s.name)}</span><b>${made} / ${tot}</b><div class="track"><span class="fill" style="width:${(tot / maxCh) * 100}%"></span><span class="fill alt" style="width:${(made / maxCh) * 100}%"></span></div></div>`;
+      return `<div class="bar"><span>${esc(chapName(s))}</span><b>${made} / ${tot}</b><div class="track"><span class="fill" style="width:${(tot / maxCh) * 100}%"></span><span class="fill alt" style="width:${(made / maxCh) * 100}%"></span></div></div>`;
     }).join("")}</div></div>
     <div class="panel"><h3>Mest laget</h3>${counts.length ? `<ul class="rank">${counts.map((x) => rankItem(x.r, x.n + "×", x.r.chapter)).join("")}</ul>` : `<p class="muted">Trykk «Jeg har laget den» i en oppskrift, så dukker favorittene dine opp her.</p>`}</div>
     <div class="panel"><h3>Sist laget</h3>${recent.length ? `<ul class="rank">${recent.map((x) => rankItem(x.r, "", nbDate(x.d))).join("")}</ul>` : `<p class="muted">Ingen ennå. Historikken bygger seg opp etter hvert som du lager mat.</p>`}</div>`;
@@ -2433,11 +2482,12 @@ function openRecipe(id, push = true) {
   view.kind = "recipe"; view.id = id;
   if (!SEEN.has(id)) { SEEN.add(id); try { localStorage.setItem("kokebok-sett", JSON.stringify([...SEEN])); } catch (e) {} setTimeout(renderShelves, 400); }
   if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
-  layer.innerHTML = `<div class="overlay" data-close="1"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="${esc(r.title)}" data-close-bg="1"><div class="sheet-card" id="sheetCard"></div></div>`;
-  lock(true); refreshRecipe(); $("#sheet").scrollTop = 0; $("#sheetCard [data-x]").focus({ preventScroll: true });
+  layer.innerHTML = `<div class="overlay" data-close="1"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="${esc(rTitle(r))}" data-close-bg="1"><div class="sheet-card" id="sheetCard"></div></div>`;
+  lock(true); trEnsure(r); refreshRecipe(); $("#sheet").scrollTop = 0; $("#sheetCard [data-x]").focus({ preventScroll: true });
 }
 function refreshRecipe() {
-  const r = BY[view.id]; if (!r) return; const card = $("#sheetCard"); if (!card) return;
+  const r0 = BY[view.id]; if (!r0) return; const card = $("#sheetCard"); if (!card) return;
+  const r = rv(r0);
   const sv = getServ(r), f = sv.fac, fav = S.favs.includes(r.id), rt = S.ratings[r.id] || 0, log = S.cooked[r.id] || [];
   const inList = L().list.find((x) => x.rid === r.id);
   const note = $("#note"); const noteFocus = note && document.activeElement === note;
@@ -2457,7 +2507,7 @@ function refreshRecipe() {
     return `<li class="s ${view.doneSteps[i] ? "done" : ""}" data-step="${i}"><p>${stepHtml(t, r.id, r.title + " · steg " + n)}</p></li>`;
   }).join("");
   card.innerHTML = `
-    <div class="r-hero"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="${esc(r.title)}">
+    <div class="r-hero"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="${esc(rTitle(r))}">
       <div class="r-top">
         <button class="btn small" type="button" data-x="1">${icon("left", 16)}Tilbake</button>
         <button class="btn icon fav" style="position:static" type="button" data-fav="${r.id}" aria-pressed="${fav}" aria-label="Favoritt">${icon("heart", 18)}</button>
@@ -2465,7 +2515,8 @@ function refreshRecipe() {
     </div>
     <div class="r-head">
       <div class="ch">${esc(r.chapter)}</div>
-      <h2>${esc(r.title)}</h2>
+      <h2>${esc(rTitle(r))}</h2>
+      ${EN() && !trOf(r0) ? `<div class="trnote">${TRP.busy[r0.id] ? `<span class="spin"></span>Translating to English …` : TRP.err[r0.id] ? `Couldn't translate this recipe right now. <button class="linkbtn" type="button" data-trretry="${esc(r0.id)}">Try again</button>` : `Shown in Norwegian.`}</div>` : ""}
       <div class="r-meta">
         ${r.tid ? `<span class="pill">${icon("clock", 15)}Tid <b>${esc(r.tid)}</b></span>` : ""}
         <span class="pill">${icon("plate", 15)}Oppskriften gir <b>${esc(r.porsjoner)}</b></span>
@@ -2523,16 +2574,16 @@ const cook = { id: null, i: 0, list: [], wake: null, showIng: false };
 function openCook(id) {
   const r = BY[id]; cook.id = id; cook.i = 0; cook.showIng = false;
   let sec = ""; cook.list = [];
-  r.steps.forEach(([k, t]) => { if (k === "H") sec = t; else cook.list.push({ t, sec }); });
+  rv(r).steps.forEach(([k, t]) => { if (k === "H") sec = t; else cook.list.push({ t, sec }); });
   view.kind = "cook";
-  layer.insertAdjacentHTML("beforeend", `<div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Matlaging: ${esc(r.title)}"></div>`);
+  layer.insertAdjacentHTML("beforeend", `<div class="cook" id="cook" role="dialog" aria-modal="true" aria-label="Matlaging: ${esc(rTitle(r))}"></div>`);
   lock(true); document.body.classList.add("cooking"); renderCook(); wake(true);
 }
 function renderCook() {
   const r = BY[cook.id], st = cook.list[cook.i], N = cook.list.length; const el = $("#cook"); if (!el) return;
   const sv = getServ(r), f = sv.fac;
   el.innerHTML = `
-    <div class="cook-top"><button class="btn small" type="button" data-cookclose="1">${icon("x", 15)}Avslutt</button><span class="t">${esc(r.title)}</span><button class="btn small" type="button" data-cooking="1">${icon("list", 15)}Ingredienser</button></div>
+    <div class="cook-top"><button class="btn small" type="button" data-cookclose="1">${icon("x", 15)}Avslutt</button><span class="t">${esc(rTitle(r))}</span><button class="btn small" type="button" data-cooking="1">${icon("list", 15)}Ingredienser</button></div>
     <div class="progress"><i style="width:${((cook.i + 1) / N) * 100}%"></i></div>
     <div class="cook-main" aria-live="polite">
       <div class="cook-face">${faceSVG(118)}</div>
@@ -2775,7 +2826,7 @@ function renderList() {
   } else {
     const lines = listLines();
     body = L().list.map((it) => { const r = BY[it.rid]; if (!r) return ""; const si = servInfo(r.porsjoner);
-      return `<div class="group"><div class="group-h"><img src="${imgSrc(r)}" alt=""><span class="t">${esc(r.title)}<small>${fmt(it.v)} ${esc(si.label)}</small></span><button class="xbtn" type="button" data-lrm="${r.id}" aria-label="Fjern ${esc(r.title)} fra listen">${icon("x", 14)}</button></div><ul class="ing-list">${lines.filter((l) => l.rid === r.id).map((l) => `<li><label><input class="check" type="checkbox" data-lck="${r.id}:${l.i}" ${l.checked ? "checked" : ""}><span>${esc(l.text)}</span></label></li>`).join("")}</ul></div>`; }).join("");
+      return `<div class="group"><div class="group-h"><img src="${imgSrc(r)}" alt=""><span class="t">${esc(rTitle(r))}<small>${fmt(it.v)} ${esc(si.label)}</small></span><button class="xbtn" type="button" data-lrm="${r.id}" aria-label="Fjern ${esc(rTitle(r))} fra listen">${icon("x", 14)}</button></div><ul class="ing-list">${lines.filter((l) => l.rid === r.id).map((l) => `<li><label><input class="check" type="checkbox" data-lck="${r.id}:${l.i}" ${l.checked ? "checked" : ""}><span>${esc(l.text)}</span></label></li>`).join("")}</ul></div>`; }).join("");
   }
   d.innerHTML = shareBox() + seg + body + extra;
 }
@@ -2808,7 +2859,7 @@ function shareRecipe(id) {
   const sl = shareSlug(r), el = document.createElement("div"); el.className = "mkprev rsh";
   const close = () => { el.remove(); lock(!!$("#drawer") || !!$("#sheet")); };
   const menu = () => { el.innerHTML = `<div class="rsh-in"><div class="rsh-card">
-    <p class="kicker">Del oppskrift</p><h3>${esc(r.title)}</h3>
+    <p class="kicker">Del oppskrift</p><h3>${esc(rTitle(r))}</h3>
     <button class="rsh-opt" type="button" data-rsmode="long">${ill("send")}<span><b>Som ett langt bilde</b><small>Hele oppskriften samlet – fint på SMS og Messenger</small></span></button>
     <button class="rsh-opt" type="button" data-rsmode="pages">${ill("send")}<span><b>Som bilder (sider)</b><small>1080×1350 – passer i Facebook og Instagram</small></span></button>
     ${sl ? `<button class="rsh-opt" type="button" data-rsmode="link">${ill("send")}<span><b>Som lenke</b><small>Egen nettside for oppskriften – viser adressen til kokeboka</small></span></button>` : ""}
@@ -2829,7 +2880,7 @@ function shareRecipe(id) {
       <button class="btn${canShare ? "" : " primary"}" type="button" data-rsgo="save">${icon("check", 16)}Last ned${files.length > 1 ? " alle" : ""}</button>
       <button class="btn" type="button" data-rsback="1">${icon("left", 16)}Tilbake</button></div>
       <p class="mkp-hint">${files.length > 1 ? files.length + " sider" : "Ett bilde"} · ingen adresse til kokeboka</p>
-      <div class="rsh-imgs">${cvs.map((cv, i) => `<img src="${URL.createObjectURL(files[i])}" alt="${esc(r.title)} – side ${i + 1}">`).join("")}</div></div>`;
+      <div class="rsh-imgs">${cvs.map((cv, i) => `<img src="${URL.createObjectURL(files[i])}" alt="${esc(rTitle(r))} – side ${i + 1}">`).join("")}</div></div>`;
   };
   const save = async () => {
     for (const f of files) {
@@ -2862,7 +2913,7 @@ function wkFindList() {
   const list = R.filter((r) => isCourse(r) && (wkFind.ch === "alle" || (wkFind.ch === "forrett" && r.forrett) || r.chapterId === wkFind.ch) && (!q || r.title.toLowerCase().includes(q) || (r.chapter || "").toLowerCase().includes(q)));
   if (!list.length) return `<p class="muted" style="margin:4px 2px">Ingen retter heter «${esc(wkFind.q)}». Prøv et annet ord${wkFind.ch !== "alle" ? " eller velg «Alle»" : ""}.</p>`;
   const used = {}; DAYS.forEach((n, i) => L().week[i].forEach((id) => { (used[id] = used[id] || []).push(n.slice(0, 3).toLowerCase()); }));
-  return list.slice(0, 60).map((r) => `<button class="mkpick-row" type="button" data-wkchoose="${r.id}" aria-current="${day.includes(r.id)}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(r.title)}</b><small>${esc(r.chapter || "")}${r.tid ? " · " + esc(r.tid) : ""}${used[r.id] ? " · står på " + esc(used[r.id].join(", ")) : ""}</small></span></button>`).join("");
+  return list.slice(0, 60).map((r) => `<button class="mkpick-row" type="button" data-wkchoose="${r.id}" aria-current="${day.includes(r.id)}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(rTitle(r))}</b><small>${esc(r.chapter || "")}${r.tid ? " · " + esc(r.tid) : ""}${used[r.id] ? " · står på " + esc(used[r.id].join(", ")) : ""}</small></span></button>`).join("");
 }
 function wkFindHtml() {
   const chs = [["alle", "Alle"], ...(R.some((r) => r.forrett) ? [["forrett", "Forretter"]] : []), ...BOOK.sections.filter((s) => R.some((r) => r.chapterId === s.id && isCourse(r))).map((s) => [s.id, s.name])];
@@ -2875,7 +2926,7 @@ function wkFindHtml() {
 function renderWeek() {
   const d = $("#drawerBody"); if (!d) return; const ti = todayIdx();
   d.innerHTML = shareBox() + DAYS.map((name, i) => `<div class="day ${i === ti ? "today" : ""}"><div class="day-h"><b>${name}</b><span>${i === ti ? "I dag" : ""}</span></div>
-    <ul>${L().week[i].map((id) => { const r = BY[id]; if (!r) return ""; return `<li><img src="${imgSrc(r)}" alt=""><button class="open" type="button" data-open="${r.id}">${esc(r.title)}</button><button class="xbtn" type="button" data-wrm="${i}:${r.id}" aria-label="Fjern">${icon("x", 14)}</button></li>`; }).join("")}</ul>
+    <ul>${L().week[i].map((id) => { const r = BY[id]; if (!r) return ""; return `<li><img src="${imgSrc(r)}" alt=""><button class="open" type="button" data-open="${r.id}">${esc(rTitle(r))}</button><button class="xbtn" type="button" data-wrm="${i}:${r.id}" aria-label="Fjern">${icon("x", 14)}</button></li>`; }).join("")}</ul>
     ${wkFind.i === i ? wkFindHtml() : `<button class="mkpick-empty" type="button" data-wkfind="${i}">${icon("search", 16)}Finn en rett til ${name.toLowerCase()}</button>`}</div>`).join("");
   const q = $("#wkFindQ"); if (q) q.oninput = () => { wkFind.q = q.value; $("#wkFindList").innerHTML = wkFindList(); };
 }
@@ -2919,7 +2970,7 @@ const FAI = { busy: false, list: null, key: "", open: 0, err: "" };
 const fridgeKey = () => FRIDGE.items.slice().sort().join("|");
 function fridgeRow({ r, miss }, almost) {
   const m = [...new Set(miss.map(shortIng).filter(Boolean).map((x) => x.replace(/^(hakket|revet|finhakket|skivet|knust|presset)\s+/i, "")))];
-  return `<div class="fr-row"><button class="fr-r" type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(r.title)}</b><small>${esc(r.tid || "")}</small>${miss.length ? `<em class="fr-miss">${m.length === 1 ? "Mangler bare" : "Mangler"}: ${esc(m.slice(0, 3).join(", "))}${m.length > 3 ? ` + ${m.length - 3} til` : ""}</em>` : `<em class="fr-ok">✓ Du har alt</em>`}</span></button>${almost ? `<button class="btn small icon fr-add" type="button" data-fshop="${esc(m.join("|"))}" aria-label="Legg ${esc(m.join(", "))} på handlelisten" title="Legg på handlelisten">${icon("cart", 16)}<b>+</b></button>` : ""}</div>`;
+  return `<div class="fr-row"><button class="fr-r" type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(rTitle(r))}</b><small>${esc(r.tid || "")}</small>${miss.length ? `<em class="fr-miss">${m.length === 1 ? "Mangler bare" : "Mangler"}: ${esc(m.slice(0, 3).join(", "))}${m.length > 3 ? ` + ${m.length - 3} til` : ""}</em>` : `<em class="fr-ok">✓ Du har alt</em>`}</span></button>${almost ? `<button class="btn small icon fr-add" type="button" data-fshop="${esc(m.join("|"))}" aria-label="Legg ${esc(m.join(", "))} på handlelisten" title="Legg på handlelisten">${icon("cart", 16)}<b>+</b></button>` : ""}</div>`;
 }
 function fridgeAiHtml() {
   if (!CAP.sample) return "";
@@ -2968,7 +3019,7 @@ async function fridgeAsk() {
   const chaps = (BOOK && BOOK.sections || []).map((s) => `${s.id}=${s.name}`).join(", ");
   const before = FAI.key === fridgeKey() && FAI.list ? FAI.list.map((x) => x.title).join("; ") : "";
   try {
-    const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk. Brukeren har dette i kjøleskapet: ${FRIDGE.items.join(", ")}.
+    const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk.${EN() ? " Skriv alt på engelsk (rettnavn og oppskrift)." : ""} Brukeren har dette i kjøleskapet: ${FRIDGE.items.join(", ")}.
 Foreslå 3 middagsretter som bruker mest mulig av dette. Regn med at brukeren har salt, pepper, olje, smør, hvitløk, buljong, mel, sukker og vanlige tørkede krydder. Hver rett kan mangle høyst 2–3 andre ting.
 Rett 1: «Rask hverdagsrett» (under 40 minutter, enkel). Rett 2: «Litt mer forseggjort». Rett 3: «Noe annerledes» (et annet kjøkken eller en annen type rett).${before ? `\nIkke gjenta disse: ${before}.` : ""}
 Skriv på godt norsk bokmål. Bare idéene nå – ingen ingredienslister eller fremgangsmåte.
@@ -2986,7 +3037,7 @@ async function fridgeDetail(i) {
   const x = FAI.list && FAI.list[i]; if (!x || x.steps || x.busy) return;
   x.busy = true; x.err = ""; if (view.drawer === "fridge") renderFridge();
   try {
-    const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk. Skriv oppskriften på «${x.title}» (${x.desc}) for ${x.serves} porsjoner.
+    const v = await CAP.sample.json(`Du er Morten, en erfaren norsk hjemmekokk.${EN() ? " Skriv alt på engelsk (rettnavn og oppskrift)." : ""} Skriv oppskriften på «${x.title}» (${x.desc}) for ${x.serves} porsjoner.
 Brukeren har: ${FRIDGE.items.join(", ")}. Regn med salt, pepper, olje, smør, hvitløk, buljong, mel, sukker og vanlige tørkede krydder. Han må kjøpe: ${x.missing.join(", ") || "ingenting"}.
 Godt norsk bokmål, norske mål (g, dl, ss, ts). Høyst 12 ingredienser og 4–7 korte steg i riktig rekkefølge (forvarm ovnen først når den trengs). Hold det kort.
 Vin: velg den som passer best fra vinkjelleren under (bruk id), eller null – da et kort generelt råd i wineTip.
@@ -3092,7 +3143,7 @@ const weeklyRecipe = () => (WEEKLY && WEEKLY.rid && BY[WEEKLY.rid] ? BY[WEEKLY.r
 function renderWeekly() {
   const d = $("#drawerBody"); if (!d) return; const r = BY[wk.id]; if (!r) return;
   const cur = WEEKLY && WEEKLY.rid === r.id;
-  d.innerHTML = `<div class="form"><div class="fr-r" style="cursor:default"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span><b>${esc(r.title)}</b><small>${esc(r.chapter)}</small></span></div>
+  d.innerHTML = `<div class="form"><div class="fr-r" style="cursor:default"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span><b>${esc(rTitle(r))}</b><small>${esc(r.chapter)}</small></span></div>
     <p class="muted" style="margin:0">Den vises øverst på forsiden hos alle, med hilsenen din, til du velger en ny.</p>
     <label class="fld"><span>Hilsen fra deg</span><textarea class="input" id="wkMsg" rows="4" maxlength="300" placeholder="F.eks. «Skreien er her! Denne lagde vi på søndag – nydelig med en kald Chablis.»">${esc(cur ? WEEKLY.msg || "" : "")}</textarea></label>
     <p class="status" id="wkStat"></p></div>`;
@@ -3131,7 +3182,7 @@ async function mkPlan() {
   const drinks = [mk.apName ? `- Aperitiff (serveres når gjestene kommer): ${mk.apName}` : "- Ingen aperitiff valgt", ...mk.courses.filter((c) => c.rid || c.title).map((c) => `- ${c.label || "Rett"} (${c.title || (BY[c.rid] && BY[c.rid].title) || ""}): ${c.wine ? c.wine : "ingen vin valgt"}`)].join("\n");
   mkPlanBusy.on = true; mkPlanBusy.msg = ""; renderMeny();
   try {
-    const v = await CAP.sample.json(`Du er Morten, en erfaren hjemmekokk. Lag en praktisk tidsplan på norsk for et middagsselskap.
+    const v = await CAP.sample.json(`Du er Morten, en erfaren hjemmekokk. Lag en praktisk tidsplan på ${EN() ? "engelsk" : "norsk"} for et middagsselskap.
 Gjester: ${mk.guests || "6"}. Gjestene kommer kl. ${mk.clock || "19:00"}${mk.date ? `, dato ${mk.date}` : ""}.${mk.apName ? ` Aperitiff: ${mk.apName}.` : ""}
 Drikke på menykortet (bruk NØYAKTIG disse navnene, og ikke nevn andre viner eller drikker):\n${drinks}\n
 Menyen (oppskriftene):\n${recs}\n
@@ -3154,7 +3205,7 @@ Når du nevner en oppskrift fra boka, skriv den som [[id]], for eksempel [[opp12
 ${WEBAPP ? "Du har tilgang til brukerens egen vinkjeller med min_vinkjeller, og hele Vinmonopolets sortiment med sok_vinmonopolet. Når noen spør om drikke til maten, foreslå først viner som står i brukerens kjeller (nevn karakteren og notatet deres når det passer), deretter viner de kan kjøpe hos Vinmonopolet." : "Du har også tilgang til vinkjelleren din (Mortens) med verktøyet vinkjeller, og brukerens egen vinkjeller med min_vinkjeller. Foreslå gjerne fra begge: først det brukeren selv har, så det du (Morten) anbefaler, som de kan kjøpe hos Vinmonopolet. Når noen spør om drikke til maten, foreslå helst viner som faktisk står i kjelleren, og nevn karakteren og notatet ditt når det passer."}
 Har ingen av kjellerne en vin som passer, eller spør noen hva de bør kjøpe, så bruk sok_vinmonopolet og foreslå 2–3 konkrete viner i ulike prisklasser, med pris og lenke skrevet som [Vinens navn](lenke). Foretrekk Basisutvalget, som finnes i de fleste butikker.
 Når noen vil ha en meny eller et menykort til et selskap, bruk verktøyet lag_menykort: velg retter fra boka (oppskrift_id), skriv korte, appetittvekkende beskrivelser av tilbehør og smaker, og foreslå vin til hver rett, helst fra brukerens egen kjeller. Skriv [[menykort]] i svaret etterpå.
-Bruk korte avsnitt og eventuelt punktlister med «- ». Ingen overskrifter.`;
+Bruk korte avsnitt og eventuelt punktlister med «- ». Ingen overskrifter.${LANG_LINE()}`;
 function recipeText(r) { return `${r.title} [${r.id}] – kapittel: ${r.chapter}. Tid: ${r.tid}. Gir: ${r.porsjoner}.\nIngredienser:\n${r.ingredients.map(([k, t]) => (k === "H" ? `${unlink(t)}:` : `- ${unlink(t)}`)).join("\n")}\nFremgangsmåte:\n${r.steps.map(([k, t]) => (k === "H" ? `${unlink(t)}:` : `- ${unlink(t)}`)).join("\n")}${r.tips.length ? "\nTips: " + r.tips.join(" ") : ""}`; }
 const TOOLS0 = [
   { name: "lag_menykort", description: "Lag et menykort i appens menykort-bygger, i samme design som Mortens eget menykort. Bruk når brukeren vil ha meny/menykort til et selskap. Etterpå: skriv [[menykort]] i svaret, så får brukeren en knapp som åpner kortet.", inputSchema: { type: "object", properties: { overskrift: { type: "string", description: "F.eks. 'En kveld hos Kari & Ola'" }, dato: { type: "string", description: "YYYY-MM-DD" }, aperitiff: { type: "object", properties: { navn: { type: "string" }, beskrivelse: { type: "string" } } }, retter: { type: "array", items: { type: "object", properties: { type: { type: "string", description: "Forrett, Hovedrett, Dessert …" }, oppskrift_id: { type: "string" }, tittel: { type: "string" }, beskrivelse: { type: "string", description: "10–22 ord om tilbehør og smaker" }, vin: { type: "string" }, vin_beskrivelse: { type: "string", description: "drue · område · smak" }, vintype: { type: "string", enum: ["red", "white", "sweet"] } } } }, hilsen: { type: "string" } }, required: ["retter"] },
@@ -3328,7 +3379,7 @@ Verktøy: vin_detaljer (lukt, smak, kjøp, plass for én kjellervin), sok_vinmon
 KJELLEREN (${wines.length} viner, JSON per linje):
 ${wines.map((w) => JSON.stringify(sWine(w))).join("\n") || "(tom – brukeren har ikke lagt inn viner ennå)"}
 ØNSKELISTA (${wish.length}):
-${wish.length ? wish.map((w) => JSON.stringify(sWish(w))).join("\n") : "(tom)"}${focus ? `\n\nSPØRSMÅLET GJELDER DENNE VINEN:\n${JSON.stringify(sWineFull(focus))}` : ""}`;
+${wish.length ? wish.map((w) => JSON.stringify(sWish(w))).join("\n") : "(tom)"}${focus ? `\n\nSPØRSMÅLET GJELDER DENNE VINEN:\n${JSON.stringify(sWineFull(focus))}` : ""}${LANG_LINE()}`;
 };
 const sAct = (a) => { const cur = chef.msgs[chef.msgs.length - 1]; if (cur && cur.role === "assistant") (cur.acts = cur.acts || []).push(a); };
 const SOMM_TOOLS = () => [
@@ -3652,7 +3703,7 @@ function renderEditor() {
     <div class="status" id="ed_imgstat">${imgOk ? "" : "Bildeopplasting er ikke tilgjengelig her."}</div>
     <label class="fld"><span>Tittel</span><input id="ed_title" value="${esc(r ? r.title : "")}" placeholder="F.eks. Ovnsbakt torsk med ertepuré"></label>
     <div class="two">
-      <label class="fld"><span>Kapittel</span><select id="ed_chap">${BOOK.sections.map((s) => `<option value="${s.id}" ${s.id === chap ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></label>
+      <label class="fld"><span>Kapittel</span><select id="ed_chap">${BOOK.sections.map((s) => `<option value="${s.id}" ${s.id === chap ? "selected" : ""}>${esc(chapName(s))}</option>`).join("")}</select></label>
       <label class="fld"><span>Porsjoner</span><input id="ed_porsj" value="${esc(r ? r.porsjoner : "4")}" placeholder="4 eller ca. 20 stk"></label>
     </div>
     <label class="fld" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" id="ed_forrett" ${r && r.forrett ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--ember)"><span style="margin:0">${ill("flutes")} Passer som forrett</span></label>
@@ -3768,12 +3819,12 @@ function renderCover() {
   const bw = buy && regToWine(buy.x); COVER_BUY = buy ? { rid: r.id, code: String(buy.x[0]) } : null;
   const wineLines = (own ? `<button type="button" data-open="${r.id}">${ill(wineIc(own.w.type), 19)}<span><b>${esc(own.w.name)}</b> <small>· fra ${MC() ? "kjelleren" : "kjelleren din"}</small></span></button>` : "")
     + (bw ? `<button type="button" data-coverbuy="${r.id}|${esc(buy.x[0])}">${ill(wineIc(bw.type), 19)}<span>${own ? "Eller prøv: " : ""}<b>${esc(bw.name)}</b> <small>· ${Math.round(bw.price)} kr · Vinmonopolet</small></span></button>` : "");
-  $("#dish").innerHTML = `<div><div class="k">${wkr ? "Ukens oppskrift fra Morten" : "Dagens rett"}</div><h2>${esc(r.title)}</h2>${wkr && WEEKLY.msg ? `<p class="wkmsg">${faceSVG(34)}<span>«${esc(WEEKLY.msg)}»</span></p>` : ""}<div class="meta"><span>${icon("clock", 14)}${esc(r.tid || "")}</span><span>${icon("plate", 14)}${esc(r.porsjoner || "")}</span></div>${wineLines ? `<div class="cwine">${wineLines}</div>` : ""}</div>
+  $("#dish").innerHTML = `<div><div class="k">${wkr ? "Ukens oppskrift fra Morten" : "Dagens rett"}</div><h2>${esc(rTitle(r))}</h2>${wkr && WEEKLY.msg ? `<p class="wkmsg">${faceSVG(34)}<span>«${esc(WEEKLY.msg)}»</span></p>` : ""}<div class="meta"><span>${icon("clock", 14)}${esc(r.tid || "")}</span><span>${icon("plate", 14)}${esc(r.porsjoner || "")}</span></div>${wineLines ? `<div class="cwine">${wineLines}</div>` : ""}</div>
     <div class="acts"><button class="btn small primary" type="button" data-open="${r.id}">Se oppskriften</button><button class="btn small" type="button" data-cook="${r.id}">${icon("play", 14)}Lag den</button></div>`;
   steam.focus = r.fp ? [r.fp[0] / 100, r.fp[1] / 100] : [.65, .55];
 }
 function mini(r) {
-  return `<button class="mini" type="button" data-open="${r.id}">${isNew(r) ? `<span class="newb">Nytt</span>` : ""}<div class="im"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy" decoding="async"></div><div class="tx"><small>${esc(r.chapter)}</small><b>${esc(r.title)}</b></div></button>`;
+  return `<button class="mini" type="button" data-open="${r.id}">${isNew(r) ? `<span class="newb">Nytt</span>` : ""}<div class="im"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy" decoding="async"></div><div class="tx"><small>${esc(r.chapter)}</small><b>${esc(rTitle(r))}</b></div></button>`;
 }
 function shelf(title, sub, items, link = "", glow = false) {
   if (!items.length) return "";
@@ -4268,7 +4319,7 @@ function shopListHtml() {
   if (q) list = list.filter((s) => (s.name + " " + s.addr).toLowerCase().includes(q));
   else if (!SHOP.pos) return SHOP.stores ? `<p class="muted shopempty">Søk etter sted, eller la meg finne butikken nærmest deg.</p>` : `<p class="muted shopempty">Henter butikkene …</p>`;
   if (!list.length) return `<p class="muted shopempty">Fant ingen butikk som heter det.</p>`;
-  return list.slice(0, 8).map((s) => `<button class="shopi${SHOP.st && SHOP.st.id === s.id ? " on" : ""}" type="button" data-shopset="${esc(s.id)}"><span><b>${esc(s.name)}</b><small>${esc(s.addr.replace(/, \d{4}, .*$/, ""))}</small></span>${s.km != null ? `<em>${s.km < 10 ? s.km.toFixed(1).replace(".", ",") : Math.round(s.km)} km</em>` : ""}${SHOP.st && SHOP.st.id === s.id ? `<i>✓</i>` : ""}</button>`).join("");
+  return list.slice(0, 8).map((s) => `<button class="shopi${SHOP.st && SHOP.st.id === s.id ? " on" : ""}" type="button" data-shopset="${esc(s.id)}"><span><b>${esc(chapName(s))}</b><small>${esc(s.addr.replace(/, \d{4}, .*$/, ""))}</small></span>${s.km != null ? `<em>${s.km < 10 ? s.km.toFixed(1).replace(".", ",") : Math.round(s.km)} km</em>` : ""}${SHOP.st && SHOP.st.id === s.id ? `<i>✓</i>` : ""}</button>`).join("");
 }
 function shopPick() {
   if (!VMP_ON) return;
@@ -4573,7 +4624,7 @@ function renderMyWine() {
     ${w.color || w.smell || w.taste ? `<div class="wd-note">${w.color ? `<div class="k">Farge</div><p>${esc(w.color)}</p>` : ""}${w.smell ? `<div class="k">Lukt</div><p>${esc(w.smell)}</p>` : ""}${w.taste ? `<div class="k">Smak</div><p>${esc(w.taste)}</p>` : ""}</div>` : ""}
     ${locHtml(w)}
     ${(w.pairing || []).length ? `<div class="wd-note"><div class="k">Passer til</div><div class="row" style="gap:6px">${w.pairing.map((p) => `<span class="chip" style="height:30px;cursor:default">${esc(p)}</span>`).join("")}</div></div>` : ""}
-    ${recs.length ? `<div class="wd-note"><div class="k">Lag dette til fra kokeboka</div><div class="wd-recs">${recs.map((r) => `<button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span>${esc(r.title)}</span></button>`).join("")}</div></div>` : ""}
+    ${recs.length ? `<div class="wd-note"><div class="k">Lag dette til fra kokeboka</div><div class="wd-recs">${recs.map((r) => `<button type="button" data-open="${r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span>${esc(rTitle(r))}</span></button>`).join("")}</div></div>` : ""}
     ${facts.length ? `<dl class="wd-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(String(v))}</dd></div>`).join("")}</dl>` : ""}
     ${VMP_ON && wcode && !needVmp && !w.method && !w.vmpMeth ? `<p class="vupd"><button class="linkbtn" type="button" data-vmpget="${esc(w.id)}">↻ Oppdater fra Vinmonopolet</button><span>Henter metode (f.eks. fatlagring) og andre nye opplysninger. Notatene og karakteren din røres ikke.</span></p>` : ""}
     ${log.length ? `<div class="wd-note"><div class="k">Logg</div>${log.map((l) => `<div class="vlog"><span>${l.k}</span><span>${nbDate(l.d)}</span><span>${l.n ? l.n + " fl." : ""}${l.p ? " · " + Math.round(l.p) + " kr" : ""}</span></div>`).join("")}</div>` : ""}
@@ -5657,7 +5708,7 @@ function mkFindList() {
   const q = mkFind.q.trim().toLowerCase(), cur = mk.courses[mkFind.i] || {};
   let list = R.filter((r) => isCourse(r) && (mkFind.ch === "alle" || (mkFind.ch === "forrett" && r.forrett) || r.chapterId === mkFind.ch) && (!q || r.title.toLowerCase().includes(q) || (r.chapter || "").toLowerCase().includes(q)));
   if (!list.length) return `<p class="muted" style="margin:4px 2px">Ingen retter heter «${esc(mkFind.q)}». Prøv et annet ord${mkFind.ch !== "alle" ? " eller velg «Alle»" : ""}.</p>`;
-  return list.slice(0, 60).map((r) => `<button class="mkpick-row" type="button" data-mkchoose="${r.id}" aria-current="${cur.rid === r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(r.title)}</b><small>${esc(r.chapter || "")}${r.tid ? " · " + esc(r.tid) : ""}</small></span></button>`).join("");
+  return list.slice(0, 60).map((r) => `<button class="mkpick-row" type="button" data-mkchoose="${r.id}" aria-current="${cur.rid === r.id}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt="" loading="lazy"><span><b>${esc(rTitle(r))}</b><small>${esc(r.chapter || "")}${r.tid ? " · " + esc(r.tid) : ""}</small></span></button>`).join("");
 }
 function mkFindHtml(i) {
   const c = mk.courses[i], pref = MK_CH[c.label] || [];
@@ -5711,14 +5762,14 @@ function mkCourseWine(c, i) {
 function mkCourseRecipe(c, i) {
   if (mkFind.i === i) return mkFindHtml(i);
   const r = c.rid && BY[c.rid];
-  return r ? `<button class="mkpick-row" type="button" data-mkfind="${i}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span><b>${esc(r.title)}</b><small>Fra kokeboka</small></span><span class="go">Bytt</span></button>`
+  return r ? `<button class="mkpick-row" type="button" data-mkfind="${i}"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span><b>${esc(rTitle(r))}</b><small>Fra kokeboka</small></span><span class="go">Bytt</span></button>`
     : `<button class="mkpick-empty" type="button" data-mkfind="${i}">${icon("search", 16)}Finn en rett i kokeboka</button>`;
 }
 // Fra oppskriftskortet: legg retten inn som forrett, hovedrett …
 function mkPutHtml(r) {
   const has = (l) => mk && mk.courses.some((c) => c.rid === r.id && c.label === l);
   const sug = mkLabelFor(r);
-  return `<span class="lbl">Legg «${esc(r.title)}» i menykortet som:</span>${MK_LABELS.map((l) => `<button class="chip" type="button" data-mkput="${l}" aria-pressed="${has(l)}"${l === sug && !has(l) ? ' style="border-color:rgba(234,165,96,.6)"' : ""}>${l}</button>`).join("")}${mk && mk.courses.some((c) => c.rid === r.id) ? `<button class="btn small primary mkgo" type="button" data-mkopen="1">Åpne menykortet</button>` : ""}`;
+  return `<span class="lbl">Legg «${esc(rTitle(r))}» i menykortet som:</span>${MK_LABELS.map((l) => `<button class="chip" type="button" data-mkput="${l}" aria-pressed="${has(l)}"${l === sug && !has(l) ? ' style="border-color:rgba(234,165,96,.6)"' : ""}>${l}</button>`).join("")}${mk && mk.courses.some((c) => c.rid === r.id) ? `<button class="btn small primary mkgo" type="button" data-mkopen="1">Åpne menykortet</button>` : ""}`;
 }
 function mkPut(rid, label) {
   const r = BY[rid]; if (!r) return;
@@ -5875,7 +5926,7 @@ async function mkAsk() {
   const mine = MC() ? [] : myWines().filter((w) => (w.qty || 0) > 0).slice(0, 80).map((w) => `${w.name}${w.vintage ? " " + w.vintage : ""} | ${w.type || ""} | ${w.grapes || ""} | ${[w.district, w.country].filter(Boolean).join(", ")}`);
   const mort = (WINES || []).filter((w) => (w.qty || 0) > 0).slice(0, 90).map((w) => `${w.name}${w.vintage ? " " + w.vintage : ""} | ${w.type || ""} | ${w.grapes || ""} | ${[w.sub || w.district, w.country].filter(Boolean).join(", ")} | ${String(w.taste || "").slice(0, 80)}`);
   const courses = mk.courses.map((c, i) => { const r = BY[c.rid]; return `RETT ${i + 1} (${c.label || "rett"}): ${c.title || (r && r.title) || "(ikke valgt)"}${c.wine ? `\nBrukeren har allerede valgt vin: ${c.wine}` : ""}${r ? "\nIngredienser: " + r.ingredients.map(([k, t]) => (k === "H" ? `[${unlink(t)}]` : unlink(t))).join("; ") : ""}`; }).join("\n\n");
-  const prompt = `Du er Morten, en erfaren hjemmekokk og vinkjenner. Lag tekst til et elegant menykort på norsk bokmål.
+  const prompt = `Du er Morten, en erfaren hjemmekokk og vinkjenner. Lag tekst til et elegant menykort på ${EN() ? "engelsk" : "norsk bokmål"}.
 
 RETTENE, i serveringsrekkefølge:
 ${courses}
