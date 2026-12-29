@@ -1057,6 +1057,32 @@ a.btn { color: inherit; text-decoration: none; }
 @keyframes fbflash { 0%, 100% { box-shadow: var(--shadow); } 30% { box-shadow: var(--shadow), 0 0 0 2px rgba(234, 165, 96, .8), 0 0 40px rgba(234, 165, 96, .45); } }
 .rback { max-width: min(62vw, 340px); }
 .rback span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.nowtag { font-style: normal; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10px; letter-spacing: .06em; color: #fff3e6; background: linear-gradient(100deg, #b8403f, #e68aa0); box-shadow: 0 0 12px rgba(230, 138, 160, .45); }
+.qdrink { position: absolute; z-index: 2; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px 0 8px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #fff3e6; cursor: pointer;
+  background: rgba(26, 18, 14, .55); border: 1px solid rgba(255, 236, 218, .22); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); transition: transform .2s, box-shadow .2s; }
+.qdrink:hover, .qdrink:focus-visible { transform: scale(1.06); box-shadow: 0 4px 14px rgba(0, 0, 0, .35), 0 0 18px rgba(230, 138, 160, .5); }
+.rate5.askrate { animation: fbflash 1.6s ease 2; border-radius: 999px; }
+.cook-swipe { font-size: 12px; letter-spacing: .08em; color: var(--faint); }
+.cook-main.swl { animation: swl .32s ease; } .cook-main.swr { animation: swr .32s ease; }
+@keyframes swl { from { opacity: 0; transform: translateX(40px); } } @keyframes swr { from { opacity: 0; transform: translateX(-40px); } }
+@media (max-width: 760px) {
+  /* 1) mykt fall bak bunnmenyen, så innhold som glir under ser tilsiktet ut */
+  body::after { content: ""; position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; height: calc(env(safe-area-inset-bottom, 0px) + 92px); pointer-events: none; background: linear-gradient(to top, rgba(14, 9, 7, .92) 35%, rgba(14, 9, 7, 0)); }
+  body.chef-on::after, body.cooking::after { display: none; }
+  /* 2) kompakt topp i oppskriften: tid og porsjoner på én linje, knappene i en rad man blar sidelengs i */
+  .r-meta { gap: 6px; }
+  .r-meta .pill { height: 30px; padding: 0 11px; font-size: 12.5px; gap: 6px; }
+  .r-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 6px 4px 4px; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+  .r-actions::-webkit-scrollbar { display: none; }
+  .r-actions .btn { flex: none; height: 42px; scroll-snap-align: start; }
+  .r-actions .btn.primary { box-shadow: none; }
+  /* 3) tallene som en rad man blar i */
+  .kpis { display: flex; overflow-x: auto; scrollbar-width: none; gap: 8px; }
+  .kpis::-webkit-scrollbar { display: none; }
+  .kpi { flex: none; min-width: 118px; padding: 12px 14px; }
+  .kpi .n { font-size: 26px; }
+}
 .loctag { display: inline-block; margin-top: 5px; font-size: 11px; line-height: 1.3; color: #f0a9b9; background: rgba(230, 138, 160, .1); border: 1px solid rgba(230, 138, 160, .25); border-radius: 999px; padding: 2px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .d-head .hedit { margin-left: auto; }
 #drawer.editing .d-foot { display: none; }
@@ -1092,7 +1118,7 @@ a.btn { color: inherit; text-decoration: none; }
 .ol .v .tdot { flex: none; }
 .ol .n { color: var(--muted); font-size: 12.5px; }
 .olacts { gap: 8px; }
-body.hhno-wines [data-addvin], body.hhno-wines [data-vqty], body.hhno-wines [data-vloc], body.hhno-wines [data-mapdrink], body.hhno-wines [data-mapmove], body.hhno-wines [data-wishmove], body.hhno-wines [data-wishdel], body.hhno-wines [data-regadd], body.hhno-wines [data-regwish], body.hhno-wines [data-buywish], body.hhno-wines label:has(#rcptFile), body.hhno-wines label:has(#restoreFile),
+body.hhno-wines [data-addvin], body.hhno-wines [data-vqty], body.hhno-wines [data-qdrink], body.hhno-wines [data-vloc], body.hhno-wines [data-mapdrink], body.hhno-wines [data-mapmove], body.hhno-wines [data-wishmove], body.hhno-wines [data-wishdel], body.hhno-wines [data-regadd], body.hhno-wines [data-regwish], body.hhno-wines [data-buywish], body.hhno-wines label:has(#rcptFile), body.hhno-wines label:has(#restoreFile),
 body.hhno-wedit [data-vedit], body.hhno-wedit [data-vdel], body.hhno-wedit [data-vmpget], body.hhno-wedit .imgsw, body.hhno-recipes #btnNew { display: none !important; }
 .hhrights { display: grid; gap: 8px; text-align: left; }
 .hhrights h4 { margin: 4px 0 0; }
@@ -2522,7 +2548,7 @@ function renderKpis() {
   const none = !F.fav && !F.forrett && !F.quick && !F.made && !F.mine && !F.recent && F.chap === "alle" && !F.q;
   const k = [[R.length, "oppskrifter", "all", none], [BOOK.sections.length, "kapitler", "chap", F.chap !== "alle"], [quick, "raske retter (≤ 30 min)", "quick", F.quick], [S.favs.length, "favoritter", "fav", F.fav], [cookedTotal, "ganger laget", "made", F.made], [month, "laget siste 30 dager", "recent", F.recent]];
   $("#foot").textContent = `Mortens Kokebok & Vinkjeller · Hjemmelaget – fra mitt kjøkken til ditt · ${R.length} oppskrifter i ${BOOK.sections.length} kapitler`;
-  $("#kpis").innerHTML = k.map(([n, l, key, on]) => `<button type="button" class="kpi" data-kpi="${key}" aria-pressed="${on}" title="Vis ${l}"><span class="n">${n}</span><span class="l">${l}</span><span class="go" aria-hidden="true">${icon("right", 14)}</span></button>`).join("");
+  $("#kpis").innerHTML = k.filter(([n, , key, on]) => n > 0 || on || key === "all").map(([n, l, key, on]) => `<button type="button" class="kpi" data-kpi="${key}" aria-pressed="${on}" title="Vis ${l}"><span class="n">${n}</span><span class="l">${l}</span><span class="go" aria-hidden="true">${icon("right", 14)}</span></button>`).join("");
   const wn = Object.values(L().week).reduce((a, d) => a + d.length, 0);
   $("#weekBadge").textContent = wn; $("#weekBadge").dataset.n = wn;
   const ln = L().list.length + L().extra.filter((x) => !x.c).length;
@@ -2587,6 +2613,7 @@ function openRecipe(id, push = true) {
   const r = BY[id]; if (!r) return;
   if (view.id !== id) { view.checked = {}; view.doneSteps = {}; }
   view.kind = "recipe"; view.id = id;
+  try { const ls = JSON.parse(localStorage.getItem("mk-sist") || "[]").filter((x) => x !== id); ls.unshift(id); localStorage.setItem("mk-sist", JSON.stringify(ls.slice(0, 10))); clearTimeout(openRecipe._st); openRecipe._st = setTimeout(renderShelves, 600); } catch (e) {}
   if (!SEEN.has(id)) { SEEN.add(id); try { localStorage.setItem("kokebok-sett", JSON.stringify([...SEEN])); } catch (e) {} setTimeout(renderShelves, 400); }
   if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
   layer.innerHTML = `<div class="overlay" data-close="1"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="${esc(rTitle(r))}" data-close-bg="1"><div class="sheet-card" id="sheetCard"></div></div>`;
@@ -2696,6 +2723,7 @@ function renderCook() {
     <div class="cook-main" aria-live="polite">
       <div class="cook-face">${faceSVG(118)}</div>
       <div class="cook-num">Steg ${cook.i + 1} av ${N}</div>
+      ${cook.i === 0 && N > 1 ? `<div class="cook-swipe">Sveip for neste steg</div>` : ""}
       ${st.sec ? `<div class="cook-sec">${esc(st.sec)}</div>` : ""}
       <div class="cook-text">${stepHtml(st.t, r.id, r.title + " · steg " + (cook.i + 1))}</div>
     </div>
@@ -2710,6 +2738,16 @@ function renderCook() {
     <div class="voicehint" id="voicehint">${voice.on ? "Si «neste», «forrige», «les opp» eller «start tidtaker»" : ""}</div>
     ${cook.showIng ? `<div class="cook-ing panel"><div class="ci-head"><h3>Ingredienser</h3><button class="ci-x" type="button" data-cooking="1" aria-label="Lukk ingredienser">${icon("x", 18)}<span>Lukk</span></button></div>${r.ingredients.map(([k, t]) => k === "H" ? `<div class="ing-sub">${esc(t)}</div>` : `<div style="padding:3px 0;font-size:14px">${esc(scaleLine(t, f))}</div>`).join("")}</div>` : ""}`;
 }
+(() => {
+  let x0 = null, y0 = 0, t0 = 0;
+  document.addEventListener("touchstart", (e) => { const c = e.target.closest("#cook"); if (!c || e.target.closest(".cook-ing, .cook-top, .cook-bottom, input, textarea") || e.touches.length > 1) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (x0 == null || !$("#cook")) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 900) return;
+    const before = cook.i; cookGo(dx < 0 ? 1 : -1);
+    const m = $("#cook .cook-main"); if (m && cook.i !== before) { m.classList.add(dx < 0 ? "swl" : "swr"); }
+  }, { passive: true });
+})();
 function cookGo(d) { const N = cook.list.length; const n = Math.min(N - 1, Math.max(0, cook.i + d)); if (n !== cook.i) { cook.i = n; renderCook(); if (voice.on || autoRead) speakStep(); } }
 let autoRead = false;
 function closeCook() { document.body.classList.remove("cooking"); $("#cook")?.remove(); wake(false); stopSpeak(); if (voice.on) CAP.dict?.stop().catch(() => {}); view.kind = view.id ? "recipe" : null; lock(!!$("#sheet")); }
@@ -3949,7 +3987,9 @@ function renderShelves() {
   if (pool.length < 6) pool = R.filter((r) => !r.mine && isCourse(r) && !own.includes(r)); // bare retter – ikke sauser, dipper, tilbehør eller brød
   const forYou = pickN(pool, 12, "til" + todayKey() + prefs.join());
   const tune = CAP.isOwner ? "" : `<button class="ilink2" type="button" data-welcome="1">Tilpass</button>`;
+  let recent = []; try { recent = JSON.parse(localStorage.getItem("mk-sist") || "[]").map((id) => BY[id]).filter(Boolean).slice(0, 8); } catch (e) {}
   el.innerHTML =
+    (recent.length >= 2 ? shelf("Sist sett", "Oppskriftene du nylig har åpnet", recent) : "") +
     shelf(CAP.isOwner ? "Nylig publisert" : "Nytt fra Morten", CAP.isOwner ? "Det vennene dine ser som nytt" : "Ferske oppskrifter fra kokeboka", fresh, "", !CAP.isOwner && fresh.some(isNew)) +
     shelf(CAP.isOwner ? "Din kokebok" : "Min kokebok", "Egne oppskrifter, favoritter og det du har laget sist", own) +
     shelf(prefs.length ? "Til deg" : "Mortens utvalg", prefs.length ? "Fra kapitlene du liker best" : "Nye forslag hver dag", forYou, tune);
@@ -4652,8 +4692,8 @@ function vcard(w, pl, hits) {
   const ls = hits || (w.locs || []).filter((l) => l.n > 0 && (!pl || pl === "__ingen" || l.s === pl));
   const ltag = pl === "__ingen" ? `<span class="loctag">${locFree(w)} fl. uten plass</span>` : ls.length ? `<span class="loctag">${esc(pl ? locLabel(ls[0]) : ls[0].s + " · " + locLabel(ls[0]))}${ls.length > 1 ? ` +${ls.length - 1}` : ""}</span>` : "";
   return `<button class="vcard ${(w.qty || 0) > 0 ? "" : "empty0"}" type="button" ${w._m ? `data-wine="${esc(w.id)}"` : `data-vin="${esc(w.id)}"`}>
-    <span class="vb" style="--wc:${WCOL[w.type] || BCOL[w.type] || "#9a98a5"}">${bottleOf(w, 150)}</span><span class="qb">${(w.qty || 0) > 0 ? `${w.qty} fl.` : "Tom"}</span>
-    <span class="vtx"><span class="wtype">${ill(wineIc(w.type), 15)}${esc(w.type || "Vin")}${w.vintage ? " · " + w.vintage : ""}${wineIsNew(w) ? `<em class="newtag">Ny</em>` : ""}</span><b>${esc(w.name)}</b><small>${esc(where)}</small>${ltag}${w._m ? "" : stockTag(w)}${popBadge(w)}
+    <span class="vb" style="--wc:${WCOL[w.type] || BCOL[w.type] || "#9a98a5"}">${bottleOf(w, 150)}</span><span class="qb">${(w.qty || 0) > 0 ? `${w.qty} fl.` : "Tom"}</span>${!w._m && (w.qty || 0) > 0 ? `<span class="qdrink" role="button" tabindex="0" data-qdrink="${esc(w.id)}" aria-label="Drakk en flaske" title="Drakk en flaske">${ill("wineglass", 18)}<span>−1</span></span>` : ""}
+    <span class="vtx"><span class="wtype">${ill(wineIc(w.type), 15)}${esc(w.type || "Vin")}${w.vintage ? " · " + w.vintage : ""}${wineIsNew(w) ? `<em class="newtag">Ny</em>` : ""}${(w.qty || 0) > 0 && drinkSoon(w) >= 1.5 ? `<em class="nowtag">Drikk nå</em>` : ""}</span><b>${esc(w.name)}</b><small>${esc(where)}</small>${ltag}${w._m ? "" : stockTag(w)}${popBadge(w)}
     <span class="wmeta">${w.rating ? `<span class="wdrops">${"●".repeat(w.rating)}${"○".repeat(5 - w.rating)}</span>` : ""}${w.price ? `<span>${Math.round(w.price)} kr</span>` : ""}</span></span></button>`;
 }
 // ---------- egen vin: panel ----------
@@ -4756,6 +4796,15 @@ function renderMyWine() {
   const vm = $("#wvmp"); if (vm) { vm.href = w.url || "https://www.vinmonopolet.no"; vm.hidden = !w.url; }
   const nt = $("#vnote"); if (nt) nt.onchange = () => { w.note = nt.value.trim(); celSave("wines", w); toast("Notatet er lagret"); };
 }
+// «Drakk en flaske» rett fra kortet i vinkjelleren
+async function quickDrink(id) {
+  const w = CEL.wines[id]; if (!w || !(w.qty > 0)) return;
+  const keep = myv.id; myv.id = id; await vinQty(-1);
+  if (!w.rating) { myv.id = id; myv.from = null; openDrawer("vin"); setTimeout(() => { const r = $("#drawerBody .rate5"); if (r) { r.scrollIntoView({ block: "center", behavior: "smooth" }); r.classList.add("askrate"); } }, 350); toast("Skål! Hva syntes du? Gi den en karakter"); }
+  else myv.id = keep;
+}
+document.addEventListener("click", (e) => { const q = e.target.closest("[data-qdrink]"); if (!q) return; e.preventDefault(); e.stopPropagation(); quickDrink(q.dataset.qdrink); }, true);
+document.addEventListener("keydown", (e) => { const q = e.target.closest && e.target.closest("[data-qdrink]"); if (q && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); quickDrink(q.dataset.qdrink); } }, true);
 async function vinQty(dlt) {
   const w = CEL.wines[myv.id]; if (!w) return; const today = new Date().toISOString().slice(0, 10);
   if (dlt < 0) {
@@ -5505,6 +5554,7 @@ function passF(w) {
   if (f.pair && !(w.pairing || []).includes(f.pair)) return false;
   if (f.style && w.style !== f.style) return false;
   if (f.stock && !((w.qty || 0) > 0)) return false;
+  if (f.soon && !((w.qty || 0) > 0 && drinkSoon(w) >= 1.5)) return false;
   return true;
 }
 function filterPanel(list) {
@@ -5518,7 +5568,7 @@ function filterPanel(list) {
     <div class="fp-row"><span>Karakter</span><div class="chips">${chipRow("rating", [[0, "Alle"], [-1, "Uten karakter"], [3, "3 eller mer"], [4, "4 eller mer"], [5, "Bare 5"]], f.rating)}</div></div>
     <div class="fp-row"><span>Passer til</span><div class="chips">${chipRow("pair", [["", "Alt"]].concat(PCATS.map((p) => [p, p])), f.pair)}</div></div>
     ${styles.length ? `<div class="fp-row"><span>Stil</span><div class="chips">${chipRow("style", [["", "Alle"]].concat(styles.map((s) => [s, s])), f.style)}</div></div>` : ""}
-    <div class="fp-foot"><label class="row" style="gap:8px;font-size:13.5px"><input type="checkbox" class="check" id="cfStock" ${f.stock ? "checked" : ""}>Bare viner jeg har på lager</label><button class="btn small" type="button" data-cfreset="1">Nullstill</button></div>
+    <div class="fp-foot"><label class="row" style="gap:8px;font-size:13.5px"><input type="checkbox" class="check" id="cfStock" ${f.stock ? "checked" : ""}>Bare viner jeg har på lager</label><label class="row" style="gap:8px;font-size:13.5px"><input type="checkbox" class="check" id="cfSoon" ${f.soon ? "checked" : ""}>Bare «Drikk nå»</label><button class="btn small" type="button" data-cfreset="1">Nullstill</button></div>
   </div>`;
 }
 /* ---------- les kvittering ---------- */
@@ -5785,6 +5835,7 @@ function closeRecipe() {
   setTimeout(() => { try { assistIcon(); } catch (e) {} }, 0);
   layer.querySelectorAll(".sheet, .overlay[data-close]").forEach((e) => e.remove());
   view.kind = null; view.id = null; stopSpeak(); lock(!!$("#drawer"));
+  setTimeout(() => { try { renderShelves(); } catch (e) {} }, 250);
   if (location.hash) { let d = false; try { d = !!localStorage.getItem("kokebok-velkommen"); } catch (e) {} history.replaceState(null, "", location.pathname + location.search + (d ? "#" + APPHASH : "")); }
 }
 
@@ -6699,6 +6750,7 @@ document.addEventListener("change", (ev) => { if (ev.target.id !== "voicesel") r
 document.addEventListener("change", (ev) => {
   if (ev.target.id === "cfCountry") { cv.f.country = ev.target.value; renderCelBody(); return; }
   if (ev.target.id === "cfStock") { cv.f.stock = ev.target.checked; renderCelBody(); return; }
+  if (ev.target.id === "cfSoon") { cv.f.soon = ev.target.checked; renderCelBody(); return; }
   if (ev.target.dataset && ev.target.dataset.rcon !== undefined) { rc.rows[+ev.target.dataset.rcon].on = ev.target.checked; return; }
   if (ev.target.id === "rcptFile" && ev.target.files[0]) { readReceipt(ev.target.files[0]); ev.target.value = ""; return; }
   if (ev.target.id === "restoreFile" && ev.target.files[0]) { restoreAll(ev.target.files[0]); ev.target.value = ""; return; }
