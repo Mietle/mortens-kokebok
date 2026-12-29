@@ -2584,7 +2584,20 @@ const SERV_MODES = [["middag", "Middag", 1], ["forrett", "Forrett", .5], ["smare
 const modeK = (m) => (SERV_MODES.find((x) => x[0] === m) || SERV_MODES[0])[2];
 const canMode = (r) => ["kat1", "kat2", "kat3", "kat4"].includes(r.chapterId) && !["opp3", "opp4", "opp5", "opp7", "opp8", "opp9"].includes(r.id);
 function getServ(r) { const si = servInfo(r.porsjoner), v = S.serv[r.id] || si.base, mode = canMode(r) ? (S.smode || {})[r.id] || "middag" : "middag", k = modeK(mode); return { ...si, v, mode, k, fac: (v * k) / si.base }; }
-const TRE = /(\d+(?:,\d+)?)(?:\s*[–-]\s*(\d+(?:,\d+)?))?\s*(minutter|minutt|min\b|timer|time\b|sekunder|sek\b)/gi;
+// Tider i stegene blir tidtakere. Rekkefølgen teller: «1 time og 15 minutter» er ÉN tid (75 min), ikke to.
+// Gruppe 1–2: timer + minutter · 3–5: enkel tid eller spenn (laveste brukes), også med ½ · 6: ord som «en time», «et kvarter»
+const TNUM = "(\\d+(?:,\\d+)?(?:\\s*½)?|½)";
+const TRE = new RegExp(
+  TNUM + "\\s*(?:timer|time|t)\\.?\\s+(?:og\\s+)?(\\d+)(?:\\s*[–-]\\s*\\d+)?\\s*(?:minuttene|minutter|minutt|min)\\b" +
+  "|" + TNUM + "(?:\\s*[–-]\\s*" + TNUM + ")?\\s*(minuttene|minutter|minutt|min\\b|timene|timer|time\\b|sekundene|sekunder|sek\\b)" +
+  "|(?<![\\wæøå])(en halvtime|en halv time|halvannen time|et kvarter|en time)(?![\\wæøå])", "gi");
+const tnum = (x) => { x = String(x || "").replace(/\s/g, ""); const h = x.includes("½") ? 0.5 : 0; x = x.replace("½", ""); return (x ? num(x) : 0) + h; };
+const TWORDS = { "en halvtime": 1800, "en halv time": 1800, "halvannen time": 5400, "et kvarter": 900, "en time": 3600 };
+function tsecs(g) {
+  if (g[0] != null) return Math.round(tnum(g[0]) * 3600 + num(g[1]) * 60);
+  if (g[2] != null) { const u = g[4].toLowerCase(); return Math.round(tnum(g[2]) * (u.startsWith("t") ? 3600 : u.startsWith("sek") ? 1 : 60)); }
+  return TWORDS[String(g[5]).toLowerCase()] || 0;
+}
 const RLINK = /\[\[([A-Za-z0-9_-]+)\]\]/g;
 // Guider (detaljkort) som kan lenkes fra oppskrifter med [[guide:navn]]
 const GUIDES = { honning: "Honningguide" };
@@ -2592,9 +2605,8 @@ const GLINK = /\[\[guide:([a-z]+)\]\]/g;
 const linkify = (h) => h.replace(GLINK, (m, g) => GUIDES[g] ? `<button type="button" class="rlink" data-guide="${g}">${ill("sparkle", 14)} ${esc(GUIDES[g])} ↗</button>` : "").replace(RLINK, (m, id) => BY[id] ? `<button type="button" class="rlink" data-open="${id}">${esc(BY[id].title)} ↗</button>` : "");
 const unlink = (t) => String(t).replace(GLINK, (m, g) => GUIDES[g] || "").replace(RLINK, (m, id) => (BY[id] ? BY[id].title : ""));
 function stepHtml(t, rid, label) {
-  return linkify(esc(t)).replace(TRE, (m, a, b, u) => {
-    const unit = u.toLowerCase(); const mult = unit.startsWith("t") ? 3600 : unit.startsWith("sek") ? 1 : 60;
-    const secs = Math.round(num(a) * mult);
+  return linkify(esc(t)).replace(TRE, (m, ...g) => {
+    const secs = tsecs(g.slice(0, 6));
     if (!secs || secs > 6 * 3600) return m;
     return `<button type="button" class="tchip" data-timer="${secs}" data-tl="${esc(label)}">${icon("clock", 13)}${m}</button>`;
   });
