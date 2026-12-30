@@ -3405,18 +3405,21 @@ function tonightHtml(list) {
 
 /* ============================== 7) ukens oppskrift (webappen) ============================== */
 let WEEKLY = null;
-const weeklyRecipe = () => (WEEKLY && WEEKLY.rid && BY[WEEKLY.rid] ? BY[WEEKLY.rid] : null);
+const weeklyRecipe = () => (WEEKLY && WEEKLY.rid && BY[WEEKLY.rid] && BY[WEEKLY.rid].img ? BY[WEEKLY.rid] : null); // forsiden bygger på bildet – uten bilde vises Dagens rett
 function renderWeekly() {
   const d = $("#drawerBody"); if (!d) return; const r = BY[wk.id]; if (!r) return;
   const cur = WEEKLY && WEEKLY.rid === r.id;
   d.innerHTML = `<div class="form"><div class="fr-r" style="cursor:default"><img src="${imgSrc(r)}" style="${fpos(r)}" alt=""><span><b>${esc(rTitle(r))}</b><small>${esc(r.chapter)}</small></span></div>
+    ${r.img ? "" : `<p class="status err" style="margin:0">Denne retten har ikke bilde ennå. Ukens oppskrift er en del av forsiden og må ha bilde – legg til et bilde av retten først.</p>`}
     <p class="muted" style="margin:0">Den vises øverst på forsiden hos alle, med hilsenen din, til du velger en ny.</p>
     <label class="fld"><span>Hilsen fra deg</span><textarea class="input" id="wkMsg" rows="4" maxlength="300" placeholder="F.eks. «Skreien er her! Denne lagde vi på søndag – nydelig med en kald Chablis.»">${esc(cur ? WEEKLY.msg || "" : "")}</textarea></label>
     <p class="status" id="wkStat"></p></div>`;
 }
 const wk = { id: null };
 async function saveWeekly(clear) {
-  const st = $("#wkStat"); if (st) { st.className = "status"; st.textContent = "Lagrer …"; }
+  const st = $("#wkStat");
+  if (!clear && !(BY[wk.id] && BY[wk.id].img)) { if (st) { st.className = "status err"; st.textContent = "Retten må ha bilde før den kan bli ukens oppskrift."; } return; }
+  if (st) { st.className = "status"; st.textContent = "Lagrer …"; }
   try { const j = await webApi("weekly", clear ? { clear: true } : { rid: wk.id, msg: ($("#wkMsg") && $("#wkMsg").value.trim()) || "" }); WEEKLY = j.weekly || null; renderCover(); closeDrawer(); toast(clear ? "Ukens oppskrift er fjernet" : "Ukens oppskrift er lagt ut for alle"); }
   catch (e) { if (st) { st.className = "status err"; st.textContent = (e && e.text) || "Kunne ikke lagre."; } }
 }
