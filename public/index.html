@@ -9,6 +9,12 @@
 @media (max-width: 899px) { .hero-seal { width: 124px; height: 124px; right: 6px; top: 34px; } .cover .logo .seal { visibility: hidden; } }
 @media (min-width: 900px) { .hero-seal { width: 220px; height: 220px; left: 640px; top: 100px; } }
 @media (prefers-reduced-motion: reduce) { .hero-seal .ring, .hero-seal::before { animation: none; } }
+
+/* forside: kortere overskrift – «& Vinkjeller» som en liten linje, logoen bærer navnet */
+.cover .cover-main h1.brand { font-size: clamp(40px, 7.4vw, 104px); line-height: .95; }
+.cover h1.brand .brand-sub { font-family: var(--sans, "Public Sans"), sans-serif; font-style: normal; font-weight: 600; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; margin-top: 12px; }
+@media (max-width: 899px) { .cover .cover-main h1.brand { font-size: 40px; } .hero-seal { width: 104px; height: 104px; top: 26px; right: 10px; } .cover h1.brand .brand-sub { font-size: 10.5px; letter-spacing: .3em; margin-top: 9px; } }
+@media (min-width: 900px) { .hero-seal { width: 190px; height: 190px; left: 560px; top: 92px; } }
 </style><link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -2786,7 +2792,7 @@ function refreshRecipe() {
         ${isCourse(r) ? `<button class="btn" type="button" data-mktoggle="1">${ill("cloche")}Legg i menykortet</button>` : ""}
         <button class="btn" type="button" data-rshare="${r.id}">${ill("send")}Del oppskrift</button>
         <button class="btn" type="button" data-chefctx="${r.id}">${icon("chef", 17)}Spør Morten om denne</button>
-        ${WEBOWNER && !r.mine ? `<button class="btn" type="button" data-wkset="${r.id}">${ill("star")}${WEEKLY && WEEKLY.rid === r.id ? "Ukens oppskrift" : "Gjør til ukens oppskrift"}</button>` : ""}
+        
         ${CAP.canEdit || r.mine ? `<button class="btn" type="button" data-edit="${r.id}">${icon("edit", 17)}Rediger</button>` : ""}
         ${r.mine && !CAP.isOwner ? `<button class="btn" type="button" data-sendm="${r.id}">${icon("right", 17)}Send til Morten</button>` : ""}
         <button class="btn" type="button" data-speakrecipe="1" ${canSpeak() ? "" : "hidden"}>${icon("speak", 17)}<span class="spk">Les opp</span></button>
@@ -3405,7 +3411,7 @@ function tonightHtml(list) {
 
 /* ============================== 7) ukens oppskrift (webappen) ============================== */
 let WEEKLY = null;
-const weeklyRecipe = () => (WEEKLY && WEEKLY.rid && BY[WEEKLY.rid] && BY[WEEKLY.rid].img ? BY[WEEKLY.rid] : null); // forsiden bygger på bildet – uten bilde vises Dagens rett
+const weeklyRecipe = () => null; // ukens oppskrift er faset ut – forsiden viser alltid Dagens rett, som appen velger selv
 function renderWeekly() {
   const d = $("#drawerBody"); if (!d) return; const r = BY[wk.id]; if (!r) return;
   const cur = WEEKLY && WEEKLY.rid === r.id;
