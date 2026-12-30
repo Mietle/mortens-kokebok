@@ -1,4 +1,15 @@
-<!doctype html><html lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="/manifest.webmanifest">
+<!doctype html><html lang="nb"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.cover-main { position: relative; }
+.hero-seal { position: absolute; z-index: 2; pointer-events: none; }
+.hero-seal svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 28px rgba(234, 165, 96, .55)) drop-shadow(0 14px 30px rgba(0, 0, 0, .65)); }
+.hero-seal::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(234, 165, 96, .30), rgba(234, 165, 96, .08) 60%, transparent); animation: sealglow 6s ease-in-out infinite; }
+.hero-seal::after { content: ""; position: absolute; inset: -4%; border-radius: 50%; border: 1px solid rgba(246, 211, 168, .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); background: rgba(255, 255, 255, .04); z-index: -1; }
+.hero-seal .ring { transform-origin: 100px 100px; animation: spin 60s linear infinite; }
+@keyframes sealglow { 50% { opacity: .55; transform: scale(1.06); } }
+@media (max-width: 899px) { .hero-seal { width: 124px; height: 124px; right: 6px; top: 34px; } .cover .logo .seal { visibility: hidden; } }
+@media (min-width: 900px) { .hero-seal { width: 220px; height: 220px; left: 640px; top: 100px; } }
+@media (prefers-reduced-motion: reduce) { .hero-seal .ring, .hero-seal::before { animation: none; } }
+</style><link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0e0907">
@@ -1038,6 +1049,7 @@ a.btn { color: inherit; text-decoration: none; }
 .snadd { display: flex; gap: 8px; } .snadd input { flex: 1; min-width: 0; }
 .tpchips .chip { display: inline-flex; align-items: center; gap: 6px; } .tpchips .chip b { font-size: 11px; opacity: .7; } .tpchips .chip button { background: none; border: 0; color: inherit; opacity: .6; font-size: 15px; padding: 0 0 0 2px; cursor: pointer; }
 .st-tp li { grid-template-columns: 22px minmax(0,1fr) auto auto; gap: 10px; align-items: center; } .st-tp .tp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .st-tp small { color: var(--muted); font-size: 11.5px; }
+.tpwine { font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; color: #e6b3c4; border: 1px solid rgba(176, 48, 79, .55); background: rgba(176, 48, 79, .12); margin-left: 6px; }
 .tpmiss { font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; color: #f0a9b9; border: 1px solid rgba(230, 138, 160, .45); }
 .fban { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, rgba(234, 165, 96, .16), rgba(230, 138, 160, .1)); border: 1px solid rgba(234, 165, 96, .45); backdrop-filter: blur(14px); box-shadow: 0 18px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); max-width: 640px; }
 .fban b { font-family: var(--display, Fraunces, serif); font-weight: 500; font-size: 21px; } .fban p { margin: 4px 0 10px; font-size: 14px; color: #e8d6c4; line-height: 1.45; }
@@ -1435,6 +1447,22 @@ button.kpi:hover .go, button.kpi[aria-pressed="true"] .go { opacity: 1; color: v
       <div class="greet" id="greet" role="button" tabindex="0" aria-label="Snakk med Morten"><span class="bub" id="greetTxt"></span><span id="greetFace"></span></div>
     </div>
     <div class="cover-main">
+      <div class="hero-seal" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><defs>
+          <linearGradient id="hsealE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d3a8"/><stop offset=".5" stop-color="#eaa560"/><stop offset="1" stop-color="#b8602f"/></linearGradient>
+          <radialGradient id="hsealG" cx="40%" cy="35%" r="72%"><stop offset="0" stop-color="#3a241a"/><stop offset="1" stop-color="#140c09"/></radialGradient>
+          <path id="hsealP" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+          <circle cx="100" cy="100" r="96" fill="url(#hsealG)" stroke="url(#hsealE)" stroke-width="3"/>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="url(#hsealE)" stroke-width=".8" opacity=".55"/>
+          <g class="ring"><text font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="url(#hsealE)"><textPath href="#hsealP" textLength="472" lengthAdjust="spacing">MORTENS KOKEBOK &amp; VINKJELLER · HJEMMELAGET · KOKEBOK &amp; VINKJELLER · HJEMMELAGET ·</textPath></text></g>
+          <circle cx="100" cy="100" r="62" fill="none" stroke="url(#hsealE)" stroke-width="1.2" opacity=".85"/>
+          <g transform="translate(100 84) scale(1.6) translate(-50 -47)">
+            <path d="M36.5 52c-4-.8-6-4.2-5-7.6 1-3.8 5-5.6 8.4-4.2 1.2-3.8 4-5.8 7-6 1.3-.1 2.6.1 3.8.6 3-1.6 7-.4 8.6 2.6.5 1 .8 2 .7 3 3.4-1.2 7 .8 7.8 4.4.8 3.6-1.4 6.6-4.8 7.2z" fill="url(#hsealE)"/>
+            <rect x="37" y="52.5" width="26" height="8" rx="2.2" fill="url(#hsealE)"/>
+            <path d="M43 34c-1.5-2.5 1.5-4 0-6.5M50 32c-1.5-3 1.8-4.8 0-8M57 34c-1.5-2.5 1.5-4 0-6.5" fill="none" stroke="#f6d3a8" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
+          </g>
+          <text x="100" y="138" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="500" font-size="26" fill="url(#hsealE)">MK</text>
+          <circle cx="62" cy="130" r="1.8" fill="#eaa560"/><circle cx="138" cy="130" r="1.8" fill="#eaa560"/>
+        </svg></div>
       <div class="kicker" id="kicker"><span id="kdate"></span><span class="sync" id="sync"><i></i><span>Lagres på denne enheten</span></span></div>
       <h1 class="brand"><span>Mortens</span> <em>Kokebok</em><span class="brand-sub">&amp; Vinkjeller</span></h1>
       <p class="lead">Oppskrifter laget med kjærlighet, og en vinkjeller du bygger selv. Juster porsjoner, lag handleliste og ukemeny, følg oppskriften steg for steg og finn vinen som passer.</p>
@@ -1839,7 +1867,7 @@ async function deleteMine(id) {
   if (mine.col && mine.ok !== false) { try { await mine.col.doc(id).delete(); } catch (e) {} }
 }
 const VINKJELLER = "https://claude.ai/artifact/JPpknRhADzmTmY36roB4Eb";
-const PH = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><defs><radialGradient id="g" cx="30%" cy="30%" r="90%"><stop offset="0" stop-color="#5a2a1c"/><stop offset="1" stop-color="#1a110d"/></radialGradient></defs><rect width="160" height="100" fill="url(#g)"/><g fill="none" stroke="#eaa560" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"><path d="M66 32v14a6 6 0 0 0 12 0V32M72 32v40"/><path d="M92 32c-5 4-6 12-6 18h6v22"/></g></svg>');
+const PH = "img/noimg.jpg";
 const fpos = (r) => (r && r.fp ? `object-position:${r.fp[0]}% ${r.fp[1]}%` : "");
 const imgSrc = (r) => !r || !r.img ? PH : /^(\/|https?:|blob:|data:)/.test(r.img) ? r.img : "img/" + r.img;
 const pairs = (a) => (a || []).map((x) => Array.isArray(x) ? x : [x.k, x.t]);
@@ -2401,11 +2429,28 @@ const STATS = (() => {
 })();
 const STATV = { data: null, err: "" };
 const STOPW = new Set(["vin", "til", "med", "uten", "for", "og", "i", "på", "av", "som", "en", "et", "mat", "middag", "oppskrift", "oppskrifter", "rask", "enkel", "hva", "lage"]);
+// Er temaet dekket av kokeboka? Svar: true (dekket), "wine" (vinspørsmål) eller false (et hull i kokeboka)
+const TOPIC_STOP = new Set(["erstatte", "erstatning", "bytte", "istedenfor", "hvordan", "hvorfor", "hvor", "lenge", "mye", "mange", "best", "beste", "god", "gode", "godt", "tips", "tilbehor", "servere", "servering", "passer", "passe", "lage", "laget", "koke", "steke", "bruke", "bruk", "kan", "skal", "trenger", "andre", "annet", "noe"]);
+const WINE_WORDS = /(^|[^a-zæøå])(vin|viner|vinen|rodvin|rødvin|hvitvin|rosevin|rosévin|dessertvin|musserende|champagne|cava|prosecco|portvin|sherry|dekanter\w*|druer?|drue\w*|barolo|barbaresco|burgunder|bourgogne|bordeaux|rioja|chianti|amarone|riesling|chablis|sancerre|pinot|merlot|cabernet|syrah|shiraz|malbec|tempranillo|nebbiolo|sangiovese|grenache|zinfandel|primitivo|chardonnay|sauvignon|gewurztraminer|beaujolais|rhone|ripasso|valpolicella|brunello|garvestoff\w*|tannin\w*|arg[aå]ng|sommelier)([^a-zæøå]|$)/;
+let TOPIC_HAY = null;
 function topicInBook(t) {
   const norm = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const words = norm(t).split(/[^a-z0-9æøå]+/).filter((w) => w.length >= 4 && !STOPW.has(w)).map((w) => w.slice(0, Math.max(4, w.length - 2)));
+  const nt = norm(t);
+  if (WINE_WORDS.test(nt)) return "wine";
+  if (!TOPIC_HAY || TOPIC_HAY.n !== R.length) {
+    const hay = R.map((r) => norm([r.titleNo || r.title, r.title, r.chapter, (r.tags || []).join(" "), ...(r.ingredients || []).map((x) => (Array.isArray(x) ? x[1] : x && x.t)), ...(r.variants || []).map((v) => v.label)].join(" ")));
+    TOPIC_HAY = { n: R.length, all: hay, big: hay.join(" | ") };
+  }
+  const words = nt.split(/[^a-z0-9æøå]+/).filter((w) => w.length >= 4 && !STOPW.has(w) && !TOPIC_STOP.has(w));
   if (!words.length) return true;
-  return R.some((r) => { const hay = norm(r.title + " " + (r.tags || []).join(" ") + " " + (r.chapter || "")); return words.every((w) => hay.includes(w)); });
+  const stem = (w) => w.slice(0, Math.max(4, w.length - 2));
+  // et ord er funnet hvis stammen står i kokeboka – eller hvis begge delene av et sammensatt ord gjør det (kylling + marinering)
+  const found = (w, hay) => {
+    if (hay.includes(stem(w))) return true;
+    for (let k = 4; k <= w.length - 4; k++) { const a = w.slice(0, k), rest = w.slice(k); if (hay.includes(a) && hay.includes(rest.length > 5 ? rest.slice(0, 5) : rest)) return true; }
+    return false;
+  };
+  return TOPIC_HAY.all.some((h) => words.every((w) => found(w, h))) || (words.length > 1 && words.filter((w) => found(w, TOPIC_HAY.big)).length >= Math.ceil(words.length * 0.67));
 }
 async function loadStats() {
   STATV.err = "";
@@ -2441,7 +2486,7 @@ function renderStats() {
     <p class="muted st-note">${S.founder.cutoff ? `Fristen er ${esc(fmtDay(S.founder.cutoff.slice(0, 10)))} – etter den blir nye brukere ikke grunnleggere.` : "Ingen frist er satt ennå, så alle som bruker appen nå blir grunnleggere. Fristen settes som FOUNDER_CUTOFF i Netlify når betalt Premium lanseres."}</p>
     <button class="btn small" type="button" data-fseed="1">Sikre alle tidligere brukere (fra statistikken)</button>` : ""}
     <h3>Hva brukerne spør om</h3>
-    ${(S.topics || []).length ? `<ol class="st-top st-tp">${S.topics.map((x) => { const hit = topicInBook(x.t); return `<li><span class="tp">${esc(x.t)}${hit ? "" : `<em class="tpmiss">ikke i kokeboka</em>`}</span><small>${x.s && x.k ? `${nf(x.k)} kokk · ${nf(x.s)} somm.` : x.s ? "sommelier" : "kokk"}</small><span>${nf(x.n)}</span></li>`; }).join("")}</ol>
+    ${(S.topics || []).length ? `<ol class="st-top st-tp">${S.topics.map((x) => { const hit = topicInBook(x.t); return `<li><span class="tp">${esc(x.t)}${hit === "wine" ? `<em class="tpwine">vin</em>` : hit ? "" : `<em class="tpmiss">ikke i kokeboka</em>`}</span><small>${x.s && x.k ? `${nf(x.k)} kokk · ${nf(x.s)} somm.` : x.s ? "sommelier" : "kokk"}</small><span>${nf(x.n)}</span></li>`; }).join("")}</ol>
       <p class="muted st-note">Temaer fra spørsmål de siste 30 dagene, telt anonymt (bare korte stikkord – aldri selve spørsmålene). «Ikke i kokeboka» betyr at ingen oppskrift ser ut til å dekke temaet – kanskje en idé til en ny?</p>` : `<p class="muted">Ingen data ennå. Temaene dukker opp når brukerne spør Morten eller Sommelieren.</p>`}
     <h3>Mest brukte oppskrifter</h3>
     ${S.top.length ? `<ol class="st-top">${S.top.map((x) => { const r = BY[x.id]; return `<li><button type="button" data-open="${esc(x.id)}" ${r ? "" : "disabled"}>${esc(r ? r.title : x.id)}</button><span>${nf(x.n)}</span></li>`; }).join("")}</ol>` : `<p class="muted">Ingen data ennå.</p>`}
