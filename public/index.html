@@ -1055,6 +1055,11 @@ a.btn { color: inherit; text-decoration: none; }
 .snadd { display: flex; gap: 8px; } .snadd input { flex: 1; min-width: 0; }
 .tpchips .chip { display: inline-flex; align-items: center; gap: 6px; } .tpchips .chip b { font-size: 11px; opacity: .7; } .tpchips .chip button { background: none; border: 0; color: inherit; opacity: .6; font-size: 15px; padding: 0 0 0 2px; cursor: pointer; }
 .st-tp li { grid-template-columns: 22px minmax(0,1fr) auto auto; gap: 10px; align-items: center; } .st-tp .tp { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .st-tp small { color: var(--muted); font-size: 11.5px; }
+.st-link { margin-top: 14px; display: grid; gap: 8px; min-width: 0; }
+.st-link .input { width: 100%; box-sizing: border-box; }
+.st-link-out { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(234, 165, 96, .35); background: rgba(234, 165, 96, .08); }
+.st-link-out code { flex: 1; min-width: 0; word-break: break-all; font-size: 13px; color: #f8dcbb; user-select: all; }
+.st-src .tp b { color: #f8dcbb; font-weight: 600; }
 .tpwine { font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; color: #e6b3c4; border: 1px solid rgba(176, 48, 79, .55); background: rgba(176, 48, 79, .12); margin-left: 6px; }
 .tpmiss { font-style: normal; font-size: 10.5px; padding: 1px 7px; border-radius: 999px; color: #f0a9b9; border: 1px solid rgba(230, 138, 160, .45); }
 .fban { margin-top: 18px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px 18px; border-radius: 22px; background: linear-gradient(135deg, rgba(234, 165, 96, .16), rgba(230, 138, 160, .1)); border: 1px solid rgba(234, 165, 96, .45); backdrop-filter: blur(14px); box-shadow: 0 18px 40px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); max-width: 640px; }
@@ -2429,7 +2434,23 @@ const STATS = (() => {
   let human = ls("mk-human") === "1";
   const becomeHuman = () => { if (human) return; human = true; ls("mk-human", "1"); send(day); ["pointerdown", "touchstart", "touchmove", "keydown", "wheel"].forEach((e) => removeEventListener(e, becomeHuman, true)); };
   if (!human) { ["pointerdown", "touchstart", "touchmove", "keydown", "wheel"].forEach((e) => addEventListener(e, becomeHuman, { capture: true, passive: true })); setTimeout(() => { if (!document.hidden) becomeHuman(); }, 10000); }
-  fresh().o++; save(); if (human) setTimeout(() => send(day), 4000);
+  // Hvor kom besøket fra? Merket lenke (?fra=gruppenavn) > Facebook/Instagram/Google/annen side > hjemskjerm/direkte.
+  const srcNow = (() => { try {
+    const u = new URL(location.href), q = u.searchParams;
+    const fra = (q.get("fra") || "").toLowerCase().normalize("NFC").replace(/[^a-z0-9æøå]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+    const fb = q.has("fbclid"), ref = document.referrer || ""; let rh = ""; try { rh = new URL(ref).hostname.replace(/^www\.|^m\.|^l\.|^lm\./, ""); } catch (e) {}
+    const junk = ["fra", "fbclid", "igshid", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    if (junk.some((k) => q.has(k))) { junk.forEach((k) => q.delete(k)); history.replaceState(history.state, "", u.pathname + (q.toString() ? "?" + q : "") + u.hash); }
+    if (fra) return "fra:" + fra;
+    if (fb || /(^|\.)(facebook\.com|fb\.com|fb\.me|messenger\.com)$/.test(rh) || /FBAN|FBAV|FB_IAB|FBIOS|MessengerForiOS|Orca-Android/i.test(UA)) return "facebook";
+    if (/(^|\.)instagram\.com$/.test(rh) || /Instagram/i.test(UA)) return "instagram";
+    if (/(^|\.)google\./.test(rh)) return "google";
+    if (rh && rh !== location.hostname && !/(^|\.)claude\.ai$/.test(rh)) return ("nett:" + rh.replace(/[^a-z0-9.\-]/g, "")).slice(0, 48);
+    try { if (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) return "app"; } catch (e) {}
+    return "direkte";
+  } catch (e) { return ""; } })();
+  const srcRank = (x) => (!x ? 0 : x === "direkte" || x === "app" ? 1 : x.startsWith("fra:") ? 3 : 2);
+  fresh().o++; if (srcRank(srcNow) > srcRank(day.src)) day.src = srcNow; save(); if (human) setTimeout(() => send(day), 4000);
   document.addEventListener("visibilitychange", () => { if (document.hidden) { if (human) send(fresh(), true); } else { fresh().o++; save(); } });
   return { hit(kind, id) { const d = fresh(); if (kind === "r" && id) d.r[id] = (d.r[id] || 0) + 1; if (kind === "c") d.c++; save(); } };
 })();
@@ -2468,6 +2489,16 @@ async function loadStats() {
   } catch (e) { STATV.err = (e && e.text) || "Fikk ikke hentet statistikken."; }
   if (view.drawer === "stats") renderStats();
 }
+function srcLabel(s) {
+  s = String(s || "");
+  if (s.startsWith("fra:")) return `Lenke: <b>${esc(s.slice(4))}</b>`;
+  if (s.startsWith("nett:")) return `Annen nettside: ${esc(s.slice(5))}`;
+  return esc({ facebook: "Facebook (lenke uten merke)", instagram: "Instagram", google: "Google-søk", app: "Appen på hjemskjermen", direkte: "Direkte / bokmerke" }[s] || s);
+}
+const stLinkSlug = (v) => String(v || "").toLowerCase().normalize("NFC").replace(/[^a-z0-9æøå]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30);
+function stLinkUpdate() { const v = stLinkSlug($("#stLinkName") && $("#stLinkName").value), out = $("#stLinkOut"); if (!out) return; out.hidden = !v; if (v) $("#stLinkUrl").textContent = location.origin + "/?fra=" + v; }
+document.addEventListener("input", (e) => { if (e.target && e.target.id === "stLinkName") stLinkUpdate(); });
+document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-stcopy]"); if (!b) return; const t = $("#stLinkUrl") && $("#stLinkUrl").textContent; if (!t) return; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("Lenken er kopiert")).catch(() => { const r = document.createRange(); r.selectNodeContents($("#stLinkUrl")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Marker og kopier lenken"); }); });
 function renderStats() {
   const d = $("#drawerBody"); if (!d) return; const S = STATV.data;
   if (STATV.err) { d.innerHTML = `<p class="status err">${esc(STATV.err)}</p>`; return; }
@@ -2494,6 +2525,12 @@ function renderStats() {
     <h3>Hva brukerne spør om</h3>
     ${(S.topics || []).length ? `<ol class="st-top st-tp">${S.topics.map((x) => { const hit = topicInBook(x.t); return `<li><span class="tp">${esc(x.t)}${hit === "wine" ? `<em class="tpwine">vin</em>` : hit ? "" : `<em class="tpmiss">ikke i kokeboka</em>`}</span><small>${x.s && x.k ? `${nf(x.k)} kokk · ${nf(x.s)} somm.` : x.s ? "sommelier" : "kokk"}</small><span>${nf(x.n)}</span></li>`; }).join("")}</ol>
       <p class="muted st-note">Temaer fra spørsmål de siste 30 dagene, telt anonymt (bare korte stikkord – aldri selve spørsmålene). «Ikke i kokeboka» betyr at ingen oppskrift ser ut til å dekke temaet – kanskje en idé til en ny?</p>` : `<p class="muted">Ingen data ennå. Temaene dukker opp når brukerne spør Morten eller Sommelieren.</p>`}
+    <h3>Hvor brukerne kommer fra</h3>
+    ${(S.sources || []).length ? `<ol class="st-top st-tp st-src">${S.sources.map((x) => `<li><span class="tp">${srcLabel(x.src)}</span><small>${nf(x.days)} ${x.days === 1 ? "dag" : "dager"}</small><span>${nf(x.users)}</span></li>`).join("")}</ol>
+      <p class="muted st-note">Antall enheter siste 30 dager per kilde, og hvor mange dager de har vært innom derfra. Facebook skjuler hvilken gruppe eller side et klikk kommer fra – bruk derfor en egen lenke for hvert sted du deler.</p>` : `<p class="muted">Ingen data ennå. Kildene dukker opp etter hvert som folk åpner appen.</p>`}
+    <div class="st-link"><label class="fld"><span>Lag en lenke for en gruppe eller side</span><input class="input" id="stLinkName" maxlength="30" placeholder="F.eks. matglede, kongsberg, min-side" autocomplete="off"></label>
+      <div class="st-link-out" id="stLinkOut" hidden><code id="stLinkUrl"></code><button class="btn small" type="button" data-stcopy="1">Kopier</button></div>
+      <p class="muted st-note">Del denne lenken i den gruppen, så ser du her hvor mange som kom derfra. Lenken ser og virker helt som vanlig for brukerne.</p></div>
     <h3>Mest brukte oppskrifter</h3>
     ${S.top.length ? `<ol class="st-top">${S.top.map((x) => { const r = BY[x.id]; return `<li><button type="button" data-open="${esc(x.id)}" ${r ? "" : "disabled"}>${esc(r ? r.title : x.id)}</button><span>${nf(x.n)}</span></li>`; }).join("")}</ol>` : `<p class="muted">Ingen data ennå.</p>`}
     <p class="muted st-note">Tallene er anonyme: hver telefon eller PC får en tilfeldig id, og ingen navn eller e-post lagres. Dine egne besøk i eier-modus telles ikke.</p></div>`;

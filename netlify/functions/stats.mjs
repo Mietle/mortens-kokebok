@@ -1,5 +1,5 @@
 // Anonym bruksstatistikk for Mortens Kokebok (bare Morten kan lese den).
-//  POST /api/stats {dev, first, day:{d,o,r,c,s}}      -> lagrer én oppsummering per enhet per dag
+//  POST /api/stats {dev, first, day:{d,o,r,c,s,src}}  -> lagrer én oppsummering per enhet per dag (src = hvor besøket kom fra, f.eks. «fra:matglede» eller «facebook»)
 //  POST /api/stats {action:"read", token}             -> tall for de siste 30 dagene
 //  POST /api/stats {action:"topics", topics:[..], m}  -> teller korte, anonyme temaer brukerne spør om («pinnekjøtt»)
 //  POST /api/stats {action:"trend"}                   -> de mest spurte temaene siste 30 dager (offentlig, bare temaer med flere treff)
@@ -12,6 +12,7 @@ const store = () => getStore({ name: "stats", consistency: "strong" });
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const isOwner = (tok) => typeof tok === "string" && tok.length > 8 && createHash("sha256").update(tok).digest("hex") === EIERHASH;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const SRC = /^[a-z0-9æøå:.\-]{1,48}$/;
 const num = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
 const daysAgo = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
 
@@ -66,7 +67,7 @@ export default async (req) => {
     if (!/^[a-z0-9]{8,32}$/.test(dev) || !DAY.test(String(d.d || ""))) return json(400, { message: "Ugyldig" });
     if (d.d < daysAgo(3) || d.d > daysAgo(-1)) return json(200, { ok: true }); // gamle eller rare datoer ignoreres
     const r = {}; Object.entries(d.r || {}).slice(0, 150).forEach(([k, v]) => { if (/^[a-z0-9]{2,40}$/i.test(k)) r[k] = num(v, 500); });
-    await s.setJSON(`d/${d.d}/${dev}`, { first: DAY.test(String(b.first || "")) ? b.first : d.d, o: num(d.o, 500), c: num(d.c, 500), s: d.s ? 1 : 0, r });
+    await s.setJSON(`d/${d.d}/${dev}`, { first: DAY.test(String(b.first || "")) ? b.first : d.d, o: num(d.o, 500), c: num(d.c, 500), s: d.s ? 1 : 0, r, ...(SRC.test(String(d.src || "")) ? { src: String(d.src) } : {}) });
     return json(200, { ok: true });
   }
 
@@ -79,12 +80,14 @@ export default async (req) => {
   const recent = rows.filter((x) => x.day >= from);
   const days = []; for (let i = 29; i >= 0; i--) days.push({ d: daysAgo(i), users: 0, opens: 0, chef: 0 });
   const byDay = Object.fromEntries(days.map((x) => [x.d, x]));
+  const srcDev = {}, srcVisits = {};
   const u30 = new Set(), u7 = new Set(), news = new Set(), home = new Set(), recipes = {}, firstSeen = {};
   for (const x of rows) { if (!firstSeen[x.dev] || x.first < firstSeen[x.dev]) firstSeen[x.dev] = x.first; }
   for (const x of recent) {
     const t = byDay[x.day]; if (t) { t.users++; t.opens += x.o || 0; t.chef += x.c || 0; }
     u30.add(x.dev); if (x.day >= d7) u7.add(x.dev); if (x.s) home.add(x.dev);
     Object.entries(x.r || {}).forEach(([k, v]) => { recipes[k] = (recipes[k] || 0) + v; });
+    if (x.src) { (srcDev[x.src] = srcDev[x.src] || new Set()).add(x.dev); srcVisits[x.src] = (srcVisits[x.src] || 0) + 1; }
   }
   u30.forEach((dev) => { if ((firstSeen[dev] || "") >= from) news.add(dev); });
   const allDevs = new Set(rows.map((x) => x.dev));
@@ -94,6 +97,7 @@ export default async (req) => {
   return json(200, {
     days, users7: u7.size, users30: u30.size, usersAll: allDevs.size, new30: news.size, home30: home.size,
     opens30: days.reduce((a, x) => a + x.opens, 0),
+    sources: Object.entries(srcDev).map(([src, set]) => ({ src, users: set.size, days: srcVisits[src] })).sort((a, c) => c.users - a.users || c.days - a.days).slice(0, 40),
     top: Object.entries(recipes).sort((a, c) => c[1] - a[1]).slice(0, 10).map(([id, n]) => ({ id, n })),
     topics: Object.entries(await topicTotals(s, 29)).map(([t, x]) => ({ t, k: x.k, s: x.s, n: x.k + x.s })).sort((a, c) => c.n - a.n).slice(0, 30),
     chef: { questions: days.reduce((a, x) => a + x.chef, 0), calls: usage.length, tokIn, tokOut, usd: pin || pout ? Math.round(((tokIn * pin + tokOut * pout) / 1e6) * 100) / 100 : null },
