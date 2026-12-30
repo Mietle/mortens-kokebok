@@ -272,7 +272,10 @@ body.page-cellar .kpis, body.page-cellar #shelves, body.page-cellar .filterbar, 
 .st-t { display: grid; gap: 2px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
 .st-t b { font-size: 28px; font-family: Fraunces, Georgia, serif; font-weight: 400; color: #f6ece2; line-height: 1.1; } .st-t span { font-size: 12.5px; color: var(--muted); } .st-t small { font-size: 11.5px; color: var(--muted); opacity: .75; }
 .st-chart { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; align-items: end; height: 120px; padding-top: 8px; border-bottom: 1px solid var(--line); }
-.st-b { height: 100%; display: flex; align-items: flex-end; cursor: default; } .st-b i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--ember); opacity: .85; } .st-b:hover i { opacity: 1; box-shadow: 0 0 12px rgba(234,165,96,.5); }
+.st-b { height: 100%; display: flex; align-items: flex-end; cursor: pointer; padding: 0; border: 0; background: none; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.st-b.on i { opacity: 1; background: #ffd29a; box-shadow: 0 0 14px rgba(234,165,96,.8); }
+.st-pick { margin: 10px 0 0; padding: 10px 14px; border-radius: 14px; background: rgba(234,165,96,.1); border: 1px solid rgba(234,165,96,.3); font-size: 14px; font-weight: 600; }
+.st-pick .muted { font-weight: 400; font-size: 12.5px; } .st-b i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--ember); opacity: .85; } .st-b:hover i { opacity: 1; box-shadow: 0 0 12px rgba(234,165,96,.5); }
 .st-axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 .st-top { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 4px; } .st-top li { counter-increment: st; display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.03); font-size: 14px; }
 .st-top li::before { content: counter(st); color: var(--ember); font-weight: 700; font-size: 12.5px; } .st-top button { text-align: left; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .st-top span { color: var(--muted); font-size: 13px; }
@@ -2420,13 +2423,15 @@ function renderStats() {
   if (!S) { d.innerHTML = `<p class="muted">Henter statistikk …</p>`; return; }
   const max = Math.max(1, ...S.days.map((x) => x.users)), nf = (n) => Number(n || 0).toLocaleString("nb-NO");
   const tile = (v, l, sub) => `<div class="st-t"><b>${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
-  const bars = S.days.map((x) => { const h = Math.round((x.users / max) * 100); const dd = new Date(x.d + "T12:00"); return `<div class="st-b" title="${dd.toLocaleDateString("nb-NO", { weekday: "short", day: "numeric", month: "short" })}: ${x.users} ${x.users === 1 ? "bruker" : "brukere"}, ${x.opens} åpninger${x.chef ? `, ${x.chef} spørsmål til Morten` : ""}"><i style="height:${x.users ? Math.max(4, h) : 0}%"></i></div>`; }).join("");
+  const bars = S.days.map((x) => { const h = Math.round((x.users / max) * 100); const dd = new Date(x.d + "T12:00"); const lbl = `${dd.toLocaleDateString("nb-NO", { weekday: "short", day: "numeric", month: "short" })}: ${x.users} ${x.users === 1 ? "bruker" : "brukere"}, ${x.opens} åpninger${x.chef ? `, ${x.chef} spørsmål til Morten` : ""}`; return `<button type="button" class="st-b" data-stday="${esc(lbl)}" title="${esc(lbl)}" aria-label="${esc(lbl)}"><i style="height:${x.users ? Math.max(4, h) : 0}%"></i></button>`; }).join("");
+  const lastLbl = (() => { const x = S.days[S.days.length - 1]; return x ? `I dag: ${x.users} ${x.users === 1 ? "bruker" : "brukere"}, ${x.opens} åpninger${x.chef ? `, ${x.chef} spørsmål til Morten` : ""}` : ""; })();
   const c = S.chef || {}, perQ = c.questions && c.usd != null ? c.usd / c.questions : null;
   d.innerHTML = `<div class="stats">
     <div class="st-grid">${tile(nf(S.users7), "aktive siste 7 dager")}${tile(nf(S.users30), "aktive siste 30 dager", `${nf(S.usersAll)} totalt`)}${tile(nf(S.new30), "nye siste 30 dager")}${tile(nf(S.home30), "bruker appen fra hjemskjermen")}</div>
     <p class="muted st-note" style="margin-top:6px">Tallene teller <b>enheter</b>, ikke personer: samme person kan telles flere ganger hvis hen bruker både Safari og appen på hjemskjermen, Messenger-nettleseren eller både mobil og PC. Fra 25.11 telles bare enheter der noen faktisk har brukt appen (roboter og lenkeforhåndsvisninger telles ikke).</p>
     <h3>Aktive brukere per dag</h3>
     <div class="st-chart" role="img" aria-label="Aktive brukere per dag siste 30 dager, høyest ${max}">${bars}</div>
+    <p class="st-pick" id="stPick" aria-live="polite">${esc(lastLbl)} <span class="muted">– trykk på en søyle for å se dagen</span></p>
     <div class="st-axis"><span>${new Date(S.days[0].d + "T12:00").toLocaleDateString("nb-NO", { day: "numeric", month: "short" })}</span><span>høyest ${max}</span><span>i dag</span></div>
     <h3>«Spør Morten» siste 30 dager</h3>
     <div class="st-grid">${tile(nf(c.questions), "spørsmål")}${tile(nf(Math.round(((c.tokIn || 0) + (c.tokOut || 0)) / 1000)) + "k", "tokens brukt", `${nf(c.calls)} kall til Claude`)}${c.usd != null ? tile("$" + c.usd.toFixed(2), "beregnet kostnad", perQ != null ? `ca. $${perQ.toFixed(3)} per spørsmål` : "") : ""}</div>
@@ -6709,6 +6714,7 @@ document.addEventListener("click", (ev) => {
     if (from) { const sh = $("#sheet"); RSTACK.push({ id: from, top: sh ? sh.scrollTop : 0 }); if (RSTACK.length > 20) RSTACK.shift(); }
     else if (!t.closest("#sheet")) RSTACK = [];
     if (view.drawer) closeDrawer(); if ($("#cook")) closeCook(); openRecipe(d.open); return; }
+  if (d.stday) { document.querySelectorAll(".st-b.on").forEach((b) => b.classList.remove("on")); t.classList.add("on"); const pk = $("#stPick"); if (pk) pk.textContent = d.stday; return; }
   if (d.rback && RSTACK.length) { recipeBack(); return; }
   if (d.x || d.close) { RSTACK = []; closeRecipe(); return; }
   if (d.dclose) { closeDrawer(); return; }
