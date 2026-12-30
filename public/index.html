@@ -1046,6 +1046,14 @@ a.btn { color: inherit; text-decoration: none; }
 .varsw { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 2px; }
 .varsw .chip[aria-pressed="true"] { background: linear-gradient(100deg, rgba(234, 165, 96, .32), rgba(230, 138, 160, .22)); border-color: rgba(234, 165, 96, .7); color: #fff3e6; }
 /* svevende lupe: vises så lenge søkefeltet ikke er i syne */
+.langbtn { position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 20px); right: 76px; height: 38px; padding: 0 4px; border-radius: 999px; display: flex; align-items: center; gap: 2px; cursor: pointer; font: 700 11.5px/1 var(--sans, Inter, sans-serif); letter-spacing: .08em; color: rgba(255, 243, 230, .55);
+  background: rgba(26, 18, 14, .55); border: 1px solid rgba(255, 236, 218, .22); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 6px 20px rgba(0, 0, 0, .4); transition: opacity .35s, transform .35s; }
+.langbtn span { padding: 7px 9px; border-radius: 999px; }
+.langbtn span:nth-child(1) { background: rgba(234, 165, 96, .32); color: #fff3e6; }
+html[lang="en"] .langbtn span:nth-child(1) { background: none; color: rgba(255, 243, 230, .55); }
+html[lang="en"] .langbtn span:nth-child(2) { background: rgba(234, 165, 96, .32); color: #fff3e6; }
+.langbtn.off, body.page-cellar .langbtn { opacity: 0; transform: scale(.8); pointer-events: none; }
+@media (min-width: 900px) { .langbtn { position: static; margin: 0 16px 0 auto; align-self: center; box-shadow: none; } .langbtn.off { opacity: 1; transform: none; pointer-events: auto; } .findbtn.attop { opacity: 0; transform: scale(.7); pointer-events: none; } }
 .findbtn { position: fixed; z-index: 30; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 16px; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; color: #fff3e6; cursor: pointer;
   background: radial-gradient(circle at 32% 28%, rgba(255, 236, 218, .28), rgba(255, 236, 218, .06) 60%), rgba(26, 18, 14, .55); border: 1px solid rgba(255, 236, 218, .22);
   backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 8px 28px rgba(0, 0, 0, .45), 0 0 22px rgba(234, 165, 96, .25), inset 0 1px 0 rgba(255, 255, 255, .18);
@@ -1419,6 +1427,7 @@ button.kpi:hover .go, button.kpi[aria-pressed="true"] .go { opacity: 1; color: v
         </svg>
         <span><b>Mortens Kokebok &amp; Vinkjeller</b><small>Hjemmelaget<span class="slog"> – fra mitt kjøkken til ditt</span></small></span>
       </a>
+      <button class="langbtn notr" id="langBtn" type="button" aria-label="English / Norsk"><span>NO</span><span>EN</span></button>
       <button class="findbtn" id="findBtn" type="button" aria-label="Søk i oppskriftene"><svg width="22" height="22"><use href="#i-search"/></svg></button>
       <div class="greet" id="greet" role="button" tabindex="0" aria-label="Snakk med Morten"><span class="bub" id="greetTxt"></span><span id="greetFace"></span></div>
     </div>
@@ -1714,7 +1723,7 @@ function founderClaim() {
 }
 /* ---------- språk: norsk / engelsk (oppskrifter og AI-svar) ---------- */
 // Trinn 2 (engelske oppskrifter, språkbryter) er bygget, men slått av til vi ser engelskspråklige brukere: sett TR_ON = true og legg tilbake netlify/functions/tr.mjs (ligger i webapp/parkert/).
-const TR_ON = false;
+const TR_ON = true;
 let LANG = !TR_ON ? "no" : (() => { try { const v = localStorage.getItem("mk-lang"); if (v === "no" || v === "en") return v; } catch (e) {} return /^(nb|nn|no)\b/i.test(navigator.language || "no") ? "no" : "en"; })();
 const EN = () => LANG === "en";
 const LANG_LINE = () => (EN() ? "\nSPRÅK: Brukeren har valgt engelsk. Svar på naturlig engelsk (norske rettnavn kan stå med en kort forklaring i parentes). Bruk de engelske oppskriftsnavnene når du nevner retter." : "\nSPRÅK: Svar på samme språk som brukeren skriver på – norsk som standard, engelsk hvis brukeren skriver engelsk.");
@@ -1723,10 +1732,10 @@ const chapName = (s) => (EN() && CHAP_EN[s.id || s.chapterId]) || s.name || s.ch
 let TR = {}; // id -> engelsk oversettelse {h, title, ingredients, steps, tips, tid, porsjoner}
 try { TR = { ...JSON.parse(localStorage.getItem("mk-tr-mine") || "{}"), ...JSON.parse(localStorage.getItem("mk-tr") || "{}") }; } catch (e) { TR = {}; }
 const trPairs = (a) => (a || []).map((x) => (Array.isArray(x) ? [x[0], x[1]] : [x.k, x.t]));
-function trHash(r) { const s = JSON.stringify({ title: String(r.title || ""), ingredients: trPairs(r.ingredients), steps: trPairs(r.steps), tips: (r.tips || []).map(String), tid: String(r.tid || ""), porsjoner: String(r.porsjoner || "") }); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function trHash(r) { const s = JSON.stringify({ title: String(r.titleNo || r.title || ""), ingredients: trPairs(r.ingredients), steps: trPairs(r.steps), tips: (r.tips || []).map(String), tid: String(r.tid || ""), porsjoner: String(r.porsjoner || "") }); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 const trOf = (r) => { if (!EN() || !r) return null; const t = TR[r.id]; return t && Array.isArray(t.ingredients) && t.ingredients.length === (r.ingredients || []).length && Array.isArray(t.steps) && t.steps.length === (r.steps || []).length ? t : null; };
-const rTitle = (r) => { const t = trOf(r); return t ? t.title : r.title; };
-const rv = (r) => { const t = trOf(r); return t ? { ...r, title: t.title, ingredients: t.ingredients, steps: t.steps, tips: t.tips || [], tid: t.tid || r.tid, porsjoner: t.porsjoner || r.porsjoner, chapter: chapName(r) } : EN() ? { ...r, chapter: chapName(r) } : r; };
+const rTitle = (r) => { const t = trOf(r); return (EN() && r.titleEn) || (t ? t.title : r.title); };
+const rv = (r) => { const t = trOf(r); return t ? { ...r, title: (EN() && r.titleEn) || t.title, ingredients: t.ingredients, steps: t.steps, tips: t.tips || [], tid: t.tid || r.tid, porsjoner: t.porsjoner || r.porsjoner, chapter: chapName(r) } : EN() ? { ...r, chapter: chapName(r) } : r; };
 const TRP = { busy: {}, tried: {}, err: {} };
 function trSave() { try { const pub = {}, mine = {}; Object.entries(TR).forEach(([k, v]) => { (BY[k] && BY[k].mine ? mine : pub)[k] = v; }); localStorage.setItem("mk-tr", JSON.stringify(pub)); localStorage.setItem("mk-tr-mine", JSON.stringify(mine)); } catch (e) {} }
 function trHay() { if (!EN()) return; R.forEach((r) => { const t = trOf(r); if (t && !r._trh) { r.hay += " " + qn(t.title + " " + t.ingredients.map((x) => x[1]).join(" ")); r._trh = 1; } }); }
@@ -1736,7 +1745,7 @@ async function trLoadAll() {
 }
 const TR_PROMPT = (r) => `Translate this Norwegian home-cooking recipe into natural, friendly English for an international reader living in Norway.
 Rules: return the SAME JSON structure – "ingredients" and "steps" must have exactly the same number of entries, each [type, text] with the type ("H" sub-heading, "I" ingredient, "S" step) unchanged. Keep link tokens like [[opp4]] exactly. Keep metric units; ss → tbsp, ts → tsp, dl → ml (2 dl → 200 ml), fedd → cloves. Keep the quantity first in each ingredient. Norwegian dishes/products without a good English name: keep the word and explain once in parentheses, e.g. "rømme (Norwegian sour cream)". Translate "tid" and "porsjoner" too.
-Input: ${JSON.stringify({ title: r.title, ingredients: trPairs(r.ingredients), steps: trPairs(r.steps), tips: r.tips || [], tid: r.tid || "", porsjoner: r.porsjoner || "" })}
+Input: ${JSON.stringify({ title: r.titleNo || r.title, ingredients: trPairs(r.ingredients), steps: trPairs(r.steps), tips: r.tips || [], tid: r.tid || "", porsjoner: r.porsjoner || "" })}
 Answer with JSON only: {"title": "...", "ingredients": [[...]], "steps": [[...]], "tips": ["..."], "tid": "...", "porsjoner": "..."}`;
 async function trEnsure(r, opt = {}) {
   if (!EN() || !r || TRP.busy[r.id]) return;
@@ -1756,10 +1765,58 @@ async function trEnsure(r, opt = {}) {
       if (v && Array.isArray(v.ingredients) && v.ingredients.length === r.ingredients.length && Array.isArray(v.steps) && v.steps.length === r.steps.length) out = { h, title: String(v.title || r.title), ingredients: v.ingredients, steps: v.steps, tips: v.tips || [], tid: v.tid || r.tid, porsjoner: v.porsjoner || r.porsjoner };
       else throw new Error("Oversettelsen hadde feil form");
     } else return done();
-    TR[r.id] = out; r._trh = 0; trSave(); trHay();
+    TR[r.id] = out; r._trh = 0; trSave(); trHay(); UIT.refresh();
   } catch (e) { TRP.err[r.id] = String((e && e.message) || e); }
   done();
 }
+/* ---------- UI på engelsk: knapper, menyer og meldinger oversettes automatisk første gang, og huskes ---------- */
+const UIT = (() => {
+  const LS = "mk-uit"; let map = {}; try { map = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) {}
+  const NOR = /[æøåÆØÅ]|(^|[^a-zA-Z])(og|i|på|til|med|for|av|en|et|du|deg|det|som|er|har|ikke|din|ditt|dine|mine|min|mitt|legg|vis|lukk|tilbake|søk|alle|ny|nye|lagre|slett|eller|fra|ingen|kan|skal|vil|velg|hent|gjør|lag|oppskrift\w*|handleliste\w*|ukemeny|vinkjeller\w*|flaske\w*|hylle\w*|bilde\w*|nytt|klar|ferdig|prøv|igjen|send|åpne|gi|hva|hvor|når|hvordan|sammen|nå|her|denne|dette|disse)([^a-zA-ZæøåÆØÅ]|$)/;
+  const SKIP = "script,style,textarea,input,select,code,pre,[data-notr],.notr,[contenteditable]";
+  const ATTRS = ["placeholder", "aria-label", "title"];
+  let content = new Set(), q = new Set(), timer = 0, busy = false, on = false;
+  const outs = () => new Set(Object.values(map));
+  let OUT = outs();
+  const want = (t) => { t = t.trim(); return t.length > 1 && t.length < 400 && /[a-zA-ZæøåÆØÅ]{2}/.test(t) && !content.has(t) && !OUT.has(t); };
+  function buildContent() { content = new Set(); Object.values(TR).forEach((t) => { if (!t) return; [t.title, ...(t.ingredients || []).map((x) => x[1]), ...(t.steps || []).map((x) => x[1]), ...(t.tips || [])].forEach((x) => x && content.add(String(x).trim())); }); R.forEach((r) => { [r.titleEn, ...(r.ingredients || []).map((x) => (Array.isArray(x) ? x[1] : x && x.t)), ...(r.steps || []).map((x) => (Array.isArray(x) ? x[1] : x && x.t)), ...(r.tips || [])].forEach((t) => t && content.add(String(t).trim())); }); }
+  function doNode(n) {
+    if (n.nodeType === 3) {
+      const v = n.nodeValue; if (!v || n.__en === v) return; const t = v.trim(); if (!t) return;
+      const par = n.parentElement; if (!par || par.closest(SKIP)) return;
+      if (map[t]) { const out = v.replace(t, map[t]); n.__en = out; n.nodeValue = out; } else if (want(t)) { q.add(t); kick(); }
+      return;
+    }
+    if (n.nodeType !== 1 || n.closest(SKIP)) return;
+    ATTRS.forEach((a) => { const v = n.getAttribute(a); if (!v || n["__en_" + a] === v) return; const t = v.trim(); if (map[t]) { n["__en_" + a] = map[t]; n.setAttribute(a, map[t]); } else if (want(t)) { q.add(t); kick(); } });
+  }
+  function scan(root) {
+    if (!on || !root) return; if (root.nodeType === 3) return doNode(root);
+    if (root.nodeType !== 1 || root.closest(SKIP)) return; doNode(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) doNode(n);
+  }
+  function kick() { clearTimeout(timer); timer = setTimeout(flush, 450); }
+  async function flush() {
+    if (busy || !q.size) return;
+    if (!WEBAPP && !(CAP.sample && CAP.sample.json)) { clearTimeout(timer); timer = setTimeout(flush, 1500); return; }
+    busy = true;
+    const batch = [...q].filter((t) => !map[t]).slice(0, 60); batch.forEach((t) => q.delete(t));
+    let got = null;
+    try {
+      if (WEBAPP) { const j = await (await fetch("/api/tr", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ui: batch }) })).json(); got = j && j.ui; }
+      else if (CAP.sample && CAP.sample.json) got = await CAP.sample.json(`Translate these Norwegian user-interface strings from a cookbook and wine-cellar app into short, natural English. Keep emojis, numbers, punctuation, wine names, dish names and proper nouns. Keep the same tone (friendly, personal – the app owner is Morten). If a string is already English, a name or a wine/product name, return it unchanged. Answer with JSON only: an object mapping each original string exactly to its English translation.\n${JSON.stringify(batch)}`, { modelTier: "quick", maxTokens: 6000, cache: false });
+    } catch (e) {}
+    if (got && typeof got === "object") { Object.entries(got).forEach(([k, v]) => { if (typeof v === "string" && v.trim() && batch.includes(k)) map[k] = v; }); OUT = outs(); try { localStorage.setItem(LS, JSON.stringify(map)); } catch (e) {} scan(document.body); }
+    busy = false; if (q.size) kick();
+  }
+  function boot() {
+    if (!EN() || on) return; on = true; document.documentElement.lang = "en"; buildContent();
+    const go = (extra) => { if (extra) Object.assign(map, extra); OUT = outs(); scan(document.body); new MutationObserver((ms) => ms.forEach((m) => { if (m.type === "characterData") doNode(m.target); else if (m.type === "attributes") doNode(m.target); else m.addedNodes.forEach(scan); })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS }); };
+    if (WEBAPP) fetch("/api/tr?ui=1").then((r) => r.json()).then((j) => go(j && j.ui)).catch(() => go()); else go();
+  }
+  return { boot, refresh: () => { buildContent(); scan(document.body); } };
+})();
+document.addEventListener("click", (e) => { const b = e.target.closest("#langBtn"); if (!b) return; try { localStorage.setItem("mk-lang", EN() ? "no" : "en"); } catch (x) {} location.reload(); });
 let BOOK = null, R = [], BY = {};
 let BASE = null, CUSTOM = {}, WINES = [], WINES_AT = "", WPLACES = [];
 // «Mine oppskrifter»: hver persons egne oppskrifter. Alltid lagret på enheten, og i tillegg i personens private
@@ -1822,7 +1879,8 @@ function rebuild() {
   BOOK = { sections: secs }; R = []; BY = {};
   secs.forEach((s) => s.recipes.forEach((r) => {
     r.min = minutes(r.tid); r.tips = r.tips || [];
-    r.hay = qn(r.title + " " + s.name + " " + r.ingredients.map((x) => x[1]).join(" ") + " " + (r.variants || []).map((v) => v.label + " " + (v.ingredients || []).map((x) => x[1]).join(" ")).join(" "));
+    if (EN() && r.titleEn && !r.titleNo) { r.titleNo = r.title; r.title = r.titleEn; }
+    r.hay = qn((r.titleNo || "") + " " + r.title + " " + s.name + " " + r.ingredients.map((x) => x[1]).join(" ") + " " + (r.variants || []).map((v) => v.label + " " + (v.ingredients || []).map((x) => x[1]).join(" ")).join(" "));
     if (r.variants && VARSEL[r.id]) applyVariant(r, VARSEL[r.id]);
     R.push(r); BY[r.id] = r;
   }));
@@ -1898,7 +1956,7 @@ async function publishAll() {
   for (;;) {
     try {
       await CAP.artifact.publish({ "recipes.json": JSON.stringify(data) });
-      BASE = data; await cleanupPublished(Object.keys(CUSTOM)); rebuild(); renderAll();
+      BASE = data; await cleanupPublished(Object.keys(CUSTOM)); rebuild(); renderAll(); trLoadAll(); UIT.refresh();
       return done("Publisert! Alle med lenken ser nå oppskriftene dine");
     } catch (e) {
       const c = e && e.code;
@@ -3859,7 +3917,7 @@ function renderEditor() {
       <div class="status" id="ed_aistat"></div></div>` : ""}
     <label class="imgbox" id="ed_imgbox">${edit.img ? `<img src="${esc(imgSrc({ img: edit.img }))}" alt="">` : ""}<span class="ov">${edit.img ? "Bytt bilde" : "Legg til bilde av retten"}</span><input type="file" accept="image/*" id="ed_file" hidden ${imgOk ? "" : "disabled"}></label>
     <div class="status" id="ed_imgstat">${imgOk ? "" : "Bildeopplasting er ikke tilgjengelig her."}</div>
-    <label class="fld"><span>Tittel</span><input id="ed_title" value="${esc(r ? r.title : "")}" placeholder="F.eks. Ovnsbakt torsk med ertepuré"></label>
+    <label class="fld"><span>Tittel</span><input id="ed_title" value="${esc(r ? r.titleNo || r.title : "")}" placeholder="F.eks. Ovnsbakt torsk med ertepuré"></label>
     <div class="two">
       <label class="fld"><span>Kapittel</span><select id="ed_chap">${BOOK.sections.map((s) => `<option value="${s.id}" ${s.id === chap ? "selected" : ""}>${esc(chapName(s))}</option>`).join("")}</select></label>
       <label class="fld"><span>Porsjoner</span><input id="ed_porsj" value="${esc(r ? r.porsjoner : "4")}" placeholder="4 eller ca. 20 stk"></label>
@@ -4362,7 +4420,7 @@ function recipesForPairing(pairing, n = 6) {
   const btn = document.getElementById("findBtn"), fb = document.querySelector(".filterbar"), q = document.getElementById("q");
   if (!btn || !fb || !q) return;
   let tick = 0;
-  const upd = () => { tick = 0; const t = fb.getBoundingClientRect().top; btn.classList.toggle("off", t < innerHeight * .75); };
+  const upd = () => { tick = 0; const t = fb.getBoundingClientRect().top; btn.classList.toggle("off", t < innerHeight * .75); btn.classList.toggle("attop", scrollY < 160); const lb = document.getElementById("langBtn"); if (lb) lb.classList.toggle("off", t < innerHeight * .75); };
   addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
   addEventListener("resize", upd); setTimeout(upd, 400);
   btn.addEventListener("click", () => {
@@ -5677,6 +5735,8 @@ function renderAbout() {
     <button class="btn small" type="button" data-news="1">${ill("toast")}Nytt i appen</button>
     <h3>Kom i gang</h3>
     ${installSteps()}
+    <h3>Om oppskriftene og bildene</h3>
+    <p>Dette er min personlige kokebok. Mange av oppskriftene er inspirert av eller hentet fra andre kokker, kokebøker og nettsider, og en del av bildene er ikke tatt av meg. All ære til dem som skapte dem. Er du eier av et bilde eller en oppskrift og ønsker kreditering, eller at det fjernes, send meg en melding på Facebook, så ordner jeg det med en gang.</p>
     ${/^\d/.test(BUILD) ? `<p class="muted" style="font-size:12px">Versjon ${esc(BUILD)}</p>` : ""}
     <p class="muted">Appen teller anonymt hvor mye den brukes (antall besøk og hvilke oppskrifter som åpnes), uten navn eller e-post. Det du lagrer selv (egne oppskrifter, vinkjeller, notater) ligger på denne enheten – og hos husstanden hvis du er med i en. Uten husstand: bruk <b>Sikkerhetskopi</b> i vinkjelleren for å ta vare på det, og <b>Hent kopi</b> på en ny telefon eller PC.</p>
   </div>`;
@@ -5688,6 +5748,8 @@ function renderAbout() {
     <button class="btn small" type="button" data-news="1">${ill("toast")}Nytt i appen</button>
     <h3>Få alt med en gratis Claude-konto – tar 1 minutt</h3>
     ${setupSteps()}
+    <h3>Om oppskriftene og bildene</h3>
+    <p>Dette er min personlige kokebok. Mange av oppskriftene er inspirert av eller hentet fra andre kokker, kokebøker og nettsider, og en del av bildene er ikke tatt av meg. All ære til dem som skapte dem. Er du eier av et bilde eller en oppskrift og ønsker kreditering, eller at det fjernes, send meg en melding på Facebook, så ordner jeg det med en gang.</p>
     <p class="muted">AI-funksjonene bruker din egen Claude-konto. Det du lagrer selv (egne oppskrifter, vinkjeller, notater) ligger på enheten din. Bruk <b>Sikkerhetskopi</b> i vinkjelleren for å ta vare på det, og <b>Hent kopi</b> på en ny telefon eller PC.</p>
   </div>`;
 }
@@ -6856,7 +6918,7 @@ window.addEventListener("pointermove", (e) => { FACE.gx = ((e.clientX / innerWid
 setTimeout(founderMark, 2500); document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") founderMark(); });
 Promise.all([fetch("recipes.json").then((r) => r.json()), fetch("wines.json").then((r) => r.json()).catch(() => ({ wines: [] }))]).then(([b, w]) => {
   BASE = pickBase(b); WINES = WEBAPP ? [] : w.wines || []; WINES_AT = w.at || ""; WPLACES = WEBAPP ? [] : w.places || [];
-  rebuild(); renderCover(); renderAll(); route();
+  rebuild(); renderCover(); renderAll(); route(); trLoadAll(); UIT.boot();
   if (WEBAPP) { webSync(); if (WEBOWNER) { const bn = document.getElementById("btnNew"); if (bn) bn.insertAdjacentHTML("afterend", `<button class="btn" id="btnInbox" type="button">${icon("list", 18)}Innboks <span class="badge" id="inboxBadge" data-n="0">0</span></button>`); const bi = document.getElementById("btnInbox"); if (bi) bi.onclick = () => { openDrawer("inbox"); loadInbox(); };
     bi.insertAdjacentHTML("afterend", `<button class="btn" id="btnStats" type="button">${icon("list", 18)}Statistikk</button>`); document.getElementById("btnStats").onclick = () => { openDrawer("stats"); loadStats(); }; } }
   initSync(); initCaps(); startSteam(); greet(); (() => { const t0 = Date.now(); const tick = () => { if (sync.live || !sync.ref || Date.now() - t0 > 5000) maybeWelcome(); else setTimeout(tick, 300); }; setTimeout(tick, 2200); })();
